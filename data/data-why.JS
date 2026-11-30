@@ -103,7 +103,7 @@ window.whyData = [
     "category": "species",
     "unit": "unit-1",
     "comparison": "Small Ruminants vs Large Cattle",
-    "why": "According to Kleiber's Law, basal metabolic rate scales to body surface area rather than direct body weight (scaling to <b>W^0.75</b>).<br><br>Smaller animals possess a dramatically higher surface-area-to-volume ratio, resulting in accelerated thermal heat dissipation per unit of tissue mass. Consequently, a 50 kg sheep requires ~28 kcal ME/kg body weight for maintenance, whereas a 500 kg cow requires only ~18 kcal ME/kg body weight.",
+    "why": "According to Kleiber's Law, basal metabolic rate scales to body surface area rather than direct body weight (scaling to <b>W^0.75</b>).<br><br>Smaller animals possess a dramatically higher surface-area-to-volume ratio, resulting in accelerated thermal heat dissipation per unit of tissue mass. Consequently, a 50 kg sheep requires ~44 kcal ME/kg body weight for maintenance (at ~118 kcal ME/kg W^0.75), whereas a 500 kg cow requires only ~25 kcal ME/kg body weight (or on a basal fasting heat production basis, ~26 vs ~15 kcal NE/kg BW).",
     "clinical": "Feeding standards cannot scale linearly: small ruminants require diets with higher nutrient and caloric density (higher concentrate percentage) than mature cattle.",
     "concept": "Metabolic Body Weight (W^0.75) Scaling"
   },
@@ -173,7 +173,7 @@ window.whyData = [
     "category": "species",
     "unit": "unit-2",
     "comparison": "Zebu (Bos indicus) vs Taurine (Bos taurus)",
-    "why": "Zebu cattle have evolved a <b>15% to 20% lower basal fasting heat production</b> (~60 kcal ME / kg W^0.75 vs ~75–80 kcal in European taurine cattle).<br><br>They possess a smaller proportional visceral organ mass (liver and gut tissue consume 40% of basal energy) and exhibit longer ruminal retention times, allowing superior microbial extraction of energy from highly lignified tropical crop residues under high ambient heat.",
+    "why": "Zebu cattle have evolved a <b>10% to 20% lower basal fasting heat production</b> (~60–65 kcal NE / kg W^0.75 vs ~75–80 kcal NE in European taurine cattle).<br><br>They possess a smaller proportional visceral organ mass (liver and gut tissue consume 40% of basal energy) and exhibit longer ruminal retention times, allowing superior microbial extraction of energy from highly lignified tropical crop residues under high ambient heat.",
     "clinical": "Applying temperate NRC standards directly to Indian indigenous cattle results in overfeeding energy, leading to excessive fattening and wastage of scarce concentrates.",
     "concept": "Basal Metabolic Rate & Urea Recycling"
   },
@@ -363,7 +363,7 @@ window.whyData = [
     "category": "species",
     "unit": "unit-4",
     "comparison": "Feline vs Canine/Porcine",
-    "why": "Cats have extraordinarily high, constitutive, non-adaptive activity of hepatic urea cycle enzymes and cannot synthesize ornithine or citrulline from intestinal glutamine.<br><br>Arginine is the sole source of ornithine required to prime the urea cycle. A single arginine-free meal halts the urea cycle completely within 30 minutes; dietary nitrogen from the meal cannot be converted to urea, causing massive blood ammonia accumulation (&gt;50 µg/mL), vocalization, convulsions, and death within hours.",
+    "why": "Cats have extraordinarily high, constitutive, non-adaptive activity of hepatic urea cycle enzymes and cannot synthesize ornithine or citrulline from intestinal glutamine.<br><br>Arginine is the sole source of ornithine required to prime the urea cycle. A single arginine-free meal halts the urea cycle completely within 30 minutes; dietary nitrogen from the meal cannot be converted to urea, causing massive blood ammonia accumulation (&gt;500 µg/dL or &gt;5 µg/mL), vocalization, convulsions, and death within hours.",
     "clinical": "Feline diets must never be formulated with incomplete synthetic proteins lacking arginine; fasting cats during hepatic lipidosis requires immediate arginine support.",
     "concept": "Ornithine Cycle & Arginine Obligation"
   },
@@ -385,7 +385,7 @@ window.whyData = [
     "comparison": "Canine (Dog) vs Human",
     "why": "Cocoa contains the methylxanthine alkaloid <b>Theobromine</b>. Humans possess active hepatic cytochrome P450 enzymes (CYP1A2) that rapidly demethylate theobromine with an elimination half-life of 6 hours.<br><br>Dogs metabolize theobromine at a sluggish, dysfunctional rate (elimination half-life is <b>17.5 to 20 hours</b>). Theobromine accumulates, potently antagonizing cellular adenosine receptors and inhibiting phosphodiesterase, triggering massive intracellular cAMP surges, cardiac tachyarrhythmias, muscle tremors, seizures, and death.",
     "clinical": "As little as 50 grams of dark baker's chocolate can kill a 10 kg dog; treatment requires immediate emesis induction with 3% hydrogen peroxide and repeated activated charcoal.",
-    "concept": "Theobromine Hepatic Glucuronidation"
+    "concept": "Theobromine Hepatic Metabolism (CYP450)"
   },
   {
     "id": 39,

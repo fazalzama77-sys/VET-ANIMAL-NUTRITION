@@ -3,7 +3,7 @@
 Read this file before working on the project. It records the current release, the
 codebase layout, the content rules and the website and Android workflows.
 
-**Last updated:** 2026-11-24 (interactive theory study aids, website cache v31, Android 2.5)
+**Last updated:** 2026-11-30 (Paper II / Units 3 & 4 full accuracy audit & remediation across Theory, Practical, Q&A, WHY, Quiz, Rapid Revision HTML+PDFs, Images, and Home WHY count; earlier on 2026-11-30: Paper I / Units 1 & 2 scientific, formula & calculation accuracy audit & fixes; previous: 2026-11-24 interactive theory study aids, website cache v31, Android 2.5)
 
 ---
 
@@ -123,6 +123,9 @@ medical blue on a soft blue-grey ground, typography in Inter + JetBrains Mono).
 | `quiz` | MCQ / True-False / Fill-blank Bank | 820 | Written | MCQ, true/false and fill-in-the-blank |
 
 **97 written lessons (68 theory and 29 practical).**
+
+### ✅ Academic Accuracy Audits
+- **2026-11-30 — Paper I (Units 1 & 2) Full Content Audit & Corrections:** Word-by-word verification completed across `unit-1` & `unit-2` Theory (`data/data-theory-unit1.JS`, `data/data-theory-unit2.JS`), `prac-unit-1` & `prac-unit-2` Practical (`data/data-practical.JS`), WHY (`data/data-why.JS`), Q&A (`data/data-qa.JS`), Quiz (`data/data-quiz.JS`), Image Atlas (`data/data-images.js`), Glossary (`js/glossary.js`), and Rapid Revision HTML sheets (`revision/unit-1-rapid-revision.html`, `revision/unit-2-rapid-revision.html`). Fixed formula/stoichiometry errors (NPU `= (BV × TD) / 100`, DCAD in `mEq/kg DM`, balanced thiomolybdate equation, heteropolyphosphovanadomolybdate formula and `10^6` dilution factor, Dulphy & Demarquilly volatile-corrected silage DM, Kellner SE year `1905` and cereal fat factor `526`), worked-example calculations (Kjeldahl CP%, Ca titrimetry, P colorimetry, ICAR 400 kg crossbred dairy ration), Indian textbook/BIS updates (added `IS 2052:2023` AIA limits alongside `2009`, clarified BIS Type I/II CP targets), and physiological/clinical facts (rumen microbes do not synthesize Vitamin C, `400 IU` equine β-carotene conversion, `dhurrinase` in sorghum HCN, `1:1` elemental Fe:free gossypol ratio, `Bos indicus` 10–20% lower fasting heat production). Static binary PDFs under `revision-pdf/` should be re-exported from the updated HTML revision sheets if distributed separately.
 
 ### 🛡️ The Zero-Content Filter Rule (CRITICAL)
 - Preserve the original lesson text when adding study aids. Future blank templates must be filtered until they have real content.
@@ -449,6 +452,7 @@ Whenever any AI assistant (Claude, Antigravity, ChatGPT) or Fazal finishes addin
 - **Counting Empty Template Rows:** Always filter `q.q`, `q.question`, `w.title` for non-empty text. Never count empty scaffold objects.
 - **`syllabus.allUnits` Dependency:** Engines in `app.js` and `dashboard.js` rely on `syllabus.allUnits = syllabus.theory.concat(syllabus.practical)` initialized in `data/data-syllabus.JS`.
 - **Quiz Timer Interval Leaks:** Always clear active countdown intervals before dropping a quiz run or navigating away.
+- **Direct `.JS` Edits vs `tools/` Build Scripts:** All `data/*.JS` files are directly edited and served live. If `tools/make-data-files.py` or `build_unit*.py` / `build_quiz_bank.py` are ever re-run in the future, sync changes back into `tools/qa_unit*.json`, `tools/quiz_data/*.py`, and `tools/build_unit*.py` first so manual `.JS` corrections are not overwritten. Rapid revision HTML changes (`revision/unit-*.html`) should also be re-exported to `revision-pdf/*.pdf`.
 - **Service Worker Stale Cache:** Fixed by the auto-update pipeline: network-first SW plus `version.json` polling. If a release does not reach students, check that `tools/build_version.py` ran and `version.json` was committed. Do not reintroduce cache-first/stale-while-revalidate for app files, `api.github.com` update checks, or an inline SW registration in `index.html`.
 - **Update Reload Loops:** Never reload on `controllerchange` without the `reloading` guard, and never remove the `sessionStorage` reload mark. GitHub Pages' CDN can serve the old `index.html` for up to 10 minutes after a push.
 

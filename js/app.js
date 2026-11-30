@@ -730,7 +730,7 @@ var app = (function () {
       '<div class="home-why-body mt-3">' + w.why + '</div>' +
       (w.clinical ? '<div class="home-why-clinical mt-3"><b>' + icon("check") + ' Clinical Rule of Thumb:</b> ' + esc(w.clinical) + '</div>' : '') +
       '<div class="row mt-4">' +
-        '<a class="btn btn--sm btn--soft" href="#/why">' + icon("why") + ' Browse 100 WHY Mechanisms →</a>' +
+        '<a class="btn btn--sm btn--soft" href="#/why">' + icon("why") + ' Browse 40 WHY Mechanisms →</a>' +
         '<button class="btn btn--sm btn--subtle push" onclick="app.shuffleWhyMechanism()">' + icon("sparkle") + ' Shuffle Mechanism</button>' +
       '</div>' +
     '</div>';

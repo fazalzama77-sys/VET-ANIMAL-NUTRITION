@@ -160,7 +160,7 @@ var quizBank = {
           "cis-9, cis-12 octadecadienoic acid (free linoleic acid)"
         ],
         "a": 1,
-        "e": "trans-10, cis-12 CLA potent down-regulates SREBP-1c and lipogenic enzymes (acetyl-CoA carboxylase, fatty acid synthase) in the bovine mammary gland.",
+        "e": "trans-10, cis-12 CLA potently down-regulates SREBP-1c and lipogenic enzymes (acetyl-CoA carboxylase, fatty acid synthase) in the bovine mammary gland, whereas cis-9, trans-11 CLA (rumenic acid) is the major health-promoting isomer.",
         "topicId": "u1-t07",
         "diff": 3,
         "subSection": "u1-s1"
@@ -1160,7 +1160,7 @@ var quizBank = {
         "subSection": "u1-s5"
       },
       {
-        "q": "What is the critical lethal concentration threshold of Hydrocyanic Acid (HCN) in fresh green fodder on a dry matter basis?",
+        "q": "What is the critical lethal concentration threshold of Hydrocyanic Acid (HCN) in green fodder on a dry matter basis?",
         "o": [
           "> 200 ppm (mg/kg DM)",
           "> 50 ppm (mg/kg DM)",
@@ -1894,7 +1894,7 @@ var quizBank = {
         "subSection": "u1-s4"
       },
       {
-        "q": "Net Energy is the only energy evaluation measure that completely accounts for the Heat Increment of feeding.",
+        "q": "Net Energy (unlike DE or ME) is the energy evaluation measure that accounts for the Heat Increment of feeding.",
         "a": true,
         "e": "True. NE = ME - Heat Increment (HI); it represents the actual energy available for maintenance and tissue or milk production.",
         "topicId": "u1-t14",
@@ -3064,7 +3064,7 @@ var quizBank = {
         "subSection": "u2-s1"
       },
       {
-        "q": "Endogenous Urinary Nitrogen (EUN) excretion in adult fasting mammals is related directly to which physiological parameter?",
+        "q": "Endogenous Urinary Nitrogen (EUN) excretion in adult animals is related directly to which physiological parameter?",
         "o": [
           "Total Empty Body Weight (kg)",
           "Metabolic Body Size (W^0.75)",
@@ -3218,15 +3218,15 @@ var quizBank = {
         "subSection": "u2-s1"
       },
       {
-        "q": "Which mineral balance trial requires collection of both urine and feces because urinary excretion is the primary route of endogenous elimination?",
+        "q": "Which mineral balance trial requires collection of both urine and feces because urinary excretion is an important route of elimination (alongside feces)?",
         "o": [
           "Calcium, Magnesium, and Zinc",
-          "Phosphorus and Potassium",
+          "Potassium, Sodium, and Chloride (plus Phosphorus in non-ruminants)",
           "Iron, Dietary Copper, and Cobalt",
           "Manganese, Cobalt, and Selenium"
         ],
         "a": 1,
-        "e": "Potassium, sodium, and excess phosphorus (in non-ruminants) are cleared predominantly through the kidneys into urine, requiring total urine collection.",
+        "e": "Potassium, sodium, chloride, and excess phosphorus (in non-ruminants) are excreted substantially in urine, whereas Ca, Fe, Cu, Mn, and ruminant P are excreted mainly via feces.",
         "topicId": "u2-t03",
         "diff": 2,
         "subSection": "u2-s1"
@@ -3442,7 +3442,7 @@ var quizBank = {
         "subSection": "u2-s1"
       },
       {
-        "q": "Which analytical fraction obtained during the Van Soest detergent analysis is completely dissolved by neutral detergent solution but insoluble in water?",
+        "q": "Which structural cell-wall fraction is solubilized by Acid Detergent Solution (2% CTAB in 1 N H2SO4) during Van Soest analysis?",
         "o": [
           "Hemicellulose (complex xylans, mannans, arabinogalactans)",
           "Neutral Detergent Solubles (NDS, cell contents)",
@@ -3898,7 +3898,7 @@ var quizBank = {
           "To compensate for excessive renal nitrogen losses caused by deamination of structural cell-wall glycoproteins and enzymes"
         ],
         "a": 0,
-        "e": "Coarse fibrous roughages expend substantial energy during chewing and fermentation; Kellner deduced 0.58 SE units for every kg of crude fiber in straws.",
+        "e": "Coarse fibrous roughages expend substantial energy during chewing and fermentation; Kellner deducted 0.58 SE units (0.58 kg starch / 1.36 Mcal NEF) for every kg of crude fiber in straws and hays.",
         "topicId": "u2-t08",
         "diff": 3,
         "subSection": "u2-s2"
@@ -6051,7 +6051,7 @@ var quizBank = {
           "(K+ + Mg2+) / (Ca2+ + Na+)"
         ],
         "a": 0,
-        "e": "DCAD (mEq/kg DM) = (Na+ / 0.023 + K+ / 0.039) - (Cl- / 0.0355 + S / 0.016). It measures the net balance of fixed dietary cations against anions.",
+        "e": "DCAD (mEq/kg DM) = (Na+ / 0.023 + K+ / 0.039) - (Cl- / 0.0355 + S / 0.016), with mineral concentrations expressed in g/kg DM (multiply by 10 if using %). It measures the net balance of fixed dietary cations against anions.",
         "topicId": "u3-t17",
         "diff": 2,
         "subSection": "u3-s3"
@@ -6169,7 +6169,7 @@ var quizBank = {
         "subSection": "u3-s3"
       },
       {
-        "q": "Emergency relief of life-threatening severe ruminal bloat with acute respiratory distress is achieved by:",
+        "q": "Emergency relief of life-threatening severe free-gas ruminal bloat with acute respiratory distress is achieved by:",
         "o": [
           "Performing rapid emergency surgical tracheostomy in the mid-cervical ventral trachea region",
           "Administering large volumes of dilute acetic acid orally",
@@ -6177,7 +6177,7 @@ var quizBank = {
           "Trocharization in the center of the left paralumbar fossa using a trocar and cannula"
         ],
         "a": 3,
-        "e": "Puncturing the distended left paralumbar fossa with a sharp trocar and cannula releases gas immediately, preventing asphyxiation and cardiovascular collapse.",
+        "e": "In free-gas bloat, puncturing the distended left paralumbar fossa with a sharp trocar and cannula releases gas immediately, preventing asphyxiation and cardiovascular collapse (whereas frothy bloat requires antifoaming agents or emergency rumenotomy).",
         "topicId": "u3-t17",
         "diff": 1,
         "subSection": "u3-s3"
@@ -6585,9 +6585,9 @@ var quizBank = {
         "subSection": "u3-s3"
       },
       {
-        "q": "In severe life-threatening bloat, emergency trocharization is performed in the right paralumbar fossa.",
+        "q": "In severe life-threatening free-gas bloat, emergency trocharization is performed in the right paralumbar fossa.",
         "a": false,
-        "e": "False. Trocharization is performed on the LEFT paralumbar fossa, which is where the rumen is directly situated.",
+        "e": "False. Trocharization (for free-gas bloat) is performed on the LEFT paralumbar fossa, which is where the rumen is directly situated.",
         "topicId": "u3-t17",
         "diff": 1,
         "subSection": "u3-s3"
@@ -7111,12 +7111,12 @@ var quizBank = {
         "subSection": "u3-s3"
       },
       {
-        "q": "Emergency relief of severe bloat involves trocharization of the ____ paralumbar fossa.",
+        "q": "Emergency relief of severe free-gas bloat involves trocharization of the ____ paralumbar fossa.",
         "a": [
           "left"
         ],
         "a_display": "Left",
-        "e": "The rumen occupies the left abdominal cavity and is accessed via the left paralumbar fossa.",
+        "e": "The rumen occupies the left abdominal cavity and is accessed via the left paralumbar fossa to release free gas.",
         "topicId": "u3-t17",
         "diff": 1,
         "subSection": "u3-s3"
@@ -7280,7 +7280,7 @@ var quizBank = {
       {
         "q": "Why is dietary nitrogen in avian species excreted as Uric Acid rather than urea?",
         "o": [
-          "Avian hepatocytes completely lack mitochondrial carbamoyl phosphate synthetase I and functional ornithine transcarbamylase for urea synthesis",
+          "Avian hepatocytes synthesize urea rapidly, which is then converted into uric acid inside the muscular ventriculus",
           "Dietary urea is rapidly volatilized into gaseous ammonia within the renal tubules, producing severe chemical necrosis of ureters",
           "Uric acid is nearly insoluble in water, allowing nitrogen excretion with minimal water loss (adaptation to flight and cleidoic eggs)",
           "Uric acid functions as an essential biochemical surfactant required for the physical emulsification of fats in the cloacal chamber"
@@ -8224,7 +8224,7 @@ var quizBank = {
           "Uniformly 20% Crude Protein across all life stages and lifestyles"
         ],
         "a": 0,
-        "e": "AAFCO and NRC guidelines recommend 26-28% CP and 8% fat for growing puppies, compared to 18-22% CP for adult canine maintenance.",
+        "e": "Commercial puppy diets commonly supply 26-28% CP and 10-18% fat (AAFCO DM minimum is 22.5% CP and 8.5% fat for growth), compared to 18-22% CP for adult canine maintenance (AAFCO DM minimum 18%).",
         "topicId": "u4-t14",
         "diff": 1,
         "subSection": "u4-s3"
@@ -8289,12 +8289,12 @@ var quizBank = {
         "q": "What is the daily Vitamin C requirement for a healthy adult non-pregnant guinea pig?",
         "o": [
           "500 to 1000 mg per day (to prevent acute systemic scurvy)",
-          "10 to 20 mg per day (increasing to 30 mg during pregnancy)",
+          "10 to 20 mg per kg BW per day (increasing to 20–30 mg/kg BW during pregnancy)",
           "0.01 to 0.05 mg per day (minute catalytic metabolic trace)",
           "Zero mg per day (guinea pigs synthesize adequate vitamin C)"
         ],
         "a": 1,
-        "e": "Adult guinea pigs require 10-20 mg ascorbic acid daily in drinking water or fresh greens (cabbage, capsicum) to prevent collagen synthesis failure.",
+        "e": "Adult guinea pigs require 10–20 mg/kg body weight of ascorbic acid daily (higher in pregnancy) in drinking water or fresh greens (cabbage, capsicum) to prevent collagen synthesis failure.",
         "topicId": "u4-t12",
         "diff": 2,
         "subSection": "u4-s3"

@@ -233,7 +233,7 @@ tbody tr:nth-child(even) td{background:color-mix(in srgb,var(--ground) 45%,trans
           <tr><td><b>Moisture / DM</b></td><td>Hot air oven 100–105 °C, 12–24 h</td><td class="mn">DM = 100 − moisture</td></tr>
           <tr><td><b>Total Ash</b></td><td>Muffle furnace <b>550–600 °C</b>, 4–6 h</td><td>AIA (boil in 10% HCl) &gt; 3% = <b>sand adulteration</b></td></tr>
           <tr><td><b>Crude Protein</b></td><td><b>Kjeldahl</b>: digest (H₂SO₄ + K₂SO₄ + CuSO₄) → distil (NaOH) → titrate</td><td class="mn">CP = N × 6.25</td></tr>
-          <tr><td><b>Ether Extract</b></td><td><b>Soxhlet</b>, petroleum/diethyl ether, 16 siphons</td><td>Includes waxes, pigments, sterols → <b>"crude" fat</b></td></tr>
+          <tr><td><b>Ether Extract</b></td><td><b>Soxhlet</b>, petroleum/diethyl ether, 6–16 h reflux (4–6 siphons/h)</td><td>Includes waxes, pigments, sterols → <b>"crude" fat</b></td></tr>
           <tr><td><b>Crude Fibre</b></td><td>Boil <b>1.25% H₂SO₄</b> then <b>1.25% NaOH</b>, 30 min each</td><td>Loses <b>up to 80% lignin + 50% hemicellulose</b> into NFE</td></tr>
           <tr><td><b>NFE</b></td><td><b>By difference</b> — never measured</td><td class="mn">NFE = 100 − (M+A+CP+EE+CF)</td></tr>
         </tbody>
@@ -299,7 +299,7 @@ tbody tr:nth-child(even) td{background:color-mix(in srgb,var(--ground) 45%,trans
       <div class="mnem"><b>P V T   T I M   H A L L</b> — <b>P</b>henylalanine, <b>V</b>aline, <b>T</b>hreonine, <b>T</b>ryptophan, <b>I</b>soleucine, <b>M</b>ethionine, <b>H</b>istidine, <b>A</b>rginine, <b>L</b>eucine, <b>L</b>ysine. Poultry additionally need <b>Glycine/Serine</b>; the <b>cat</b> uniquely requires dietary <b>Taurine</b> and cannot spare Arginine.</div>
       <p class="xs"><b>Semi-essential:</b> Cysteine spares Methionine; Tyrosine spares Phenylalanine. <b>Limiting AA:</b> <b>Lysine</b> in cereal/maize-based swine diets; <b>Methionine</b> in maize–soya poultry diets; <b>Lysine + Methionine</b> for milk protein in high yielders (hence rumen-protected Met/Lys).</p>
       <p class="xs"><b>Ruminant protein metabolism — the whole story in one line:</b> dietary CP splits into <b>RDP</b> (degraded to peptides → AA → NH₃) and <b>RUP/bypass</b> (escapes to abomasum). Rumen microbes use NH₃ + carbon skeleton + ATP from fermentable energy to build <b>Microbial Crude Protein (MCP)</b>, which alone can meet <span class="num-hl">50–80%</span> of the animal's protein need and is of high, <b>constant biological value (~66–80)</b>. Excess NH₃ → absorbed → liver <b>urea cycle</b> → urine or <b>recycled via saliva &amp; rumen wall</b> (<i>ruminohepatic N recycling</i> — the ruminant's N-conservation mechanism on low-protein straw diets).</p>
-      <div class="fx b2">Protein equivalent of urea = 45–46.6% N × 6.25 = 281–291% CP</div>
+      <div class="fx b2">Crude protein equivalent of urea = 45–46.6% N × 6.25 = 281–291% CP (1 kg urea ≈ 2.81–2.91 kg CP equivalent)</div>
       <p class="xs"><b>Rumen NH₃-N optimum ≈ 5 mg/100 mL</b> rumen fluid for maximum microbial growth. <b>N : S ratio 10–14 : 1</b> is mandatory when feeding NPN (S needed for Met, Cys, biotin, thiamine).</p>
       <div class="alert"><b>Protein quality is a monogastric concept.</b> In ruminants, microbial fermentation levels out AA quality, so BV of the diet matters far less than <b>degradability (RDP:RUP)</b> and total N supply. Write this sentence for "measures of protein quality in ruminants vs non-ruminants".</div>
     </div>
@@ -452,7 +452,7 @@ tbody tr:nth-child(even) td{background:color-mix(in srgb,var(--ground) 45%,trans
           <tr><td><b>Physiological Fuel Value</b></td><td><b>Atwater</b></td><td><b>CHO 4 · Protein 4 · Fat 9 kcal/g</b> (human/monogastric). Compare GE: CHO 4.1, protein 5.65, fat 9.4 — protein's ME is lower because urea is excreted still carrying energy</td></tr>
         </tbody>
       </table></div>
-      <p class="xs"><b>Kellner's fat-production values (g fat / kg digestible nutrient):</b> starch/CHO <span class="num-hl">248</span> · digestible protein <span class="num-hl">235</span> · fat of cereals <span class="num-hl">474</span> · fat of oilseeds <span class="num-hl">598</span> · fat of roughages <span class="num-hl">474</span>.</p>
+      <p class="xs"><b>Kellner's fat-production values (g fat / kg digestible nutrient):</b> starch/CHO <span class="num-hl">248</span> · digestible protein <span class="num-hl">235</span> · fat of cereals <span class="num-hl">526</span> · fat of oilseeds <span class="num-hl">598</span> · fat of roughages <span class="num-hl">474</span>.</p>
       <div class="alert"><b>Merit/demerit line:</b> TDN is easy and needs only a digestion trial, but it is a <b>digestible-energy-level</b> value expressed in weight units, so it <b>overestimates roughages by 20–30%</b>. SE and NE account for HI and rank roughages correctly, but need a costly respiration calorimeter.</div>
     </div>
 
@@ -628,7 +628,7 @@ tbody tr:nth-child(even) td{background:color-mix(in srgb,var(--ground) 45%,trans
         <div><span class="q">Most metabolic water</span> — <span class="ans">Fat (107 g/100 g)</span></div>
         <div><span class="q">Reference protein (BV 100)</span> — <span class="ans">Whole egg</span></div>
         <div><span class="q">NPU =</span> — <span class="ans">BV × TD / 100</span></div>
-        <div><span class="q">Protein equivalent of urea</span> — <span class="ans">281–291%</span></div>
+        <div><span class="q">Crude protein equivalent of urea</span> — <span class="ans">281–291%</span></div>
         <div><span class="q">Max urea in concentrate</span> — <span class="ans">1%</span></div>
         <div><span class="q">Urea toxicity antidote</span> — <span class="ans">5% acetic acid + cold water</span></div>
         <div><span class="q">N : S ratio for NPN</span> — <span class="ans">10–14 : 1</span></div>
