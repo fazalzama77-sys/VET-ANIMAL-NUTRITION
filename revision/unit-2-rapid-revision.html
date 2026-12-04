@@ -116,6 +116,33 @@ tbody tr:nth-child(even) td{background:color-mix(in srgb,var(--ground) 45%,trans
 .foot{font-size:9px;color:var(--ink-3);text-align:center;padding-top:4px;
   border-top:1px solid var(--rule-soft);margin-top:auto;font-family:"JetBrains Mono",monospace;letter-spacing:.04em}
 
+/* ── update hallmarks (newly added & error fixed) ── */
+.legend-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:4px 8px;margin-bottom:4px;
+  border:1px solid var(--rule);background:color-mix(in srgb,var(--ground) 55%,var(--paper));font-size:9px;
+  -webkit-print-color-adjust:exact;print-color-adjust:exact}
+.badge-new,.badge-fix{display:inline-block;font-family:"JetBrains Mono",monospace;font-size:7.5px;font-weight:700;
+  letter-spacing:.05em;padding:1px 4px;border-radius:2px;vertical-align:middle;text-transform:uppercase;
+  -webkit-print-color-adjust:exact;print-color-adjust:exact}
+.badge-new{background:#daf5ea;color:#085c42;border:1px solid #0b6e4f}
+.badge-fix{background:#fde2e2;color:#991b1b;border:1px solid #b91c1c}
+.b.new-card{border-top-color:#0b6e4f;background:#f5fcf9;box-shadow:inset 0 0 0 1px #a7e3cb;
+  -webkit-print-color-adjust:exact;print-color-adjust:exact}
+.b.new-card>h3{color:#085c42}
+.new-line{background:#eefaf4;border-left:3px solid #0b6e4f;padding:2.5px 5px;margin:2.5px 0;
+  -webkit-print-color-adjust:exact;print-color-adjust:exact}
+.fix-line{background:#fff1f1;border-left:3px solid #b91c1c;padding:2.5px 5px;margin:2.5px 0;
+  -webkit-print-color-adjust:exact;print-color-adjust:exact}
+tr.new-row td{background:#eefaf4!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+tr.fix-row td{background:#fff1f1!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+td.fix-cell{background:#fff1f1!important;border-left:2.5px solid #b91c1c;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.was{color:#7f1d1d;font-size:8.5px;font-weight:600}
+:root[data-theme="dark"] .badge-new{background:#0d3327;color:#5fe3b6;border-color:#26a67e}
+:root[data-theme="dark"] .badge-fix{background:#3c1618;color:#ff8a80;border-color:#e05252}
+:root[data-theme="dark"] .b.new-card{background:#0d241c;box-shadow:inset 0 0 0 1px #1d5c46}
+:root[data-theme="dark"] .new-line,:root[data-theme="dark"] tr.new-row td{background:#0f2b21!important}
+:root[data-theme="dark"] .fix-line,:root[data-theme="dark"] tr.fix-row td,:root[data-theme="dark"] td.fix-cell{background:#2d1516!important}
+:root[data-theme="dark"] .was{color:#fca5a5}
+
 /* ── print ────────────────────────────────── */
 @media print{
   @page{size:A4;margin:6mm}
@@ -149,6 +176,11 @@ tbody tr:nth-child(even) td{background:color-mix(in srgb,var(--ground) 45%,trans
   .node .t2{font-size:5.2pt}
   .arw{font-size:5pt;padding:0 2px}
   .foot{font-size:5.4pt;padding-top:2px}
+  .legend-bar{font-size:5.5pt;padding:2px 5px;margin-bottom:2px;gap:6px}
+  .badge-new,.badge-fix{font-size:4.8pt;padding:0.5px 2.5px}
+  .new-line,.fix-line{padding:1.5px 3.5px;margin:1.5px 0;border-left-width:2px}
+  .was{font-size:5.1pt}
+  .rf .badge-new,.rf .badge-fix{font-size:4.2pt;padding:0.3px 2px;margin-left:2px}
 }
 @media (max-width:760px){
   .g{grid-template-columns:repeat(6,1fr)}
@@ -161,7 +193,7 @@ tbody tr:nth-child(even) td{background:color-mix(in srgb,var(--ground) 45%,trans
 <div class="wrap">
 
 <div class="mast">
-  <h1>Unit 2 — Rapid Revision Sheet</h1>
+  <h1>Unit 2 — Rapid Revision Sheet (Updated &amp; Verified)</h1>
   <p>Applied Ruminant Nutrition-I · VCI MSVE 2016 · Theory Paper I. Four A4 sheets covering scientific feeding, feeding experiments, digestion &amp; metabolism trials, digestibility, feeding standards and balanced rations.</p>
   <div class="meta">
     <span class="tag">B.V.Sc &amp; A.H. II Year</span>
@@ -174,6 +206,10 @@ tbody tr:nth-child(even) td{background:color-mix(in srgb,var(--ground) 45%,trans
 <!-- ═══════════════ SHEET 1 ═══════════════ -->
 <section class="sheet">
   <div class="shead"><span class="num">01</span><h2>Scientific Feeding · Feeding Experiments · Experimental Design</h2><span class="wt">WHY AND HOW WE TEST A FEED</span></div>
+  <div class="legend-bar">
+    <span><span class="badge-new">★ NEWLY ADDED</span> New syllabus coverage added in this revision</span>
+    <span><span class="badge-fix">✎ FIXED</span> Earlier printed error corrected (old wording shown in brackets)</span>
+  </div>
   <div class="g">
 
     <div class="b c5">
@@ -260,7 +296,8 @@ tbody tr:nth-child(even) td{background:color-mix(in srgb,var(--ground) 45%,trans
         <b>weigh the feed offered and the residue left</b>; collect <b>total faeces of 24 h</b>, weigh, mix thoroughly and take a representative <b>aliquot of 1/10th (10%)</b>; do the same for urine.</p>
       <p class="xs"><b>5. Preservation:</b> faeces — add <b>toluene or a few drops of formalin/conc. H₂SO₄</b> to stop fermentation and N loss; store in a cool place; dry at <b>60–70 °C</b> (low temperature, to avoid losing volatile N). Urine — collect in a bottle containing <b>20–25 mL of conc. H₂SO₄ or HCl</b> to hold <b>pH below 3</b>, preventing loss of ammonia and bacterial breakdown of urea.</p>
       <p class="xs"><b>6. Analysis &amp; calculation:</b> run proximate analysis on the composite feed, residue and faeces samples, then compute the digestibility coefficient of each nutrient, and from these DCP and TDN.</p>
-      <div class="fx">Digestibility coefficient (%) = [(Nutrient in feed − Nutrient in faeces) ÷ Nutrient in feed] × 100</div>
+      <p class="xs new-line"><span class="badge-new">★ NEWLY ADDED</span> <b>Feeding level &amp; water norm:</b> feed at a <b>constant (maintenance) level</b> throughout preliminary &amp; collection periods (prevents intake-induced digestibility drift) and provide <i>ad libitum</i> clean drinking water.</p>
+      <div class="fx fix-line" style="white-space:normal"><span class="badge-fix">✎ FIXED</span> Digestibility coefficient (%) = [(Nutrient consumed − Nutrient in faeces) ÷ Nutrient consumed] × 100 <span class="was">(Earlier: "Nutrient in feed" — must subtract residue/orts)</span></div>
       <div class="fx">DCP % = CP % × DC of CP ÷ 100    ·    TDN % = %DCP + %DCF + %DNFE + (%DEE × 2.25)</div>
       <div class="alert"><b>Why the value is called "apparent" digestibility:</b> faeces contain not only undigested feed but also <b>metabolic faecal matter</b> — shed gut epithelium, digestive enzymes, bile, and dead microbes. Subtracting these gives <b>true digestibility</b>, which is always <b>higher</b> than apparent digestibility. The difference is largest for <b>protein</b> and at <b>low levels of intake</b>.</div>
     </div>
@@ -273,7 +310,7 @@ tbody tr:nth-child(even) td{background:color-mix(in srgb,var(--ground) 45%,trans
           <tr><td>Collected</td><td>Feed + <b>faeces</b> only</td><td>Feed + faeces <b>+ urine</b> (± milk, ± gases)</td></tr>
           <tr><td>Measures</td><td>Digestibility, DCP, TDN, DE</td><td><b>Retention</b> of a nutrient — N, Ca, P, energy balance</td></tr>
           <tr><td>Tells you</td><td>How much was <b>absorbed</b></td><td>How much was <b>utilised &amp; stored</b></td></tr>
-          <tr><td>Level</td><td>DE level</td><td>ME and NE level</td></tr>
+          <tr class="fix-row"><td>Level <span class="badge-fix">✎ FIXED</span></td><td>DE level</td><td><b>ME &amp; nutrient retention</b> (NE requires calorimetry / slaughter) <span class="was">(Earlier: "ME and NE level")</span></td></tr>
         </tbody>
       </table></div>
       <div class="fx t2">N balance = N intake − (Faecal N + Urinary N + Milk N)</div>
@@ -296,7 +333,7 @@ tbody tr:nth-child(even) td{background:color-mix(in srgb,var(--ground) 45%,trans
         </tbody>
       </table></div>
       <div class="fx">Digestibility % = 100 − 100 × [ (% Indicator in feed ÷ % Indicator in faeces) × (% Nutrient in faeces ÷ % Nutrient in feed) ]</div>
-      <p class="xs"><b>Indicators — learn both lists.</b> <b>Internal (natural to the feed):</b> <b>lignin</b>, <b>acid insoluble ash (AIA / silica)</b>, indigestible ADF or NDF, plant <b>chromogen</b>, n-alkanes of plant cuticle wax. <b>External (fed deliberately):</b> <b>chromic oxide (Cr₂O₃)</b> — the classic, given as ~<b>10 g twice daily</b> in gelatin capsules or a paper packet; <b>titanium dioxide (TiO₂)</b>; polyethylene glycol (PEG, for liquid phase); rare-earth elements (Yb, Dy); barium sulphate.</p>
+      <p class="xs fix-line"><span class="badge-fix">✎ FIXED</span> <b>Indicators — learn both lists.</b> <b>Internal (natural to the feed):</b> <b>lignin</b>, <b>acid insoluble ash (AIA / silica)</b>, indigestible ADF or NDF, plant <b>chromogen</b>, n-alkanes of plant cuticle wax. <b>External (fed deliberately):</b> <b>chromic oxide (Cr₂O₃)</b> — the classic, given as ~<b>10 g twice daily in cattle</b> (~1–5 g/day in sheep) <span class="was">(Earlier: species unstated)</span> in gelatin capsules or a paper packet; <b>titanium dioxide (TiO₂)</b>; polyethylene glycol (PEG, for liquid phase); rare-earth elements (Yb, Dy); barium sulphate.</p>
       <div class="mnem"><b>Properties of an ideal indicator (5):</b> totally <b>indigestible &amp; unabsorbable</b> · <b>no pharmacological effect</b> on the animal or the microbes · mixes <b>uniformly</b> and passes at the same rate as the digesta · <b>quantitatively recoverable</b> in faeces · easily and accurately <b>estimated in the laboratory</b>.</div>
     </div>
 
@@ -355,9 +392,12 @@ tbody tr:nth-child(even) td{background:color-mix(in srgb,var(--ground) 45%,trans
 
     <div class="b s c12">
       <h3>Comparative evaluation — merits &amp; demerits of the major standards</h3>
+      <p class="xs new-line"><span class="badge-new">★ NEWLY ADDED</span> <b>Uses &amp; significance of feeding standards:</b> ① Basis for formulating balanced, economical rations. ② Objective comparison of feedstuffs (energy/protein value). ③ Farm feed &amp; fodder budgeting. ④ Preventing under/over-feeding and metabolic disorders. ⑤ Standardising feeding experiments across breeds/regions.</p>
       <div class="tw"><table>
         <thead><tr><th>Standard</th><th>Merits</th><th>Demerits</th></tr></thead>
         <tbody>
+          <tr class="new-row"><td><b>Kellner SE</b> <span class="badge-new">★ NEWLY ADDED</span></td><td>Net-energy basis accounting for fat-deposition &amp; fibre heat increment (unlike TDN); ranks roughages vs concentrates accurately</td><td>Assumes mature fattening bullock efficiency applies to milk/growth; needs respiration trials; tedious value-factor corrections</td></tr>
+          <tr class="new-row"><td><b>Armsby NE</b> <span class="badge-new">★ NEWLY ADDED</span></td><td>Separates <b>NE<sub>m</sub></b> and <b>NE<sub>p</sub></b> using direct calorimetry; scientifically sound energy accounting</td><td>Very costly respiration calorimeter needed; limited feed database for tropical roughages</td></tr>
           <tr><td><b>Morrison</b></td><td>Simple <b>DCP + TDN</b> units familiar to Indian teaching; gives a <b>range</b> (minimum–maximum) with a <b>margin of safety</b>; covers many species and classes in one book</td><td><b>Empirical</b>, derived from practical American feeding experience rather than from measured requirements; TDN overvalues roughages; not adjusted for tropical breeds or climate</td></tr>
           <tr><td><b>NRC (USA)</b></td><td>Based on <b>experimentally determined requirements</b>; frequently revised on new research; expressed in modern units (ME, NE<sub>L</sub>, MP, individual amino acids and minerals); species-specific committees</td><td>Gives <b>minimum requirements with no safety margin</b> — must be adjusted for stress; based on <b>temperate breeds, feeds and management</b>; assumes high-quality feeds not available in India</td></tr>
           <tr><td><b>ARC / AFRC (UK)</b></td><td><b>Factorial</b> — separately computes maintenance, growth, pregnancy and lactation and sums them; uses <b>ME and Metabolisable Protein (RDP/RUP)</b>, so it is biologically the most sound; accounts for efficiency of utilisation (k<sub>m</sub>, k<sub>l</sub>, k<sub>f</sub>)</td><td><b>Mathematically complex</b> and not field-friendly; requires feed degradability data most Indian laboratories cannot generate</td></tr>
@@ -382,7 +422,7 @@ tbody tr:nth-child(even) td{background:color-mix(in srgb,var(--ground) 45%,trans
       <p class="xs"><b>Definition (write exactly):</b> A <b>balanced ration</b> is one which supplies <b>all the essential nutrients — energy, protein, minerals, vitamins and water — in the required amount and correct proportion</b>, in a palatable and digestible form, to a given animal <b>for a period of 24 hours</b>, so as to enable it to perform the desired function of maintenance and production efficiently and economically.</p>
       <p class="xs"><b>Characteristics — the 12-point answer:</b></p>
       <p class="xs">① <b>Palatable</b> and acceptable — otherwise intake fails. ② Adequate <b>bulk</b> to satisfy the animal and keep the rumen functioning (never all-concentrate). ③ Slightly <b>laxative</b>, never constipating (include wheat bran, green fodder, molasses). ④ Made of a <b>variety of ingredients</b> — improves amino-acid balance and palatability. ⑤ <b>Economical</b> and built from <b>locally available</b> feeds. ⑥ <b>Free from moulds, mycotoxins, adulterants and anti-nutritional factors.</b> ⑦ Supplies nutrients in the <b>correct proportion — appropriate nutritive ratio</b> for the animal's stage. ⑧ Suited to the <b>species and physiological state</b> (growth, pregnancy, lactation, work). ⑨ Contains adequate <b>green fodder</b> for carotene and B-complex precursors. ⑩ At least <b>one-third of the protein from a leguminous or animal source</b> in young animals. ⑪ Includes <b>mineral mixture ~2% and common salt ~1%</b> of the concentrate. ⑫ <b>Changed gradually</b> — never abruptly — over 7–14 days, to protect the rumen microflora.</p>
-      <div class="clin"><b>Standard Indian concentrate mixture (write this if asked to formulate):</b> Maize/grain <b>30–35%</b> · Groundnut or mustard cake <b>25–30%</b> · Wheat bran / rice polish <b>25–30%</b> · Deoiled cake or pulse chuni <b>10%</b> · Mineral mixture <b>2%</b> · Common salt <b>1%</b>. Target: <b>CP 22% (BIS Type I) / 20% (BIS Type II), TDN 70%</b>.</div>
+      <div class="clin fix-line"><span class="badge-fix">✎ FIXED</span> <b>Standard Indian concentrate mixture (write this if asked to formulate):</b> Maize/grain <b>30–35%</b> · Groundnut or mustard cake <b>25–30%</b> · Wheat bran / rice polish <b>25–30%</b> · Deoiled cake or pulse chuni <b>10%</b> · Mineral mixture <b>2%</b> · Common salt <b>1%</b>. Target: <b>CP 22% (BIS Type I) / 20% (BIS Type II)</b>, TDN 70% <span class="was">(Earlier PDF error: "CP 18–20%, BIS Type I")</span>.</div>
     </div>
 
     <div class="b a c6">
@@ -419,7 +459,7 @@ tbody tr:nth-child(even) td{background:color-mix(in srgb,var(--ground) 45%,trans
         <div><span class="q">Faeces drying temperature</span> — <span class="ans">60–70 °C</span></div>
         <div><span class="q">Why "apparent" digestibility</span> — <span class="ans">Metabolic faecal matter not deducted</span></div>
         <div><span class="q">True digestibility is</span> — <span class="ans">Always higher than apparent</span></div>
-        <div><span class="q">Classic external indicator</span> — <span class="ans">Chromic oxide, 10 g twice daily</span></div>
+        <div class="fix-line"><span class="q">Classic external indicator <span class="badge-fix">✎ FIXED</span></span> — <span class="ans">Chromic oxide, ~10 g BID in cattle (~1–5 g/d sheep) <span class="was">(Earlier: species omitted)</span></span></div>
         <div><span class="q">Internal indicators</span> — <span class="ans">Lignin, AIA, chromogen, iADF</span></div>
         <div><span class="q">In-vitro two-stage method</span> — <span class="ans">Tilley &amp; Terry, 1963 (48 h + 48 h)</span></div>
         <div><span class="q">Technique giving RDP/RUP</span> — <span class="ans">In-sacco nylon bag</span></div>
@@ -448,6 +488,7 @@ tbody tr:nth-child(even) td{background:color-mix(in srgb,var(--ground) 45%,trans
         <div><span class="q">N balance at maintenance</span> — <span class="ans">Zero / equilibrium</span></div>
         <div><span class="q">NE method needing no calorimeter</span> — <span class="ans">Comparative slaughter</span></div>
         <div><span class="q">Ideal indicator property</span> — <span class="ans">Indigestible, inert, uniformly mixed, fully recoverable, easily assayed</span></div>
+        <div class="new-line"><span class="q">BIS IS:2052 cattle feed CP <span class="badge-new">★ NEWLY ADDED</span></span> — <span class="ans">Type I 22% · Type II 20%</span></div>
       </div>
     </div>
 

@@ -116,6 +116,33 @@ tbody tr:nth-child(even) td{background:color-mix(in srgb,var(--ground) 45%,trans
 .foot{font-size:9px;color:var(--ink-3);text-align:center;padding-top:4px;
   border-top:1px solid var(--rule-soft);margin-top:auto;font-family:"JetBrains Mono",monospace;letter-spacing:.04em}
 
+/* ── update hallmarks (newly added & error fixed) ── */
+.legend-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:4px 8px;margin-bottom:4px;
+  border:1px solid var(--rule);background:color-mix(in srgb,var(--ground) 55%,var(--paper));font-size:9px;
+  -webkit-print-color-adjust:exact;print-color-adjust:exact}
+.badge-new,.badge-fix{display:inline-block;font-family:"JetBrains Mono",monospace;font-size:7.5px;font-weight:700;
+  letter-spacing:.05em;padding:1px 4px;border-radius:2px;vertical-align:middle;text-transform:uppercase;
+  -webkit-print-color-adjust:exact;print-color-adjust:exact}
+.badge-new{background:#daf5ea;color:#085c42;border:1px solid #0b6e4f}
+.badge-fix{background:#fde2e2;color:#991b1b;border:1px solid #b91c1c}
+.b.new-card{border-top-color:#0b6e4f;background:#f5fcf9;box-shadow:inset 0 0 0 1px #a7e3cb;
+  -webkit-print-color-adjust:exact;print-color-adjust:exact}
+.b.new-card>h3{color:#085c42}
+.new-line{background:#eefaf4;border-left:3px solid #0b6e4f;padding:2.5px 5px;margin:2.5px 0;
+  -webkit-print-color-adjust:exact;print-color-adjust:exact}
+.fix-line{background:#fff1f1;border-left:3px solid #b91c1c;padding:2.5px 5px;margin:2.5px 0;
+  -webkit-print-color-adjust:exact;print-color-adjust:exact}
+tr.new-row td{background:#eefaf4!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+tr.fix-row td{background:#fff1f1!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+td.fix-cell{background:#fff1f1!important;border-left:2.5px solid #b91c1c;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.was{color:#7f1d1d;font-size:8.5px;font-weight:600}
+:root[data-theme="dark"] .badge-new{background:#0d3327;color:#5fe3b6;border-color:#26a67e}
+:root[data-theme="dark"] .badge-fix{background:#3c1618;color:#ff8a80;border-color:#e05252}
+:root[data-theme="dark"] .b.new-card{background:#0d241c;box-shadow:inset 0 0 0 1px #1d5c46}
+:root[data-theme="dark"] .new-line,:root[data-theme="dark"] tr.new-row td{background:#0f2b21!important}
+:root[data-theme="dark"] .fix-line,:root[data-theme="dark"] tr.fix-row td,:root[data-theme="dark"] td.fix-cell{background:#2d1516!important}
+:root[data-theme="dark"] .was{color:#fca5a5}
+
 /* ── print ────────────────────────────────── */
 @media print{
   @page{size:A4;margin:6mm}
@@ -149,6 +176,11 @@ tbody tr:nth-child(even) td{background:color-mix(in srgb,var(--ground) 45%,trans
   .node .t2{font-size:5.2pt}
   .arw{font-size:5pt;padding:0 2px}
   .foot{font-size:5.4pt;padding-top:2px}
+  .legend-bar{font-size:5.5pt;padding:2px 5px;margin-bottom:2px;gap:6px}
+  .badge-new,.badge-fix{font-size:4.8pt;padding:0.5px 2.5px}
+  .new-line,.fix-line{padding:1.5px 3.5px;margin:1.5px 0;border-left-width:2px}
+  .was{font-size:5.1pt}
+  .rf .badge-new,.rf .badge-fix{font-size:4.2pt;padding:0.3px 2px;margin-left:2px}
 }
 @media (max-width:760px){
   .g{grid-template-columns:repeat(6,1fr)}
@@ -161,19 +193,23 @@ tbody tr:nth-child(even) td{background:color-mix(in srgb,var(--ground) 45%,trans
 <div class="wrap">
 
 <div class="mast">
-  <h1>Unit 4 — Rapid Revision Sheet</h1>
-  <p>Applied Non-Ruminant Nutrition · VCI MSVE 2016 · Theory Paper II. Five A4 sheets covering swine, equine, poultry, ducks, quail, turkey, rabbits, laboratory animals, dogs, cats and captive wild animals.</p>
+  <h1>Unit 4 — Rapid Revision Sheet (Updated &amp; Verified)</h1>
+  <p>Applied Non-Ruminant Nutrition · VCI MSVE 2016 · Theory Paper II. Six A4 sheets covering swine, equine, poultry, ducks, quail, turkey, rabbits, laboratory animals, dogs, cats, captive wild animals, worked rations and metabolic disorders.</p>
   <div class="meta">
     <span class="tag">B.V.Sc &amp; A.H. II Year</span>
     <span class="tag t">Paper II · 100 Marks</span>
     <span class="tag a">17 Syllabus Topics</span>
-    <span class="tag p">Print → A4 · 5 pages</span>
+    <span class="tag p">Print → A4 · 6 pages</span>
   </div>
 </div>
 
 <!-- ═══════════════ SHEET 1 ═══════════════ -->
 <section class="sheet">
   <div class="shead"><span class="num">01</span><h2>Non-Ruminant Principles · Determining Requirements · BIS &amp; ICAR Standards</h2><span class="wt">THE FRAMEWORK</span></div>
+  <div class="legend-bar">
+    <span><span class="badge-new">★ NEWLY ADDED</span> New syllabus coverage added in this revision</span>
+    <span><span class="badge-fix">✎ FIXED</span> Earlier printed error corrected (old wording shown in brackets)</span>
+  </div>
   <div class="g">
 
     <div class="b c6">
@@ -213,21 +249,24 @@ tbody tr:nth-child(even) td{background:color-mix(in srgb,var(--ground) 45%,trans
       <div class="tw"><table>
         <thead><tr><th>Feed</th><th>Class</th><th>CP (min)</th><th>Energy</th><th>Other limits</th></tr></thead>
         <tbody>
-          <tr><td rowspan="2"><b>Compounded cattle feed</b><br><span class="xs">BIS IS:2052</span></td><td>Type I</td><td class="mn">22%</td><td class="mn">TDN 70%</td><td rowspan="2">Crude fibre max <b>12%</b> · Acid insoluble ash max <b>4%</b> · Salt max <b>2%</b> · Moisture max <b>11%</b></td></tr>
-          <tr><td>Type II</td><td class="mn">20%</td><td class="mn">TDN 65%</td></tr>
-          <tr><td rowspan="3"><b>Broiler feed</b><br><span class="xs">BIS IS:1374-2007</span></td><td>Pre-starter (0–7 d)</td><td class="mn">23%</td><td class="mn">ME 3000 kcal/kg</td><td rowspan="3">Ca <b>0.9–1.0%</b> · Available P <b>0.40–0.45%</b> · Lysine 1.00–1.30% · Methionine 0.45–0.50%</td></tr>
+          <tr class="fix-row"><td rowspan="2"><b>Compounded cattle feed</b> <span class="badge-fix">✎ FIXED</span><br><span class="xs">BIS IS:2052 <i>(Ruminant ref.)</i></span></td><td>Type I</td><td class="mn">22%</td><td class="mn">TDN 70%*</td><td>CF max <b>10%</b> · AIA max <b>2.5–3.0%</b> · Salt max <b>1%</b> · Moist. max 11% <span class="was">(Earlier: lumped CF 12%, AIA 4%, Salt 2%)</span></td></tr>
+          <tr class="fix-row"><td>Type II</td><td class="mn">20%</td><td class="mn">TDN 65%*</td><td>CF max <b>12%</b> · AIA max <b>3.0–4.0%</b> · Salt max <b>1%</b> · (*TDN is ICAR benchmark)</td></tr>
+          <tr><td rowspan="3"><b>Broiler feed</b><br><span class="xs">BIS IS:1374-2007</span></td><td>Pre-starter (0–7 d)</td><td class="mn">23%</td><td class="mn">ME 3000 kcal/kg</td><td rowspan="3">Ca <b>1.0%</b> · Available P <b>0.45%</b> · Lysine 1.00–1.30% · Methionine 0.45–0.50%</td></tr>
           <tr><td>Starter (8–21 d)</td><td class="mn">22%</td><td class="mn">ME 3100 kcal/kg</td></tr>
           <tr><td>Finisher (22–42 d)</td><td class="mn">20%</td><td class="mn">ME 3200 kcal/kg</td></tr>
-          <tr><td rowspan="3"><b>Layer feed</b><br><span class="xs">BIS IS:1374-2007</span></td><td>Chick mash (0–8 wk)</td><td class="mn">20%</td><td class="mn">ME 2800</td><td>Ca 1.0% · Available P 0.45%</td></tr>
-          <tr><td>Grower mash (9–18 wk)</td><td class="mn">16%</td><td class="mn">ME 2500</td><td>Ca 1.0% · Available P 0.40%</td></tr>
-          <tr><td>Layer mash (Phase I/II)</td><td class="mn">18% / 16%</td><td class="mn">ME 2750 / 2700</td><td><b>Ca 3.5–4.25%</b> · Available P 0.35–0.40%</td></tr>
+          <tr><td rowspan="3"><b>Layer feed</b> <span class="badge-fix">✎ FIXED</span><br><span class="xs">BIS IS:1374-2007 vs ICAR</span></td><td>Chick mash (0–8 wk)</td><td class="mn">20%</td><td class="mn">ME 2800</td><td>Ca 1.0% · Available P 0.45%</td></tr>
+          <tr class="fix-row"><td>Grower mash (9–20 wk)</td><td class="mn">16%</td><td class="mn">ME 2500</td><td>Ca 1.0% · Available P 0.40–0.45% <span class="was">(Earlier: listed 9–18 wk)</span></td></tr>
+          <tr class="fix-row"><td>Layer (Ph I 21–45 / Ph II 46–72 wk)</td><td class="mn">18% / 16%</td><td class="mn"><b>BIS:</b> 2600 / 2400<br><i>ICAR:</i> 2750 / 2700</td><td><b>BIS Ca: 3.0% / 3.5%</b> (<i>ICAR: 3.5–4.25%</i>) · Avail P 0.35–0.45% <span class="was">(Earlier: ICAR numbers labelled as BIS)</span></td></tr>
+          <tr class="new-row"><td rowspan="3"><b>Swine feed</b> <span class="badge-new">★ NEWLY ADDED</span><br><span class="xs">BIS IS:7472</span></td><td>Starter / Creep (≤15 kg)</td><td class="mn">20%</td><td class="mn">ME 3360</td><td>CF max 5% · Ca 0.6% · Avail P 0.6% · Lys ~0.9–1.1%</td></tr>
+          <tr class="new-row"><td>Growth meal (wean–35 kg)</td><td class="mn">18%</td><td class="mn">ME 3170</td><td>CF max 6% · Ca 0.6% · Avail P 0.4% · Lys ~0.75%</td></tr>
+          <tr class="new-row"><td>Finisher / Breeding (&gt;35 kg)</td><td class="mn">16%</td><td class="mn">ME 3170</td><td>CF max 8% · Ca 0.6% · Avail P 0.5% · Moisture max 10% · AIA max 4%</td></tr>
         </tbody>
       </table></div>
       <p class="xs"><b>Calorie : protein ratio</b> (kcal ME per kg ÷ % CP) — broiler starter ≈ <span class="num-hl">130–140</span>, broiler finisher ≈ <span class="num-hl">150–160</span>, layer ≈ <span class="num-hl">150–170</span>. <b>Birds eat to satisfy their energy requirement</b>: if the ratio widens (energy too high relative to protein) the bird stops eating before it has taken in enough protein and becomes fat with poor growth or small eggs; if it narrows, expensive protein is burnt as energy. <b>Always change protein and energy together.</b></p>
     </div>
 
   </div>
-  <div class="foot">SHEET 1 / 5 · NON-RUMINANT PRINCIPLES &amp; STANDARDS · ANIMAL NUTRITION UNIT 4 · VCI MSVE 2016</div>
+  <div class="foot">SHEET 1 / 6 · NON-RUMINANT PRINCIPLES &amp; STANDARDS · ANIMAL NUTRITION UNIT 4 · VCI MSVE 2016</div>
 </section>
 
 <!-- ═══════════════ SHEET 2 ═══════════════ -->
@@ -251,28 +290,30 @@ tbody tr:nth-child(even) td{background:color-mix(in srgb,var(--ground) 45%,trans
         </tbody>
       </table></div>
       <div class="clin"><b>Piglet must-knows:</b> ① <b>Iron-dextran 150–200 mg IM on day 3</b> — sow's milk is iron-poor and confined piglets have no soil contact ⇒ otherwise <b>piglet anaemia</b>. ② Colostrum within 12 h. ③ Creep feed early. ④ Clean water always. <b>Flushing</b> the gilt/sow (extra feed 10–14 days before mating) raises ovulation rate.</div>
-      <p class="xs"><b>Deficiency signs unique to pigs:</b> <b>parakeratosis</b> (Zn, aggravated by high dietary Ca), <b>goose-stepping</b> (pantothenic acid), <b>mulberry heart &amp; hepatosis dietetica</b> (Vitamin E/Se), <b>salt poisoning</b> (water deprivation with normal salt intake), and <b>gossypol toxicity</b> from cottonseed cake.</p>
+      <p class="xs new-line"><span class="badge-new">★ NEWLY ADDED</span> <b>Daily feed &amp; water intake:</b> Grower <b>1.5–2.2 kg/d</b>; Finisher <b>2.5–3.0 kg/d</b>; Water <b>2.5–3 L/kg feed</b> (lactating sow <b>15–25 L/day</b>).</p>
+      <p class="xs fix-line"><span class="badge-fix">✎ FIXED</span> <b>Deficiency signs &amp; toxicities notable in pigs</b> <span class="was">(Earlier: labelled all as "deficiency signs unique to pigs")</span>: <b>parakeratosis</b> (Zn, aggravated by high dietary Ca), <b>goose-stepping</b> (pantothenic acid), <b>mulberry heart &amp; hepatosis dietetica</b> (Vitamin E/Se), <b>salt poisoning</b> (water deprivation toxicity), and <b>gossypol toxicity</b> from cottonseed cake.</p>
     </div>
 
     <div class="b t c6">
       <h3>Equine — the hind-gut fermenter</h3>
       <p class="xs"><b>Digestive peculiarities — the six that explain every feeding rule:</b> ① <b>Small stomach</b> (8–15 L, only ~10% of GIT capacity) ⇒ small frequent meals. ② <b>No gall bladder</b> ⇒ continuous bile flow, poor tolerance of large fat loads. ③ Enormous <b>caecum and colon</b> (~60% of GIT) housing the microbial population ⇒ fibre is fermented <b>after</b> the small intestine, so microbial protein and B vitamins are synthesised <b>too far down to be well used</b>. ④ Therefore <b>dietary protein quality matters</b> (lysine is first limiting) unlike in a ruminant. ⑤ Cannot vomit. ⑥ Grazing animal designed to eat for 16 h a day.</p>
       <div class="tw"><table>
-        <thead><tr><th>Class</th><th>CP</th><th>Feeding note</th></tr></thead>
+        <thead><tr><th>Class</th><th>CP</th><th>Energy (DE) &amp; Roughage:Conc <span class="badge-new">★ NEWLY ADDED</span></th><th>Feeding note</th></tr></thead>
         <tbody>
-          <tr><td><b>Foal / creep</b></td><td class="mn">16–18%</td><td>Creep from 1–2 months; needs high-quality protein &amp; lysine, Ca and P for skeletal growth</td></tr>
-          <tr><td><b>Weanling / Yearling</b></td><td class="mn">14–16%</td><td>Steady growth — over-feeding energy causes <b>developmental orthopaedic disease</b></td></tr>
-          <tr><td><b>Broodmare</b></td><td class="mn">12–14%</td><td>Extra in the <b>last 3 months</b> of gestation and heavily in <b>early lactation</b> (mare milk peaks at 2 months)</td></tr>
-          <tr><td><b>Stallion</b></td><td class="mn">12–14%</td><td>Maintenance +25% in the breeding season; keep fit, not fat</td></tr>
-          <tr><td><b>Working / race horse</b></td><td class="mn">10–12%</td><td>Energy-dense with fat and grain; <b>electrolytes (Na, K, Cl) after sweating</b>; protein need rises only slightly</td></tr>
+          <tr><td><b>Foal / creep</b></td><td class="mn">16–18%</td><td class="mn new-line">13–15 Mcal/d · 30:70→50:50</td><td>Creep from 1–2 months; high-quality protein &amp; lysine, Ca and P</td></tr>
+          <tr><td><b>Weanling / Yearling</b></td><td class="mn">14–16%</td><td class="mn new-line">17–21 Mcal/d · 50:50</td><td>Steady growth — excess energy causes <b>developmental orthopaedic disease</b></td></tr>
+          <tr><td><b>Broodmare</b></td><td class="mn">12–14%</td><td class="mn new-line">18–28 Mcal/d · 70:30→60:40</td><td>Extra in <b>last 3 months</b> of gestation &amp; heavily in <b>early lactation</b> (milk peaks 2 mo)</td></tr>
+          <tr><td><b>Stallion</b></td><td class="mn">12–14%</td><td class="mn new-line">18–21 Mcal/d · 75:25</td><td>Maintenance +25% in breeding season; keep fit, not fat</td></tr>
+          <tr><td><b>Working / race horse</b></td><td class="mn">10–12%</td><td class="mn new-line">20–35 Mcal/d · 60:40→50:50</td><td>Energy-dense with fat &amp; grain; <b>electrolytes (Na, K, Cl)</b> after sweating (Idle: 15–17 Mcal, 80:20–100% hay)</td></tr>
         </tbody>
       </table></div>
+      <p class="xs new-line"><span class="badge-new">★ NEWLY ADDED</span> <b>Common equine feeds:</b> Oats (gold-standard cereal, safer fibre hull), barley (crush/boil), Bengal gram, wheat bran (laxative mash), linseed, molasses; clean dust-free grass/doob/lucerne hay.</p>
       <div class="alert"><b>The five golden rules of horse feeding:</b> ① <b>Feed little and often</b> (3–4 meals). ② <b>Roughage first and always — a minimum of 1% of body weight as long-stem forage</b>, ideally 1.5–2%. ③ <b>Make every change gradually</b> over 7–14 days. ④ <b>Water before feeding</b>, and never work a horse immediately after a full feed. ⑤ Feed <b>by weight, not by volume</b>, and keep to a fixed routine. Total DM intake <b>1.5–3% of body weight</b>.</div>
       <p class="xs"><b>Nutritional disorders of the horse:</b> <b>Colic</b> (sudden change, mouldy feed, sand, inadequate water) · <b>Laminitis</b> (grain overload, lush pasture — hind-gut acidosis) · <b>Azoturia / "Monday morning disease" / tying-up</b> (full grain ration continued during a rest day, then sudden work) · <b>"Big head" (osteodystrophia fibrosa)</b> from <b>high-oxalate</b> tropical grasses binding calcium · <b>Monensin poisoning</b> — an ionophore intended for cattle is <b>fatal</b> to horses.</p>
     </div>
 
   </div>
-  <div class="foot">SHEET 2 / 5 · SWINE &amp; EQUINE · ANIMAL NUTRITION UNIT 4 · VCI MSVE 2016</div>
+  <div class="foot">SHEET 2 / 6 · SWINE &amp; EQUINE · ANIMAL NUTRITION UNIT 4 · VCI MSVE 2016</div>
 </section>
 
 <!-- ═══════════════ SHEET 3 ═══════════════ -->
@@ -302,26 +343,28 @@ tbody tr:nth-child(even) td{background:color-mix(in srgb,var(--ground) 45%,trans
         <thead><tr><th>Phase</th><th>Age</th><th>CP</th><th>ME</th><th>Ca</th></tr></thead>
         <tbody>
           <tr><td><b>Chick mash</b></td><td>0–8 wk</td><td class="mn">20%</td><td class="mn">2800</td><td class="mn">1.0%</td></tr>
-          <tr><td><b>Grower mash</b></td><td>9–18 wk</td><td class="mn">16%</td><td class="mn">2500</td><td class="mn">1.0%</td></tr>
-          <tr><td><b>Layer mash</b></td><td>19–45+ wk</td><td class="mn">18% / 16%</td><td class="mn">2750 / 2700</td><td class="mn"><b>3.5–4.25%</b></td></tr>
+          <tr class="fix-row"><td><b>Grower mash</b></td><td>9–20 wk</td><td class="mn">16%</td><td class="mn">2500</td><td class="mn">1.0%</td></tr>
+          <tr class="fix-row"><td><b>Layer mash</b> <span class="badge-fix">✎ FIXED</span></td><td>21–72 wk</td><td class="mn">18% / 16%</td><td class="mn">2600/2400 (BIS)<br>2750/2700 (ICAR)</td><td class="mn"><b>3.0–3.5%</b> (BIS)<br>up to 4.25%</td></tr>
         </tbody>
       </table></div>
       <p class="xs"><b>Intake &amp; output:</b> a layer eats <b>110–120 g/day</b> and lays an egg whose shell contains about <b>2 g of calcium</b> — roughly <b>10% of her entire body calcium every single day</b>. That figure alone explains the whole calcium strategy.</p>
       <p class="xs"><b>Calcium strategy — the marks-fetching detail:</b> supply part of the calcium as <b>coarse particulate limestone or oyster shell</b> rather than all as fine powder. Coarse particles are retained in the gizzard and dissolve slowly, releasing calcium <b>during the night</b> when shell calcification actually occurs. Feed the calcium-rich portion in the <b>afternoon/evening</b>. Also ensure Vitamin D₃, phosphorus and manganese.</p>
       <p class="xs"><b>Grower restriction:</b> pullets are restricted in the growing phase to prevent over-fat birds, delay sexual maturity to the target age and achieve uniform body weight at housing — uniformity, not weight, predicts peak production.</p>
-      <div class="clin"><b>Layer disorders to name:</b> <b>Cage layer fatigue</b> (Ca/P/D₃ — osteoporosis and paralysis in caged birds), <b>thin/soft shells</b> (Ca, D₃, heat stress), <b>fatty liver haemorrhagic syndrome</b> (excess energy, choline/methionine deficiency), <b>prolapse</b> (over-fat, early maturity). In heat stress add <b>sodium bicarbonate</b> and raise nutrient density because intake falls.</div>
+      <p class="xs new-line"><span class="badge-new">★ NEWLY ADDED</span> <b>Breeder nutrition:</b> <b>Layer/Broiler breeders</b> need CP 15–17%, ME 2750–2850, Ca 2.75–3.25%, plus boosted <b>Vit E, Se, riboflavin (B₂), biotin, Mn &amp; Zn</b> for hatchability and chick vigour; male breeders get lower Ca (~1%) and controlled feed to avoid obesity.</p>
+      <div class="clin"><b>Layer disorders to name:</b> <b>Cage layer fatigue</b> (Ca/P/D₃ — osteoporosis and paralysis in caged birds), <b>thin/soft shells</b> (Ca, D₃, heat stress), <b>fatty liver haemorrhagic syndrome</b> (excess energy, choline/methionine deficiency), <b>prolapse</b> (over-fat, early maturity), <span class="new-line"><b>visceral/articular gout</b> (excess Ca in growers, high protein, Vit A deficit, water deprivation)</span>. In heat stress add <b>sodium bicarbonate</b> and raise nutrient density because intake falls.</div>
     </div>
 
     <div class="b p c6">
-      <h3>Ducks, quails &amp; turkeys</h3>
+      <h3>Ducks, quails &amp; turkeys · Conventional &amp; unconventional feeds</h3>
       <div class="tw"><table>
-        <thead><tr><th>Bird</th><th>Starter CP</th><th>Distinctive requirement</th></tr></thead>
+        <thead><tr><th>Bird</th><th>Starter CP</th><th>Grower / Layer &amp; Distinctive Need <span class="badge-fix">✎ FIXED</span></th></tr></thead>
         <tbody>
-          <tr><td><b>Duck</b></td><td class="mn">20–22%</td><td>Markedly <b>higher niacin (~55 mg/kg)</b> — deficiency causes <b>bowed legs and leg weakness</b>. Prefers <b>wet mash</b> and needs water to swallow. Better able to use fibrous and unconventional feeds; excellent scavenger in paddy fields</td></tr>
-          <tr><td><b>Japanese quail</b></td><td class="mn">27%</td><td><b>The highest protein requirement of any domestic bird</b>; very small particle size; matures at 6 weeks and lays at 6–7 weeks</td></tr>
-          <tr><td><b>Turkey</b></td><td class="mn">28%</td><td>Very high protein and lysine early; prone to <b>starve-out</b> (poults must be taught to eat and drink); needs high niacin and riboflavin</td></tr>
+          <tr><td><b>Duck</b></td><td class="mn">20–22%</td><td><span class="new-line">Grower 16%, Layer 18%, Ca 3.0%.</span> Markedly <b>higher niacin (~55 mg/kg)</b> — deficiency causes <b>bowed legs</b>. Prefers <b>wet mash</b>; good paddy scavenger</td></tr>
+          <tr class="fix-row"><td><b>Japanese quail</b></td><td class="mn">24–27%</td><td><span class="new-line">Finisher/Layer 20–22%, Ca 2.5–3.0%.</span> <b>Highest CP among small egg/meat birds</b> <span class="was">(Earlier: called highest overall despite Turkey 28%)</span>; tiny mash; lays at 6–7 wk</td></tr>
+          <tr><td><b>Turkey</b></td><td class="mn"><b>28%</b></td><td><span class="new-line">Grower 22–19%, Finisher 16–14%, Breeder 14%.</span> <b>Highest starter CP (28%)</b> &amp; lysine; prone to <b>starve-out</b>; needs high niacin &amp; riboflavin</td></tr>
         </tbody>
       </table></div>
+      <p class="xs new-line"><span class="badge-new">★ NEWLY ADDED</span> <b>Conventional poultry &amp; swine feeds:</b> Maize/jowar/bajra (45–60%, energy), soybean meal (15–30%, Lys-rich), GNC (10–15%, aflatoxin risk), fish meal (5–8%, Met/Lys/Ca/P), rice polish/DORB (10–20%), vegetable oil (1–4%), limestone/shell grit, DCP, salt (0.3–0.4%). Note: limit fish meal in finishers to avoid fishy meat/egg taint.</p>
       <p class="xs"><b>Unconventional feed ingredients for poultry &amp; swine</b> — name and limit them: de-oiled rice bran, maize gluten, sunflower and safflower cake, <b>sal seed meal</b> (tannins), <b>mahua cake</b> (saponins), <b>karanj cake</b> (karanjin — bitter principles), <b>silkworm pupae meal</b> (high protein, rancidity risk), <b>azolla</b>, spirulina, single-cell protein, <b>slaughterhouse and poultry by-product meal</b>, dried bakery waste, molasses, tapioca/cassava (HCN — must be sun-dried), and fruit/vegetable processing waste. The three limits that must always be respected: <b>fibre content, anti-nutritional factors, and consistency of supply.</b></p>
     </div>
 
@@ -334,11 +377,11 @@ tbody tr:nth-child(even) td{background:color-mix(in srgb,var(--ground) 45%,trans
           <tr><td><b>Curled-toe paralysis</b></td><td>Riboflavin (B₂)</td></tr>
           <tr><td><b>Encephalomalacia — "crazy chick"</b></td><td>Vitamin E</td></tr>
           <tr><td><b>Exudative diathesis</b></td><td>Vitamin E + Selenium</td></tr>
-          <tr><td><b>Fatty Liver &amp; Kidney Syndrome</b></td><td>Biotin</td></tr>
+          <tr class="fix-row"><td><b>"Spectacle eye", FLKS, foot-pad dermatitis</b> <span class="badge-fix">✎ FIXED</span></td><td><b>Biotin (B₇)</b> <span class="was">(Earlier: "spectacle eye" was under B₅)</span></td></tr>
           <tr><td><b>Rickets / soft beak &amp; bones</b></td><td>Vitamin D₃, Ca or P</td></tr>
           <tr><td><b>Cage layer fatigue</b></td><td>Ca, P, Vitamin D₃</td></tr>
           <tr><td><b>Nutritional roup, xerophthalmia</b></td><td>Vitamin A</td></tr>
-          <tr><td><b>"Spectacle eye", dermatitis of feet</b></td><td>Pantothenic acid (B₅)</td></tr>
+          <tr class="fix-row"><td><b>Mouth-corner &amp; toe dermatitis</b> <span class="badge-fix">✎ FIXED</span></td><td>Pantothenic acid (B₅)</td></tr>
           <tr><td><b>Bowed legs in ducklings</b></td><td>Niacin</td></tr>
           <tr><td><b>Haemorrhage, poor clotting</b></td><td>Vitamin K</td></tr>
           <tr><td><b>Poor feathering, megaloblastic anaemia</b></td><td>Folic acid</td></tr>
@@ -348,7 +391,7 @@ tbody tr:nth-child(even) td{background:color-mix(in srgb,var(--ground) 45%,trans
     </div>
 
   </div>
-  <div class="foot">SHEET 3 / 5 · POULTRY NUTRITION · ANIMAL NUTRITION UNIT 4 · VCI MSVE 2016</div>
+  <div class="foot">SHEET 3 / 6 · POULTRY NUTRITION · ANIMAL NUTRITION UNIT 4 · VCI MSVE 2016</div>
 </section>
 
 <!-- ═══════════════ SHEET 4 ═══════════════ -->
@@ -361,20 +404,21 @@ tbody tr:nth-child(even) td{background:color-mix(in srgb,var(--ground) 45%,trans
       <p class="xs"><b>RABBIT — hind-gut fermenter with a unique trick.</b> Diet: <b>CP 16–18%</b>, <b>crude fibre 12–16%</b> (a <b>minimum of 12% is essential</b> — low fibre causes enteritis and mucoid enteropathy), ME ~2500 kcal/kg, Ca 0.5–1.0%. Fed as pellets plus green fodder.</p>
       <div class="clin"><b>Caecotrophy (coprophagy) — always asked.</b> The rabbit produces <b>two kinds of faeces</b>: hard, dry pellets voided during the day, and soft, mucus-coated <b>caecotrophs (night faeces)</b> which it takes directly from the anus and swallows whole. These caecotrophs are rich in <b>microbial protein and B vitamins</b> synthesised in the caecum, and re-ingesting them recovers nutrients that would otherwise be lost past the site of absorption. Preventing caecotrophy (e.g. by a collar) causes growth failure — proof that it is nutritionally essential, not a vice.</div>
       <div class="tw"><table>
-        <thead><tr><th>Lab animal</th><th>CP</th><th>Distinctive requirement</th></tr></thead>
+        <thead><tr><th>Lab animal</th><th>CP · ME · Intake <span class="badge-new">★ NEWLY ADDED</span></th><th>Distinctive requirement</th></tr></thead>
         <tbody>
-          <tr><td><b>Rat</b></td><td class="mn">20–24%</td><td>Omnivore; practises coprophagy for B vitamins; the classic model for PER and BV assays</td></tr>
-          <tr><td><b>Mouse</b></td><td class="mn">18–20%</td><td>High metabolic rate ⇒ high energy density; needs frequent access to feed &amp; water</td></tr>
-          <tr><td><b>Guinea pig</b></td><td class="mn">18–20%</td><td><b>Requires dietary Vitamin C (10–30 mg/day) — cannot synthesise it</b> ⇒ scurvy; also needs <b>high fibre (~15%)</b> and, being a strict herbivore, is very sensitive to antibiotic-induced enterotoxaemia</td></tr>
-          <tr><td><b>Hamster / gerbil</b></td><td class="mn">16–20%</td><td>Prone to obesity; hoards feed</td></tr>
+          <tr><td><b>Rat</b></td><td class="mn">20–24% · 3000 kcal<br><span class="new-line">Fat 5% · CF 5% · 15–20 g/d</span></td><td>Omnivore; practises coprophagy for B vitamins; classic model for PER and BV assays; Ca 0.5%, P 0.4%</td></tr>
+          <tr><td><b>Mouse</b></td><td class="mn">18–20% · 3200 kcal<br><span class="new-line">Fat 5–8% · 4–6 g/d</span></td><td>High metabolic rate ⇒ high energy density; needs frequent access to feed &amp; water</td></tr>
+          <tr><td><b>Guinea pig</b></td><td class="mn">18–20% · 2800 kcal<br><span class="new-line">CF 12–16% · 30–50 g/d</span></td><td><b>Requires dietary Vitamin C (10–30 mg/day) — cannot synthesise it</b> ⇒ scurvy; strict herbivore sensitive to antibiotic enterotoxaemia</td></tr>
+          <tr><td><b>Hamster / gerbil</b></td><td class="mn">16–20% · <span class="new-line">10–15 g/d</span></td><td>Prone to obesity; hoards feed</td></tr>
         </tbody>
       </table></div>
-      <p class="xs"><b>General laboratory-animal principles:</b> diets must be <b>chemically defined, batch-consistent, sterilisable (autoclaving destroys vitamins ⇒ over-fortify), and free from contaminants</b>, because the animal's nutrition is an experimental variable. Provide <i>ad libitum</i> clean water and a fixed photoperiod.</p>
+      <p class="xs"><b>Lab &amp; rabbit diet prep:</b> diets must be <b>chemically defined, batch-consistent, pelleted</b> (prevents sorting/dust; rabbit pellets 3–5 mm, ~80–120 g/d + green/hay), <b>sterilisable</b> (autoclaving destroys vitamins ⇒ over-fortify B₁, A, E, C), and contaminant-free. <i>Ad lib</i> water &amp; fixed photoperiod.</p>
     </div>
 
     <div class="b c c6">
       <h3>Dog &amp; cat</h3>
       <p class="xs"><b>DOG — an omnivorous carnivore.</b> Adult maintenance <b>CP 18–22%</b>, fat 8–15%; puppy/lactating bitch <b>CP 25–30%</b>. Energy: <b>ME ≈ 130 kcal × W<sup>0.75</sup></b> per day for an adult; puppies and lactating bitches need 2–4×. <b>Dogs have no dietary carbohydrate requirement</b> (glucose can be made from protein and glycerol) but tolerate starch well. Requires <b>arginine</b>; some breeds need <b>taurine</b> (deficiency ⇒ dilated cardiomyopathy). Feed adults once or twice daily; large breeds need <b>controlled growth and correct Ca:P</b> — over-supplementing calcium causes developmental orthopaedic disease.</p>
+      <p class="xs new-line"><span class="badge-new">★ NEWLY ADDED</span> <b>Other dog &amp; cat stages + pet food types:</b> <b>Pregnant bitch</b> (raise intake 25–50% in last 3 wk, high protein/energy); <b>Working dog</b> (high fat 20–25% for stamina); <b>Senior dog/cat</b> (moderate controlled P, high-quality protein, lower calories). <b>Gestating/lactating queen</b> needs 30–35%+ CP &amp; 2–3× energy. <b>Pet foods:</b> Dry kibble (&lt;12% moisture), Semi-moist (25–35%), Wet/canned (75–80% moisture — best for feline FLUTD). <b>Toxic human foods:</b> chocolate (theobromine), onion/garlic, grapes/raisins, xylitol, macadamia.</p>
       <div class="alert"><b>THE CAT — obligate carnivore. The seven peculiarities (the single most-asked question in Unit 4):</b><br>
       ① <b>High protein requirement</b> — adult <b>26–30%+</b>, kitten <b>30–35%</b>; hepatic transaminase and urea-cycle enzymes are permanently high and <b>cannot be down-regulated</b>, so protein is catabolised for energy even during fasting.<br>
       ② <b>Taurine is dietary-essential</b> — cats have low cysteine sulphinic acid decarboxylase and conjugate bile acids only with taurine. Deficiency ⇒ <b>feline central retinal degeneration (blindness)</b>, <b>dilated cardiomyopathy</b>, and reproductive failure.<br>
@@ -404,7 +448,7 @@ tbody tr:nth-child(even) td{background:color-mix(in srgb,var(--ground) 45%,trans
     </div>
 
   </div>
-  <div class="foot">SHEET 4 / 5 · RABBIT, LAB ANIMALS, PET &amp; ZOO NUTRITION · ANIMAL NUTRITION UNIT 4 · VCI MSVE 2016</div>
+  <div class="foot">SHEET 4 / 6 · RABBIT, LAB ANIMALS, PET &amp; ZOO NUTRITION · ANIMAL NUTRITION UNIT 4 · VCI MSVE 2016</div>
 </section>
 
 <!-- ═══════════════ SHEET 5 ═══════════════ -->
@@ -464,9 +508,12 @@ tbody tr:nth-child(even) td{background:color-mix(in srgb,var(--ground) 45%,trans
         <div><span class="q">Calorie:protein, broiler starter</span> — <span class="ans">~130–140</span></div>
         <div><span class="q">Cattle feed BIS Type I</span> — <span class="ans">CP 22%, TDN 70%</span></div>
         <div><span class="q">Cattle feed BIS Type II</span> — <span class="ans">CP 20%, TDN 65%</span></div>
-        <div><span class="q">Max AIA in cattle feed</span> — <span class="ans">4%</span></div>
+        <div class="fix-line"><span class="q">Max AIA in cattle feed <span class="badge-fix">✎ FIXED</span></span> — <span class="ans">2.5–3% Type I / 3–4% Type II (4% old rev.) <span class="was">(Earlier: 4%)</span></span></div>
         <div><span class="q">Duck distinctive vitamin</span> — <span class="ans">Niacin ~55 mg/kg</span></div>
-        <div><span class="q">Highest CP among birds</span> — <span class="ans">Quail 27% / turkey 28%</span></div>
+        <div class="fix-line"><span class="q">Highest starter CP among birds <span class="badge-fix">✎ FIXED</span></span> — <span class="ans">Turkey 28% (Quail 24–27%)</span></div>
+        <div class="new-line"><span class="q">BIS IS:1374 Layer ME &amp; Ca <span class="badge-new">★ NEWLY ADDED</span></span> — <span class="ans">2600/2400 kcal/kg · 3.0%/3.5% Ca</span></div>
+        <div class="new-line"><span class="q">Swine BIS standard <span class="badge-new">★ NEWLY ADDED</span></span> — <span class="ans">IS:7472 (20% / 18% / 16% CP)</span></div>
+        <div class="new-line"><span class="q">Visceral gout in poultry <span class="badge-new">★ NEWLY ADDED</span></span> — <span class="ans">↑Ca in growers, ↑protein, ↓Vit A, ↓water</span></div>
         <div><span class="q">Rabbit minimum crude fibre</span> — <span class="ans">12%</span></div>
         <div><span class="q">Caecotrophy</span> — <span class="ans">Rabbit eating soft night faeces</span></div>
         <div><span class="q">Guinea pig special need</span> — <span class="ans">Dietary Vitamin C</span></div>
@@ -491,7 +538,46 @@ tbody tr:nth-child(even) td{background:color-mix(in srgb,var(--ground) 45%,trans
     </div>
 
   </div>
-  <div class="foot">SHEET 5 / 5 · COMPARATIVE TABLE &amp; DRILL · ANIMAL NUTRITION UNIT 4 · VCI MSVE 2016 · PREPARED FOR B.V.Sc &amp; A.H. II YEAR</div>
+  <div class="foot">SHEET 5 / 6 · COMPARATIVE TABLE &amp; DRILL · ANIMAL NUTRITION UNIT 4 · VCI MSVE 2016</div>
+</section>
+
+<!-- ═══════════════ SHEET 6 ═══════════════ -->
+<section class="sheet">
+  <div class="shead"><span class="num">06</span><h2>Worked Ration Formulations · Non-Ruminant Metabolic Disorders <span class="badge-new">★ NEWLY ADDED</span></h2><span class="wt">SYLLABUS COMPLETION SHEET</span></div>
+  <div class="g">
+
+    <div class="b new-card c12">
+      <h3>Worked Non-Ruminant Ration Templates (per 100 kg feed, BIS / ICAR aligned) <span class="badge-new">★ NEWLY ADDED</span></h3>
+      <div class="tw"><table>
+        <thead><tr><th>Diet / Species</th><th>Maize / Cereal</th><th>Protein Meals (SBM / GNC / Fish)</th><th>Bran / DORB / Forage</th><th>Minerals, Vitamins &amp; Additives</th></tr></thead>
+        <tbody>
+          <tr><td><b>Broiler Starter</b> (22% CP, 3100 ME)</td><td class="mn">Maize 55 kg + Veg oil 3 kg</td><td class="mn">SBM 28 kg + GNC 6 kg + Fish meal 5 kg</td><td class="mn">—</td><td>DCP 1.2 kg + Limestone 1.0 kg + Salt 0.3 kg + Lys/Met + Premix + Coccidiostat</td></tr>
+          <tr><td><b>Layer Phase I</b> (18% CP, 2650 ME)</td><td class="mn">Maize 50 kg</td><td class="mn">SBM 18 kg + GNC 6 kg + Fish meal 4 kg</td><td class="mn">DORB / Wheat bran 12 kg</td><td><b>Shell grit / Limestone 7.5–8 kg</b> + DCP 1.2 kg + Salt 0.3 kg + Vit/TM + Phytase</td></tr>
+          <tr><td><b>Growing Pig</b> (20–50 kg, 18% CP)</td><td class="mn">Maize 58 kg</td><td class="mn">SBM 16 kg + GNC 6 kg + Fish meal 4 kg</td><td class="mn">Wheat bran / DORB 14 kg</td><td>DCP 1.0 kg + Limestone 0.5 kg + Salt 0.4 kg + Vit/TM premix + Lysine</td></tr>
+          <tr><td><b>Working Horse</b> (450 kg, daily)</td><td class="mn">Crushed oats 3 kg + Barley 1 kg</td><td class="mn">Bengal gram / Linseed 0.5 kg</td><td class="mn">Clean grass/lucerne hay <b>6–7 kg</b> + Wheat bran 0.5 kg</td><td>Mineral mix 40 g + Salt block 30 g + Clean water <i>ad lib</i> (before feeding)</td></tr>
+          <tr><td><b>Rabbit / Lab Rat Chow</b> (18–20% CP)</td><td class="mn">Maize / Wheat 35–40 kg</td><td class="mn">SBM 18–20 kg + Skim milk/Fish 4 kg</td><td class="mn">Lucerne meal (rabbit 25 kg) + Wheat bran 15–20 kg</td><td>DCP 1.0 kg + Salt 0.5 kg + Over-fortified Vit/TM premix (if autoclaved); pelleted</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+
+    <div class="b new-card c12">
+      <h3>Non-Ruminant &amp; Poultry Metabolic Disorders &amp; Nutritional Interventions (u4-t17) <span class="badge-new">★ NEWLY ADDED</span></h3>
+      <div class="tw"><table>
+        <thead><tr><th>Disorder &amp; Species</th><th>Cause / Trigger</th><th>Key Sign</th><th>Nutritional Intervention &amp; Prevention</th></tr></thead>
+        <tbody>
+          <tr><td><b>Ascites &amp; Sudden Death (Broiler)</b></td><td>Hypoxia + ultra-fast early growth on high-energy pelleted feeds; high altitude/cold</td><td>Abdominal fluid ("waterbelly"), RV hypertrophy, sudden death</td><td>Feed restriction / mash-crumble early, <b>stepped lighting</b>, lower early ME, balance Na (&lt;0.2%)</td></tr>
+          <tr><td><b>Fatty Liver Haemorrhagic Syndrome (Layer)</b></td><td>Excess dietary ME + low lipotropic factors (choline, Met, Vit E/B₁₂) in caged hens</td><td>Friable yellow liver, fatal subcapsular haemorrhage, drop in lay</td><td>Lower ME / restrict intake, supplement <b>choline, methionine, Vit E, Se, inositol</b></td></tr>
+          <tr><td><b>Visceral &amp; Articular Gout (Poultry)</b></td><td>Excess dietary Ca in growers (&gt;1.5%), excess protein, Vit A deficit, water deprivation</td><td>Chalky white urate deposits on heart/liver/joints</td><td>Match Ca to phase, ensure adequate water &amp; Vit A, urine acidifiers (NH₄Cl / DL-Met)</td></tr>
+          <tr><td><b>Cage Layer Fatigue (Layer)</b></td><td>Depletion of medullary bone Ca/P/D₃ at peak lay in cages</td><td>Leg paralysis, brittle bones, thin shells</td><td>Coarse limestone in evening (3.5–4% Ca), adequate <b>Vit D₃ &amp; avail. P</b>, water-soluble Ca+D₃</td></tr>
+          <tr><td><b>Piglet Hypoglycaemia &amp; Anaemia</b></td><td>Low glycogen stores + chilled/starved neonates; Fe-poor sow milk</td><td>Weakness, shivering, pale mucosae (Hb &lt;8 g/dL)</td><td>Colostrum + warmth + 5% glucose IP/oral; <b>150–200 mg Fe-dextran IM day 3</b></td></tr>
+          <tr><td><b>Laminitis &amp; Azoturia (Equine)</b></td><td>Grain overload/lush fructans (hind-gut acidosis); full grain fed on rest day</td><td>Bounding digital pulse, founder stance; dark myoglobinuria, stiff gluteals</td><td>Cut grain, feed <b>long-stem grass hay + electrolytes</b>; gradual diet change; halve grain on rest days</td></tr>
+          <tr><td><b>Hepatic Lipidosis &amp; FLUTD (Cat)</b></td><td>Obesity + sudden anorexia (mobilised fat overwhelms liver); alkaline/high-Mg dry diet</td><td>Jaundice, anorexia; dysuria, struvite crystals/obstruction</td><td>Early enteral high-protein tube feeding; <b>wet food</b> to ↑ water intake, restrict Mg, urinary acidification</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+
+  </div>
+  <div class="foot">SHEET 6 / 6 · RATION FORMULAS &amp; DISORDERS · ANIMAL NUTRITION UNIT 4 · VCI MSVE 2016 · PREPARED FOR B.V.Sc &amp; A.H. II YEAR</div>
 </section>
 
 </div>

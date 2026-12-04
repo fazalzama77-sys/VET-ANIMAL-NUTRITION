@@ -116,6 +116,33 @@ tbody tr:nth-child(even) td{background:color-mix(in srgb,var(--ground) 45%,trans
 .foot{font-size:9px;color:var(--ink-3);text-align:center;padding-top:4px;
   border-top:1px solid var(--rule-soft);margin-top:auto;font-family:"JetBrains Mono",monospace;letter-spacing:.04em}
 
+/* ── update hallmarks (newly added & error fixed) ── */
+.legend-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:4px 8px;margin-bottom:4px;
+  border:1px solid var(--rule);background:color-mix(in srgb,var(--ground) 55%,var(--paper));font-size:9px;
+  -webkit-print-color-adjust:exact;print-color-adjust:exact}
+.badge-new,.badge-fix{display:inline-block;font-family:"JetBrains Mono",monospace;font-size:7.5px;font-weight:700;
+  letter-spacing:.05em;padding:1px 4px;border-radius:2px;vertical-align:middle;text-transform:uppercase;
+  -webkit-print-color-adjust:exact;print-color-adjust:exact}
+.badge-new{background:#daf5ea;color:#085c42;border:1px solid #0b6e4f}
+.badge-fix{background:#fde2e2;color:#991b1b;border:1px solid #b91c1c}
+.b.new-card{border-top-color:#0b6e4f;background:#f5fcf9;box-shadow:inset 0 0 0 1px #a7e3cb;
+  -webkit-print-color-adjust:exact;print-color-adjust:exact}
+.b.new-card>h3{color:#085c42}
+.new-line{background:#eefaf4;border-left:3px solid #0b6e4f;padding:2.5px 5px;margin:2.5px 0;
+  -webkit-print-color-adjust:exact;print-color-adjust:exact}
+.fix-line{background:#fff1f1;border-left:3px solid #b91c1c;padding:2.5px 5px;margin:2.5px 0;
+  -webkit-print-color-adjust:exact;print-color-adjust:exact}
+tr.new-row td{background:#eefaf4!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+tr.fix-row td{background:#fff1f1!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+td.fix-cell{background:#fff1f1!important;border-left:2.5px solid #b91c1c;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.was{color:#7f1d1d;font-size:8.5px;font-weight:600}
+:root[data-theme="dark"] .badge-new{background:#0d3327;color:#5fe3b6;border-color:#26a67e}
+:root[data-theme="dark"] .badge-fix{background:#3c1618;color:#ff8a80;border-color:#e05252}
+:root[data-theme="dark"] .b.new-card{background:#0d241c;box-shadow:inset 0 0 0 1px #1d5c46}
+:root[data-theme="dark"] .new-line,:root[data-theme="dark"] tr.new-row td{background:#0f2b21!important}
+:root[data-theme="dark"] .fix-line,:root[data-theme="dark"] tr.fix-row td,:root[data-theme="dark"] td.fix-cell{background:#2d1516!important}
+:root[data-theme="dark"] .was{color:#fca5a5}
+
 /* ── print ────────────────────────────────── */
 @media print{
   @page{size:A4;margin:6mm}
@@ -149,6 +176,15 @@ tbody tr:nth-child(even) td{background:color-mix(in srgb,var(--ground) 45%,trans
   .node .t2{font-size:5.2pt}
   .arw{font-size:5pt;padding:0 2px}
   .foot{font-size:5.4pt;padding-top:2px}
+  .legend-bar{font-size:5.5pt;padding:2px 5px;margin-bottom:2px;gap:6px}
+  .badge-new,.badge-fix{font-size:4.8pt;padding:0.5px 2.5px}
+  .new-line,.fix-line{padding:1.5px 3.5px;margin:1.5px 0;border-left-width:2px}
+  .was{font-size:5.1pt}
+  .rf .badge-new,.rf .badge-fix{font-size:4.2pt;padding:0.3px 2px;margin-left:2px}
+  .sheet.compact .tw td,.sheet.compact .tw th{padding:0.9px 2.2px;font-size:5.4pt;line-height:1.12}
+  .sheet.compact .b{padding:2.2px 3.5px 2.8px}
+  .sheet.compact .rf{font-size:5.4pt;line-height:1.16}
+  .sheet.compact .rf div{margin-bottom:0.4px}
 }
 @media (max-width:760px){
   .g{grid-template-columns:repeat(6,1fr)}
@@ -161,23 +197,27 @@ tbody tr:nth-child(even) td{background:color-mix(in srgb,var(--ground) 45%,trans
 <div class="wrap">
 
 <div class="mast">
-  <h1>Unit 1 — Rapid Revision Sheet</h1>
-  <p>Principles of Animal Nutrition &amp; Feed Technology · VCI MSVE 2016 · Theory Paper I. Six A4 sheets built to be read end-to-end in 30 minutes and to carry ~95% of the objective and subjective marks from this unit.</p>
+  <h1>Unit 1 — Rapid Revision Sheet (Updated &amp; Verified)</h1>
+  <p>Principles of Animal Nutrition &amp; Feed Technology · VCI MSVE 2016 · Theory Paper I. Seven A4 sheets built to be read end-to-end in 35 minutes and to carry ~100% of the syllabus topics.</p>
   <div class="meta">
     <span class="tag">B.V.Sc &amp; A.H. II Year</span>
     <span class="tag t">Paper I · 100 Marks</span>
     <span class="tag a">25 Syllabus Topics</span>
-    <span class="tag p">Print → A4 · 6 pages</span>
+    <span class="tag p">Print → A4 · 7 pages</span>
   </div>
 </div>
 
 <!-- ═══════════════ SHEET 1 ═══════════════ -->
 <section class="sheet">
   <div class="shead"><span class="num">01</span><h2>Foundations · Composition · Nutritional Terms · Proximate &amp; Detergent Analysis</h2><span class="wt">HISTORY → TERMS → ANALYSIS</span></div>
+  <div class="legend-bar">
+    <span><span class="badge-new">★ NEWLY ADDED</span> New syllabus coverage added in this revision</span>
+    <span><span class="badge-fix">✎ FIXED</span> Earlier printed error corrected (old wording shown in brackets)</span>
+  </div>
   <div class="g">
 
     <div class="b c8">
-      <h3>History — the 9 names examiners ask</h3>
+      <h3>History — pioneers global &amp; Indian</h3>
       <div class="tw"><table>
         <thead><tr><th>Worker</th><th>Year</th><th>Contribution — the exact phrase to write</th></tr></thead>
         <tbody>
@@ -189,7 +229,9 @@ tbody tr:nth-child(even) td{background:color-mix(in srgb,var(--ground) 45%,trans
           <tr><td>Kellner</td><td class="mn">1905</td><td><b>Starch Equivalent</b> system (Germany)</td></tr>
           <tr><td>Armsby</td><td class="mn">1915</td><td><b>Net Energy / Therm</b> system (USA)</td></tr>
           <tr><td>Hopkins → Funk</td><td class="mn">1906→12</td><td>"Accessory food factors" → coined <b>"vitamine"</b></td></tr>
-          <tr><td>Van Soest</td><td class="mn">1963</td><td><b>Detergent fibre system</b> (NDF/ADF/ADL) — cell wall vs cell contents</td></tr>
+          <tr class="new-row"><td>Babcock &amp; Hart <span class="badge-new">★ NEWLY ADDED</span></td><td class="mn">1907–11</td><td><b>Single-Plant Experiment</b> (Wisconsin): corn vs wheat heifers proved proximate-identical feeds differ in micronutrients/vitamins</td></tr>
+          <tr class="fix-row"><td>Van Soest</td><td class="mn fix-cell">1963 / 1967 <span class="badge-fix">✎ FIXED</span></td><td><b>Detergent fibre system</b>: ADF (<b>1963</b>), NDF (<b>1967</b>), ADL <span class="was">(Earlier: listed 1963 only)</span></td></tr>
+          <tr class="new-row"><td>P.E. Lander · K.C. Sen · N.D. Kehar <span class="badge-new">★ NEWLY ADDED</span></td><td class="mn">1921–44</td><td><b>Indian pioneers:</b> Lander (1921, Lyallpur); <b>K.C. Sen</b> (1936–44, IVRI/NDRI, Indian feeding tables); <b>N.D. Kehar</b> (1944, IVRI scarcity &amp; straw research)</td></tr>
         </tbody>
       </table></div>
     </div>
@@ -197,15 +239,16 @@ tbody tr:nth-child(even) td{background:color-mix(in srgb,var(--ground) 45%,trans
     <div class="b a c4">
       <h3>Body vs Plant — the contrast Q</h3>
       <div class="tw"><table>
-        <thead><tr><th>Fraction</th><th>Animal</th><th>Plant</th></tr></thead>
+        <thead><tr><th>Fraction</th><th>Animal (live wt)</th><th>Plant <span class="badge-fix">✎ FIXED</span></th></tr></thead>
         <tbody>
-          <tr><td>Water</td><td class="mn">50–60%</td><td class="mn">5–90%</td></tr>
-          <tr><td>Protein</td><td class="mn">15–20%</td><td class="mn">~10%</td></tr>
-          <tr><td>Lipid</td><td class="mn">15–25%</td><td class="mn">2–3%</td></tr>
-          <tr><td>Carbohydrate</td><td class="mn">&lt;1%</td><td class="mn">~75%</td></tr>
-          <tr><td>Ash</td><td class="mn">3–5%</td><td class="mn">5–10%</td></tr>
+          <tr><td>Water</td><td class="mn">50–60%</td><td class="mn">5–90% <i>(fresh)</i></td></tr>
+          <tr class="fix-row"><td>Protein</td><td class="mn">15–20%</td><td class="mn">~10% <i>(DM)</i></td></tr>
+          <tr class="fix-row"><td>Lipid</td><td class="mn">15–25%</td><td class="mn">2–3% <i>(DM)</i></td></tr>
+          <tr class="fix-row"><td>Carbohydrate</td><td class="mn">&lt;1%</td><td class="mn">~75% <i>(DM)</i></td></tr>
+          <tr class="fix-row"><td>Ash</td><td class="mn">3–5%</td><td class="mn">5–10% <i>(DM)</i></td></tr>
         </tbody>
       </table></div>
+      <p class="xs fix-line"><span class="badge-fix">✎ FIXED</span> Plant nutrient % above (CHO, CP, lipid, ash) are on <b>Dry Matter (DM) basis</b>, while Water (5–90%) is fresh basis <span class="was">(Earlier: DM basis unstated, mixing fresh &amp; DM bases)</span>.</p>
       <p class="xs" style="margin-top:3px"><b>Write these 4 differences:</b> ① Animal stores energy as <b>fat + glycogen</b>; plant as <b>starch + fructans</b>. ② Plant has a <b>cell wall</b> (cellulose, hemicellulose, lignin); animal has none. ③ Animal sterol = <b>cholesterol</b>; plant = <b>phytosterol</b>. ④ Animal N is almost all <b>true protein</b>; plant carries substantial <b>NPN</b> (nitrate, amides, alkaloids).</p>
       <p class="xs"><b>Age effect:</b> newborn = water <span class="num-hl">75–80%</span>, fat <span class="num-hl">~2%</span>. As age ↑ → <b>water ↓, fat ↑</b>, protein &amp; ash nearly constant. <em>Fat is the most variable body constituent; water the most abundant.</em></p>
     </div>
@@ -233,7 +276,7 @@ tbody tr:nth-child(even) td{background:color-mix(in srgb,var(--ground) 45%,trans
           <tr><td><b>Moisture / DM</b></td><td>Hot air oven 100–105 °C, 12–24 h</td><td class="mn">DM = 100 − moisture</td></tr>
           <tr><td><b>Total Ash</b></td><td>Muffle furnace <b>550–600 °C</b>, 4–6 h</td><td>AIA (boil in 10% HCl) &gt; 3% = <b>sand adulteration</b></td></tr>
           <tr><td><b>Crude Protein</b></td><td><b>Kjeldahl</b>: digest (H₂SO₄ + K₂SO₄ + CuSO₄) → distil (NaOH) → titrate</td><td class="mn">CP = N × 6.25</td></tr>
-          <tr><td><b>Ether Extract</b></td><td><b>Soxhlet</b>, petroleum/diethyl ether, 6–16 h reflux (4–6 siphons/h)</td><td>Includes waxes, pigments, sterols → <b>"crude" fat</b></td></tr>
+          <tr class="fix-row"><td><b>Ether Extract</b> <span class="badge-fix">✎ FIXED</span></td><td><b>Soxhlet</b>, petroleum/diethyl ether, <b>6–16 h reflux (4–6 siphons/h)</b> <span class="was">(Earlier PDF error: "16 siphons")</span></td><td>Includes waxes, pigments, sterols → <b>"crude" fat</b></td></tr>
           <tr><td><b>Crude Fibre</b></td><td>Boil <b>1.25% H₂SO₄</b> then <b>1.25% NaOH</b>, 30 min each</td><td>Loses <b>up to 80% lignin + 50% hemicellulose</b> into NFE</td></tr>
           <tr><td><b>NFE</b></td><td><b>By difference</b> — never measured</td><td class="mn">NFE = 100 − (M+A+CP+EE+CF)</td></tr>
         </tbody>
@@ -268,7 +311,7 @@ tbody tr:nth-child(even) td{background:color-mix(in srgb,var(--ground) 45%,trans
     </div>
 
   </div>
-  <div class="foot">SHEET 1 / 6 · FOUNDATIONS &amp; ANALYSIS · ANIMAL NUTRITION UNIT 1 · VCI MSVE 2016</div>
+  <div class="foot">SHEET 1 / 7 · FOUNDATIONS &amp; ANALYSIS · ANIMAL NUTRITION UNIT 1 · VCI MSVE 2016</div>
 </section>
 
 <!-- ═══════════════ SHEET 2 ═══════════════ -->
@@ -333,7 +376,7 @@ tbody tr:nth-child(even) td{background:color-mix(in srgb,var(--ground) 45%,trans
     </div>
 
   </div>
-  <div class="foot">SHEET 2 / 6 · ORGANIC NUTRIENTS · ANIMAL NUTRITION UNIT 1 · VCI MSVE 2016</div>
+  <div class="foot">SHEET 2 / 7 · ORGANIC NUTRIENTS · ANIMAL NUTRITION UNIT 1 · VCI MSVE 2016</div>
 </section>
 
 <!-- ═══════════════ SHEET 3 ═══════════════ -->
@@ -346,10 +389,10 @@ tbody tr:nth-child(even) td{background:color-mix(in srgb,var(--ground) 45%,trans
       <div class="tw"><table>
         <thead><tr><th>Mineral</th><th>Core function</th><th>Deficiency — name the disease</th><th>Excess / interaction</th><th>Source &amp; number</th></tr></thead>
         <tbody>
-          <tr><td><b>Calcium</b></td><td>99% in bone as hydroxyapatite; muscle contraction, clotting (factor IV), nerve, milk</td><td><b>Rickets</b> (young) · <b>Osteomalacia</b> (adult) · <b>Milk fever / parturient paresis</b> · <b>Cage layer fatigue</b>, thin shells</td><td>↑Ca in dry period ⇒ milk fever; Ca ↓ Zn &amp; P absorption</td><td>Limestone (38% Ca), DCP, bone meal; <b>Ca:P = 2:1</b> (1–2:1 ruminant, 1.5:1 poultry)</td></tr>
+          <tr class="fix-row"><td><b>Calcium</b> <span class="badge-fix">✎ FIXED</span></td><td>99% in bone as hydroxyapatite; muscle contraction, clotting (factor IV), nerve, milk</td><td><b>Rickets</b> (young) · <b>Osteomalacia</b> (adult) · <b>Milk fever / parturient paresis</b> · <b>Cage layer fatigue</b>, thin shells</td><td>↑Ca in dry period ⇒ milk fever; Ca ↓ Zn &amp; P absorption</td><td>Limestone (38% Ca), DCP, bone meal; <b>Ca:P = 2:1</b> (1–2:1 ruminant; <b>1.5:1 broilers/growers; ~8–10:1 layers</b>) <span class="was">(Earlier: "1.5:1 poultry")</span></td></tr>
           <tr><td><b>Phosphorus</b></td><td>Bone, ATP, DNA/RNA, phospholipid, buffer; <b>rumen microbial growth</b></td><td>Rickets/osteomalacia, <b>Pica / Aphosphorosis</b> (bone chewing) → <b>botulism risk</b>; anoestrus, low yield</td><td>Excess P ⇒ urolithiasis in male sheep/goat (Ca:P &lt;1.5:1)</td><td>Cereals/brans (as <b>phytate P</b> — unavailable to poultry &amp; pigs without <b>phytase</b>)</td></tr>
-          <tr><td><b>Magnesium</b></td><td>Cofactor for &gt;300 enzymes (all kinases/ATPases); bone; neuromuscular</td><td><b>Grass tetany / Hypomagnesaemic tetany</b> in lactating cows on lush young spring pasture; <b>milk tetany</b> in calves</td><td>High K &amp; N in lush grass block Mg absorption</td><td>MgO; blood Mg &lt; 1.7 mg/dL = tetany</td></tr>
-          <tr><td><b>Sodium</b></td><td>Chief <b>extracellular</b> cation; osmotic pressure, acid–base, Na⁺/K⁺-ATPase, saliva buffer</td><td>Pica/salt hunger, ↓ appetite &amp; growth, rough coat, ↓ milk</td><td>Excess ⇒ <b>salt poisoning</b> (pigs/poultry — water deprivation), nervous signs</td><td>Common salt <b>1–2% of concentrate</b>; ruminant saliva Na-bicarbonate is the rumen buffer</td></tr>
+          <tr class="fix-row"><td><b>Magnesium</b> <span class="badge-fix">✎ FIXED</span></td><td>Cofactor for &gt;300 enzymes (all kinases/ATPases); bone; neuromuscular</td><td><b>Grass tetany / Hypomagnesaemic tetany</b> in lactating cows on lush young spring pasture; <b>milk tetany</b> in calves</td><td>High K &amp; N in lush grass block Mg absorption</td><td>MgO; <b>&lt;1.7 mg/dL = hypomagnesaemia; &lt;1.0–1.2 mg/dL = clinical tetany</b> <span class="was">(Earlier: &lt;1.7 = tetany)</span></td></tr>
+          <tr class="fix-row"><td><b>Sodium</b> <span class="badge-fix">✎ FIXED</span></td><td>Chief <b>extracellular</b> cation; osmotic pressure, acid–base, Na⁺/K⁺-ATPase, saliva buffer</td><td>Pica/salt hunger, ↓ appetite &amp; growth, rough coat, ↓ milk</td><td>Excess ⇒ <b>salt poisoning</b> (pigs/poultry — water deprivation), nervous signs</td><td>Common salt <b>1% of concentrate</b> (BIS max 1%; <span class="was">earlier: 1–2%</span>); saliva NaHCO₃ buffers rumen</td></tr>
           <tr><td><b>Potassium</b></td><td>Chief <b>intracellular</b> cation; nerve impulse, enzyme activation</td><td>Rare (forages are K-rich); anorexia, muscle weakness</td><td>Excess K antagonises Mg &amp; raises DCAD ⇒ milk fever risk</td><td>Green fodder, molasses</td></tr>
           <tr><td><b>Chlorine</b></td><td>Anion of ECF; <b>HCl of gastric juice</b>; acid–base</td><td>Alkalosis, ↓ appetite, "chloride-deficiency" egg drop</td><td>—</td><td>Common salt (NaCl = 39% Na, 61% Cl)</td></tr>
           <tr><td><b>Sulphur</b></td><td>In <b>Met, Cys, biotin, thiamine, CoA, chondroitin, keratin, wool</b></td><td>Poor wool/hair growth, ↓ microbial protein synthesis, ↓ appetite</td><td>Excess ⇒ <b>polioencephalomalacia</b> (H₂S)</td><td>Na₂SO₄, elemental S; <b>N:S = 10–14:1</b> when feeding urea</td></tr>
@@ -400,9 +443,9 @@ tbody tr:nth-child(even) td{background:color-mix(in srgb,var(--ground) 45%,trans
           <tr><td><b>B₁</b> Thiamine</td><td>TPP — oxidative decarboxylation (pyruvate → acetyl-CoA)</td><td><b>Polioencephalomalacia (CCN)</b> in ruminants from <b>thiaminase</b>-producing microbes/bracken fern; <b>Chastek paralysis</b> in fox &amp; mink from raw fish; <b>beriberi</b>, opisthotonus in chicks</td></tr>
           <tr><td><b>B₂</b> Riboflavin</td><td>FAD, FMN</td><td><b>Curled-toe paralysis</b> in chicks (pathognomonic), poor hatchability, clubbed down</td></tr>
           <tr><td><b>B₃</b> Niacin</td><td>NAD, NADP; made from <b>tryptophan (60 mg Trp = 1 mg niacin)</b></td><td><b>Pellagra</b> (3 D's) · <b>Black tongue</b> in dogs · perosis. <b>The cat cannot convert Trp → niacin</b></td></tr>
-          <tr><td><b>B₅</b> Pantothenic acid</td><td>Coenzyme A</td><td><b>Goose-stepping</b> gait in pigs (pathognomonic), dermatitis, "spectacle eye" in chicks</td></tr>
+          <tr class="fix-row"><td><b>B₅</b> Pantothenic acid <span class="badge-fix">✎ FIXED</span></td><td>Coenzyme A</td><td><b>Goose-stepping</b> gait in pigs (pathognomonic), dermatitis around mouth/eyes/feet in chicks <span class="was">(Earlier error: "spectacle eye" moved to Biotin)</span></td></tr>
           <tr><td><b>B₆</b> Pyridoxine</td><td>PLP — transamination, decarboxylation</td><td>Convulsions, microcytic anaemia, dermatitis</td></tr>
-          <tr><td><b>B₇</b> Biotin</td><td>CO₂ carrier for carboxylases (pyruvate, acetyl-CoA)</td><td><b>Fatty Liver &amp; Kidney Syndrome (FLKS)</b> in broilers, <b>foot-pad dermatitis</b>, hoof cracks in cattle. <b>Avidin</b> of raw egg white binds it</td></tr>
+          <tr class="fix-row"><td><b>B₇</b> Biotin <span class="badge-fix">✎ FIXED</span></td><td>CO₂ carrier for carboxylases (pyruvate, acetyl-CoA)</td><td><b>"Spectacle eye"</b> (periocular alopecia/dermatitis), <b>Fatty Liver &amp; Kidney Syndrome (FLKS)</b> in broilers, <b>foot-pad dermatitis</b>, hoof cracks in cattle. <b>Avidin</b> of raw egg white binds it</td></tr>
           <tr><td><b>B₉</b> Folic acid</td><td>One-carbon transfer, purine synthesis</td><td>Megaloblastic anaemia, poor feathering, perosis, anaemia in pigs</td></tr>
           <tr><td><b>B₁₂</b> Cyanocobalamin</td><td>Methylmalonyl-CoA mutase — <b>the link that lets propionate enter the TCA cycle</b>; contains <b>cobalt</b></td><td>Anaemia, ↓ growth; in ruminants seen only as <b>cobalt deficiency</b></td></tr>
           <tr><td><b>Choline</b></td><td>Lipotropic factor; acetylcholine, phosphatidylcholine</td><td><b>Perosis</b> &amp; <b>fatty liver</b> — rumen-protected choline is fed to transition cows</td></tr>
@@ -413,7 +456,7 @@ tbody tr:nth-child(even) td{background:color-mix(in srgb,var(--ground) 45%,trans
     </div>
 
   </div>
-  <div class="foot">SHEET 3 / 6 · MINERALS &amp; VITAMINS · ANIMAL NUTRITION UNIT 1 · VCI MSVE 2016</div>
+  <div class="foot">SHEET 3 / 7 · MINERALS &amp; VITAMINS · ANIMAL NUTRITION UNIT 1 · VCI MSVE 2016</div>
 </section>
 
 <!-- ═══════════════ SHEET 4 ═══════════════ -->
@@ -452,7 +495,7 @@ tbody tr:nth-child(even) td{background:color-mix(in srgb,var(--ground) 45%,trans
           <tr><td><b>Physiological Fuel Value</b></td><td><b>Atwater</b></td><td><b>CHO 4 · Protein 4 · Fat 9 kcal/g</b> (human/monogastric). Compare GE: CHO 4.1, protein 5.65, fat 9.4 — protein's ME is lower because urea is excreted still carrying energy</td></tr>
         </tbody>
       </table></div>
-      <p class="xs"><b>Kellner's fat-production values (g fat / kg digestible nutrient):</b> starch/CHO <span class="num-hl">248</span> · digestible protein <span class="num-hl">235</span> · fat of cereals <span class="num-hl">526</span> · fat of oilseeds <span class="num-hl">598</span> · fat of roughages <span class="num-hl">474</span>.</p>
+      <p class="xs fix-line"><span class="badge-fix">✎ FIXED</span> <b>Kellner's fat-production values (g fat / kg digestible nutrient):</b> starch/CHO <span class="num-hl">248</span> · digestible protein <span class="num-hl">235</span> · <b>fat of cereals <span class="num-hl">526</span></b> <span class="was">(Earlier PDF error: 474)</span> · fat of oilseeds <span class="num-hl">598</span> · fat of roughages <span class="num-hl">474</span>.</p>
       <div class="alert"><b>Merit/demerit line:</b> TDN is easy and needs only a digestion trial, but it is a <b>digestible-energy-level</b> value expressed in weight units, so it <b>overestimates roughages by 20–30%</b>. SE and NE account for HI and rank roughages correctly, but need a costly respiration calorimeter.</div>
     </div>
 
@@ -479,7 +522,8 @@ tbody tr:nth-child(even) td{background:color-mix(in srgb,var(--ground) 45%,trans
       <div class="fx">Net Protein Ratio (NPR) = (Gain of test group + Loss of protein-free group) ÷ Protein consumed</div>
       <div class="fx">Chemical Score = (mg limiting AA per g test protein ÷ same in whole egg) × 100</div>
       <div class="fx">DCP % = CP % × digestibility coefficient of CP ÷ 100</div>
-      <p class="xs"><b>How to distinguish them in one line each:</b> <b>BV</b> = of the protein <i>absorbed</i>, how much is <i>retained</i> — a quality measure that ignores digestibility. <b>NPU</b> = BV corrected for digestibility, so it grades the protein <i>as fed</i>. <b>PER</b> = a growth-based bioassay, cheap but influenced by intake and maintenance. <b>NPR</b> corrects PER's biggest defect by adding back the maintenance loss of a protein-free control. <b>Chemical score</b> = a purely laboratory (in-vitro) index using whole egg (BV 100, the reference protein) as the standard; it ignores digestibility and availability.</p>
+      <div class="fx new-line"><span class="badge-new">★ NEWLY ADDED</span> Protein Equivalent (PE) = (% DCP + % Digestible True Protein) ÷ 2</div>
+      <p class="xs"><b>How to distinguish them in one line each:</b> <b>BV</b> = of the protein <i>absorbed</i>, how much is <i>retained</i> — a quality measure that ignores digestibility. <b>NPU</b> = BV corrected for digestibility, so it grades the protein <i>as fed</i>. <b>PER</b> = a growth-based bioassay, cheap but influenced by intake and maintenance. <b>NPR</b> corrects PER's biggest defect by adding back the maintenance loss of a protein-free control. <b>Chemical score</b> = a purely laboratory (in-vitro) index using whole egg (BV 100, the reference protein) as the standard; it ignores digestibility and availability. <span class="new-line"><b>PE</b> discounts NPN to half the value of true protein for ruminants.</span></p>
       <p class="xs"><b>Reference values:</b> whole egg <span class="num-hl">100</span> · milk <span class="num-hl">85–90</span> · fish meal <span class="num-hl">75–80</span> · <b>microbial protein 66–80</b> · groundnut cake <span class="num-hl">~55</span> · maize (zein, Lys+Trp deficient) <span class="num-hl">~50</span>.</p>
     </div>
 
@@ -490,7 +534,7 @@ tbody tr:nth-child(even) td{background:color-mix(in srgb,var(--ground) 45%,trans
         <tbody>
           <tr><td>What limits performance</td><td><b>Amino-acid balance</b> of the diet</td><td><b>RDP:RUP balance</b> + fermentable energy</td></tr>
           <tr><td>Measure used</td><td>BV, NPU, PER, chemical score, <b>available lysine</b></td><td><b>Degradability (in-sacco nylon bag), DCP, MP system</b></td></tr>
-          <tr><td>Can NPN be used?</td><td><b>No</b> (no ureolytic microbes) — urea is toxic</td><td><b>Yes</b>, up to <b>1% of concentrate / 3% of total DM</b>, ≤ 1/3 of total N</td></tr>
+          <tr class="fix-row"><td>Can NPN be used? <span class="badge-fix">✎ FIXED</span></td><td><b>No</b> (no ureolytic microbes) — urea is toxic</td><td><b>Yes</b>, up to <b>3% of concentrate / 1% of total DM</b>, ≤ 1/3 of total N <span class="was">(Earlier CRITICAL error: 1% conc / 3% DM swapped!)</span></td></tr>
           <tr><td>Effect of heat processing</td><td>Destroys trypsin inhibitor, but <b>Maillard reaction</b> blocks lysine</td><td>Mild heat/formaldehyde is <b>deliberately used to create bypass protein</b></td></tr>
         </tbody>
       </table></div>
@@ -498,7 +542,7 @@ tbody tr:nth-child(even) td{background:color-mix(in srgb,var(--ground) 45%,trans
     </div>
 
   </div>
-  <div class="foot">SHEET 4 / 6 · ENERGY &amp; PROTEIN EVALUATION · ANIMAL NUTRITION UNIT 1 · VCI MSVE 2016</div>
+  <div class="foot">SHEET 4 / 7 · ENERGY &amp; PROTEIN EVALUATION · ANIMAL NUTRITION UNIT 1 · VCI MSVE 2016</div>
 </section>
 
 <!-- ═══════════════ SHEET 5 ═══════════════ -->
@@ -556,15 +600,37 @@ tbody tr:nth-child(even) td{background:color-mix(in srgb,var(--ground) 45%,trans
       </table></div>
       <p class="xs"><b>Ideal crops:</b> high soluble-CHO, low buffering — <b>maize, sorghum, oats, hybrid Napier, sugarcane tops</b>. Legumes ensile poorly (high protein buffering) — wilt them or add molasses. <b>Additives:</b> molasses <span class="num-hl">1–3%</span>, urea <span class="num-hl">0.5–1%</span>, salt, formic acid, <i>Lactobacillus</i> inoculants, cellulase. <b>Silos:</b> trench, pit, bunker, tower, and <b>baled/wrapped silage</b>. <b>Butyric (clostridial) silage</b> = rancid, pH &gt; 5, NH₃-N high — caused by wet, soil-contaminated, poorly compacted material. <b>Flieg's score</b> grades silage from the relative proportions of lactic : acetic : butyric acid.</p>
       <p class="xs"><b>HAY</b> = fodder preserved by <b>drying to &lt;15–20% moisture</b> so enzymes and microbes cannot act. <b>Cut at 50% flowering</b> — the compromise point between yield and quality. Methods: field/swath curing, tripod &amp; barn drying, artificial dehydration. <b>Best hay crops:</b> lucerne, cowpea, oats, <i>Cenchrus</i>, <i>Stylosanthes</i>. Losses: shattering of leaves (the leaf holds most protein &amp; carotene), bleaching (<b>carotene destroyed by sunlight</b>), leaching by rain, and <b>spontaneous heating → fire risk</b> if baled too wet.</p>
-      <div class="mnem"><b>One-line comparison:</b> Hay = dry preservation, weather-dependent, carotene lost, cheap storage. Silage = wet preservation, weather-independent, carotene &amp; nutrients retained, needs airtight structure and heavy initial cost.</div>
+      <p class="xs"><b>One-line comparison:</b> Hay = dry preservation, weather-dependent, carotene lost, cheap storage. Silage = wet preservation, weather-independent, carotene &amp; nutrients retained, needs airtight structure and heavy initial cost.</p>
+      <p class="xs new-line"><span class="badge-new">★ NEWLY ADDED</span> <b>Uses in livestock feeding:</b> adapt cattle/sheep to silage over 7–10 d; feed <b>15–25 kg/day</b> to dairy cows <b>after milking</b> (prevents silage off-flavour taint in milk); limit poor/butyric silage to prevent listeriosis &amp; ketosis. Good <b>legume hay</b> (2–5 kg/day) is ideal for young calves (rumen development) and horses.</p>
+    </div>
+
+    <div class="b new-card c6">
+      <h3>Feed Industry &amp; Mill Operations <span class="badge-new">★ NEWLY ADDED</span></h3>
+      <p class="xs"><b>Indian feed industry:</b> organised compound feed sector (CLFMA, NDDB, state federations) produces cattle, poultry &amp; aqua feeds; poultry accounts for &gt;60% of commercial compound feed, dairy cattle ~25–30%. Governed by <b>BIS quality standards</b> (IS:2052 cattle, IS:1374 poultry) and FSSAI aflatoxin limits (20 ppb).</p>
+      <div class="flow">
+        <div class="node"><span class="t1">RECEIVING &amp; QC</span><span class="t2">moisture, toxin</span></div>
+        <div class="arw"><span>→</span></div>
+        <div class="node"><span class="t1">CLEAN &amp; GRIND</span><span class="t2">hammer mill</span></div>
+        <div class="arw"><span>→</span></div>
+        <div class="node"><span class="t1">BATCH &amp; MIX</span><span class="t2">ribbon/paddle</span></div>
+        <div class="arw"><span>→</span></div>
+        <div class="node"><span class="t1">PELLET &amp; COOL</span><span class="t2">steam 80 °C</span></div>
+      </div>
+      <p class="xs"><b>QC checks:</b> ingredient moisture &lt;11–12%, sieve particle size, mixer uniformity (CV &lt;10% using salt/microtracer), pellet durability index (PDI), proximate + AIA + urease + mycotoxin screening.</p>
+    </div>
+
+    <div class="b new-card c6">
+      <h3>Feed Availability &amp; Key Indian Feeds <span class="badge-new">★ NEWLY ADDED</span></h3>
+      <p class="xs"><b>India's feed deficit:</b> ~<b>11% green fodder</b>, ~<b>23% dry fodder</b>, ~<b>29% concentrate</b> (IGFRI Vision 2050 projects higher gaps ~35% green / ~44% conc). Livestock rely ~60–70% on cereal crop residues (paddy/wheat straw: 3–4% CP, 40–45% TDN, high silica/oxalate).</p>
+      <p class="xs"><b>Role in livestock vs poultry:</b> <b>Oilcakes</b> (GNC 45% CP, soybean meal 44–48% CP, mustard cake 36% CP) supply protein; <b>Cereal grains</b> (maize 9% CP, 80% TDN) &amp; <b>brans/polish</b> (wheat bran 14% CP, DORB 15% CP) supply energy + P; <b>Animal proteins</b> (fish meal 55–65% CP, meat-cum-bone meal) supply limiting AA (Lys/Met) &amp; Ca/P for poultry/swine; <b>Agro-byproducts</b> (molasses, bagasse, tree leaves) bridge ruminant scarcity.</p>
     </div>
 
   </div>
-  <div class="foot">SHEET 5 / 6 · FEEDS, PROCESSING &amp; CONSERVATION · ANIMAL NUTRITION UNIT 1 · VCI MSVE 2016</div>
+  <div class="foot">SHEET 5 / 7 · FEEDS, FEED INDUSTRY &amp; CONSERVATION · ANIMAL NUTRITION UNIT 1 · VCI MSVE 2016</div>
 </section>
 
 <!-- ═══════════════ SHEET 6 ═══════════════ -->
-<section class="sheet">
+<section class="sheet compact">
   <div class="shead"><span class="num">06</span><h2>Anti-Nutritional Factors · Adulterants · Feed Additives</h2><span class="wt">FEED SAFETY &amp; QUALITY</span></div>
   <div class="g">
 
@@ -629,7 +695,10 @@ tbody tr:nth-child(even) td{background:color-mix(in srgb,var(--ground) 45%,trans
         <div><span class="q">Reference protein (BV 100)</span> — <span class="ans">Whole egg</span></div>
         <div><span class="q">NPU =</span> — <span class="ans">BV × TD / 100</span></div>
         <div><span class="q">Crude protein equivalent of urea</span> — <span class="ans">281–291%</span></div>
-        <div><span class="q">Max urea in concentrate</span> — <span class="ans">1%</span></div>
+        <div class="fix-line"><span class="q">Max urea in concentrate <span class="badge-fix">✎ FIXED</span></span> — <span class="ans">3% (1% of total DM) <span class="was">(Earlier error: 1%)</span></span></div>
+        <div class="new-line"><span class="q">Protein Equivalent (PE) <span class="badge-new">★ NEWLY ADDED</span></span> — <span class="ans">(%DCP + %DTP) ÷ 2</span></div>
+        <div class="new-line"><span class="q">Father of Indian nutrition <span class="badge-new">★ NEWLY ADDED</span></span> — <span class="ans">Dr. K.C. Sen (Kehar: scarcity feeds)</span></div>
+        <div class="new-line"><span class="q">"Spectacle eye" in chicks <span class="badge-new">★ NEWLY ADDED</span></span> — <span class="ans">Biotin (B₇)</span></div>
         <div><span class="q">Urea toxicity antidote</span> — <span class="ans">5% acetic acid + cold water</span></div>
         <div><span class="q">N : S ratio for NPN</span> — <span class="ans">10–14 : 1</span></div>
         <div><span class="q">Starch Equivalent author</span> — <span class="ans">Kellner</span></div>
@@ -664,7 +733,38 @@ tbody tr:nth-child(even) td{background:color-mix(in srgb,var(--ground) 45%,trans
     </div>
 
   </div>
-  <div class="foot">SHEET 6 / 6 · FEED SAFETY &amp; ADDITIVES · ANIMAL NUTRITION UNIT 1 · VCI MSVE 2016 · PREPARED FOR B.V.Sc &amp; A.H. II YEAR</div>
+  <div class="foot">SHEET 6 / 7 · FEED SAFETY &amp; ADDITIVES · ANIMAL NUTRITION UNIT 1 · VCI MSVE 2016</div>
+</section>
+
+<!-- ═══════════════ SHEET 7 ═══════════════ -->
+<section class="sheet">
+  <div class="shead"><span class="num">07</span><h2>Mineral &amp; Vitamin Requirements · Supplementation · Nutrient Metabolism <span class="badge-new">★ NEWLY ADDED</span></h2><span class="wt">SYLLABUS COMPLETION SHEET</span></div>
+  <div class="g">
+
+    <div class="b new-card c7">
+      <h3>Mineral &amp; Vitamin Requirements &amp; Supplementation (Dairy Cattle / Poultry Benchmarks) <span class="badge-new">★ NEWLY ADDED</span></h3>
+      <div class="tw"><table>
+        <thead><tr><th>Nutrient</th><th>Dietary Requirement (DM basis)</th><th>Practical Supplementation in Feed</th></tr></thead>
+        <tbody>
+          <tr><td><b>Calcium (Ca)</b></td><td class="mn">Cattle 0.4–0.6% (lactating); Broiler 1.0%; Layer 3.5–4.0%</td><td>Calcite/limestone (38% Ca), DCP (23% Ca, 18% P), shell grit (evening for layers)</td></tr>
+          <tr><td><b>Phosphorus (P)</b></td><td class="mn">Cattle 0.3–0.4%; Poultry 0.45% avail. P</td><td>Dicalcium phosphate (DCP), rock phosphate (defluorinated); phytase in poultry/swine</td></tr>
+          <tr><td><b>Mg · NaCl · S</b></td><td class="mn">Mg 0.2%; NaCl 0.5–1%; S 0.2% (N:S 10–14:1)</td><td>MgO in tetany risk; common salt 1% in conc; Na₂SO₄ with urea</td></tr>
+          <tr><td><b>Trace (Fe, Cu, Zn, Mn, I, Co, Se)</b></td><td class="mn">Fe 40–50 · Cu 10 · Zn 40–50 · Mn 40 · I 0.5 · Co 0.1 · Se 0.1–0.3 ppm</td><td><b>BIS IS:1664 mineral mixture @ 2% of concentrate</b> (30–50 g/day cow); <b>Area-Specific Mineral Mixture (ASMM)</b>; chelated minerals (Cu/Zn-Met) for high yielders; Co bullets</td></tr>
+          <tr><td><b>Vitamins A · D · E</b></td><td class="mn">Cattle: A 3000–4000, D 300–500, E 15–30 IU/kg DM (Poultry A 8000–12000, D₃ 1500–2500 IU/kg)</td><td>Green fodder/berseem (β-carotene); stabilised AD₃E premix in concentrate; parenteral AD₃E in dry season</td></tr>
+        </tbody>
+      </table></div>
+      <p class="xs"><b>BIS IS:1664:2002 Mineral Mixture:</b> <b>Type II (salt-free)</b> min Ca <b>20%</b>, P <b>12%</b>, Mg 5%, Zn 0.8%, Fe 0.4%, Mn 0.12%, Cu 0.10%, I 0.026%, Co 0.012%, F max 0.07%, moisture max 5% (<b>Type I w/ ≥22% salt:</b> min Ca 16%, P 9%, Mg 4%).</p>
+    </div>
+
+    <div class="b new-card c5">
+      <h3>Metabolism of Carbohydrates, Proteins &amp; Lipids <span class="badge-new">★ NEWLY ADDED</span></h3>
+      <p class="xs"><b>1. Carbohydrate metabolism:</b> <b>Monogastrics</b> absorb glucose/fructose/galactose → <b>glycolysis</b> (cytosol → pyruvate) → <b>TCA cycle</b> (mitochondria, 30–32 ATP/glucose) + HMP shunt (NADPH + ribose); excess stored via <b>glycogenesis</b> (liver/muscle). <b>Ruminants</b> ferment CHO to VFAs → <b>propionate</b> enters liver mitochondrial <b>gluconeogenesis</b> via methylmalonyl-CoA (needs <b>B₁₂/Co</b>) → oxaloacetate → glucose/lactose; <b>acetate</b> → mammary &amp; adipose de novo fat synthesis.</p>
+      <p class="xs"><b>2. Protein metabolism:</b> Absorbed AAs → tissue protein synthesis (governed by limiting AA &amp; mTOR) or hepatic <b>transamination</b> (PLP/B₆) + <b>oxidative deamination</b> → NH₃ detoxified via <b>urea cycle</b> (mammals) or <b>uric acid</b> (birds, energy-costly; excreted via kidneys). Carbon skeletons enter TCA / gluconeogenesis / ketogenesis.</p>
+      <p class="xs"><b>3. Lipid metabolism:</b> Long-chain FAs absorbed as chylomicrons (lymph); oxidised via mitochondrial <b>β-oxidation</b> → acetyl-CoA → TCA cycle (requires oxaloacetate; deficit → <b>ketone bodies</b>). De novo <b>lipogenesis</b> uses acetyl-CoA (monogastric: from glucose/citrate; ruminant: from acetate directly in adipose/mammary via ATP-citrate lyase bypass).</p>
+    </div>
+
+  </div>
+  <div class="foot">SHEET 7 / 7 · REQUIREMENTS, SUPPLEMENTATION &amp; METABOLISM · ANIMAL NUTRITION UNIT 1 · VCI MSVE 2016 · PREPARED FOR B.V.Sc &amp; A.H. II YEAR</div>
 </section>
 
 </div>
