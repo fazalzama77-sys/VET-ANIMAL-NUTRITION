@@ -255,6 +255,7 @@ var app = (function () {
     stopSpeech();              // never let a lesson keep reading after you leave it
     teardownHighlightPopup();  // remove floating selection toolbar if active
     closeRevisionPdf();        // close PDF modal if navigating away
+    if (window.rapidStudy) rapidStudy.close();
 
     var oldWhyModal = document.getElementById("whyModalOverlay");
     if (oldWhyModal && name !== "why") {
@@ -2754,19 +2755,20 @@ var app = (function () {
       short: "Principles & Feed Tech",
       file: "revision-pdf/Animal-Nutrition-Unit-1-Rapid-Revision.pdf",
       filename: "Animal-Nutrition-Unit-1-Rapid-Revision.pdf",
-      sheets: 6,
-      pages: 6,
+      sheets: 7,
+      pages: 7,
       topics: 25,
-      passTime: "30 min pass",
-      sizeLabel: "941 KB",
-      summary: "All 25 syllabus topics compressed to six working sheets — proximate & Van Soest analysis, nutrients, calorimetry, energy/protein systems, feed processing, conservation & additives.",
+      passTime: "35 min pass",
+      sizeLabel: "1.17 MB",
+      summary: "All 25 syllabus topics verified across seven working sheets — proximate & Van Soest analysis, nutrients & metabolism, mineral/vitamin requirements, calorimetry, energy/protein systems, feed industry, conservation & additives.",
       sheetList: [
-        "01 · Foundations, body vs plant composition, terms & proximate/detergent analysis",
+        "01 · Foundations, Indian/global pioneers, body vs plant, terms & proximate/detergent analysis",
         "02 · Carbohydrate, protein, lipid & water — nutritional aspects",
         "03 · Macro & trace minerals and vitamins — deficiency matrix",
-        "04 · Energy evaluation, calorimetry & protein evaluation formulas",
-        "05 · Feeds & fodders, feed technology, silage & hay conservation",
-        "06 · Anti-nutritional factors, common adulterants & feed additives"
+        "04 · Energy evaluation, calorimetry & protein evaluation (incl. PE)",
+        "05 · Feeds & fodders, feed industry, processing, silage & hay uses",
+        "06 · Anti-nutritional factors, common adulterants & feed additives",
+        "07 · Mineral & vitamin requirements, BIS IS:1664 & nutrient metabolism"
       ]
     },
     {
@@ -2783,8 +2785,8 @@ var app = (function () {
       pages: 4,
       topics: 9,
       passTime: "20 min pass",
-      sizeLabel: "620 KB",
-      summary: "All 9 syllabus topics on four working sheets — scientific feeding, feeding experiments, digestion & metabolism trials, digestibility calculations, feeding standards & balanced rations.",
+      sizeLabel: "762 KB",
+      summary: "All 9 syllabus topics on four working sheets — scientific feeding, feeding experiments, digestion & metabolism trials, digestibility calculations, feeding standards (incl. uses, Kellner/Armsby) & balanced rations.",
       sheetList: [
         "01 · Scientific feeding, feeding experiments & comparative slaughter",
         "02 · Digestion & metabolism trials, norms & digestibility calculations",
@@ -2806,12 +2808,12 @@ var app = (function () {
       pages: 5,
       topics: 17,
       passTime: "25 min pass",
-      sizeLabel: "333 KB",
-      summary: "All 17 syllabus topics on five working sheets — factorial requirements, cattle/buffalo/sheep/goat ration formulation, bypass nutrients, NPN & metabolic disorders.",
+      sizeLabel: "796 KB",
+      summary: "All 17 syllabus topics on five working sheets — factorial & production requirement methods, cattle/buffalo/sheep/goat ration formulation across phases, bypass nutrients, NPN & metabolic disorders.",
       sheetList: [
         "01 · Nutrient requirements — maintenance, growth, gestation, milk, wool & draft",
-        "02 · Life-cycle feeding of dairy cattle & buffalo (calf to breeding bull)",
-        "03 · Sheep & goat nutrition, bypass nutrients & NPN (urea) feeding",
+        "02 · Dairy cattle & buffalo feeding, production assessment methods & dry/heifer rations",
+        "03 · Sheep & goat phase rations, bypass nutrients & NPN (urea) feeding",
         "04 · Metabolic disorders (ketosis, milk fever, acidosis, bloat) & interventions",
         "05 · Scarcity feeding, ration templates & rapid-fire drill"
       ]
@@ -2826,18 +2828,19 @@ var app = (function () {
       short: "Non-Ruminant Nutrition",
       file: "revision-pdf/Animal-Nutrition-Unit-4-Rapid-Revision.pdf",
       filename: "Animal-Nutrition-Unit-4-Rapid-Revision.pdf",
-      sheets: 5,
-      pages: 5,
+      sheets: 6,
+      pages: 6,
       topics: 17,
-      passTime: "25 min pass",
-      sizeLabel: "346 KB",
-      summary: "All 17 syllabus topics on five working sheets — BIS/ICAR standards, swine, equine, broilers/layers, ducks/quails/turkeys, lab animals, rabbits, dogs, cats & captive wildlife.",
+      passTime: "30 min pass",
+      sizeLabel: "882 KB",
+      summary: "All 17 syllabus topics across six working sheets — BIS/ICAR standards (incl. swine IS:7472), swine, equine (w/ DE), broilers/layers/breeders, ducks/quails/turkeys, lab animals, rabbits, dogs, cats, zoo wildlife, worked rations & disorders.",
       sheetList: [
         "01 · Non-ruminant principles, requirement methods & BIS/ICAR standards",
-        "02 · Swine nutrition & equine nutrition (contrasting monogastrics)",
-        "03 · Poultry nutrition — broilers, layers, ducks, quails & turkeys",
+        "02 · Swine nutrition & equine nutrition (incl. DE & conventional feeds)",
+        "03 · Poultry nutrition — broilers, layers, breeders, ducks, quails & turkeys",
         "04 · Rabbit, laboratory animals, dog, cat & captive wild animals",
-        "05 · Comparative species master table & rapid-fire drill"
+        "05 · Comparative species master table & rapid-fire drill",
+        "06 · Worked non-ruminant ration formulas & consolidated metabolic disorders"
       ]
     }
   ];
@@ -2858,10 +2861,16 @@ var app = (function () {
         return '<li>' + esc(line) + '</li>';
       }).join("");
 
-      return '<article class="card card--link rev-card" data-rev-id="' + esc(item.id) + '" tabindex="0" role="button" aria-label="Preview Unit ' + item.unitNo + ' ' + esc(item.title) + ' PDF">' +
+      var studyStats = window.rapidStudy ? window.rapidStudy.getUnitStats(item.id) : { total: 0, mastered: 0, bookmarked: 0 };
+      var statsBadge = studyStats.total > 0
+        ? '<span class="chip chip--ok">' + icon("check") + ' ' + studyStats.mastered + '/' + studyStats.total + ' mastered</span>'
+        : '<span class="chip">' + icon("sparkle") + ' Interactive + PDF</span>';
+
+      return '<article class="card card--link rev-card" data-rev-id="' + esc(item.id) + '" tabindex="0" role="button" aria-label="Study Unit ' + item.unitNo + ' ' + esc(item.title) + '">' +
         '<div class="row row--wrap">' +
           '<span class="unitcard__no">' + icon(item.icon) + ' Unit ' + item.unitNo + '</span>' +
-          '<span class="chip chip--accent">' + icon("fileText") + ' PDF · ' + item.pages + ' pp</span>' +
+          '<span class="chip chip--accent">' + icon("fileText") + ' ' + item.pages + ' pp</span>' +
+          statsBadge +
           '<span class="chip push">' + esc(item.paperLabel) + '</span>' +
         '</div>' +
         '<div class="card__title mt-2">' + esc(item.title) + '</div>' +
@@ -2877,14 +2886,17 @@ var app = (function () {
           '<span>' + icon("folder") + ' ' + esc(item.sizeLabel) + '</span>' +
         '</div>' +
         '<div class="card__foot rev-card__actions">' +
-          '<button type="button" class="btn btn--primary btn--sm" data-rev-open="' + esc(item.id) + '">' +
-            icon("eye") + ' <span>Preview PDF</span>' +
+          '<button type="button" class="btn btn--primary btn--sm" data-rev-study="' + esc(item.id) + '">' +
+            icon("sparkle") + ' <span>Interactive Study</span>' +
           '</button>' +
-          '<a class="btn btn--soft btn--sm" href="' + esc(item.file) + '" target="_blank" rel="noopener noreferrer">' +
-            icon("external") + ' <span>Open Tab</span>' +
+          '<button type="button" class="btn btn--soft btn--sm" data-rev-open="' + esc(item.id) + '">' +
+            icon("eye") + ' <span>PDF View</span>' +
+          '</button>' +
+          '<a class="btn btn--sm push" href="' + esc(item.file) + '" target="_blank" rel="noopener noreferrer" title="Open PDF in new tab">' +
+            icon("external") + ' <span>Tab</span>' +
           '</a>' +
-          '<a class="btn btn--sm push" href="' + esc(item.file) + '" download="' + esc(item.filename) + '">' +
-            icon("download") + ' <span>Download</span>' +
+          '<a class="btn btn--sm" href="' + esc(item.file) + '" download="' + esc(item.filename) + '" title="Download PDF">' +
+            icon("download") + ' <span>PDF</span>' +
           '</a>' +
         '</div>' +
       '</article>';
@@ -2899,12 +2911,12 @@ var app = (function () {
 
     view.innerHTML =
       '<div class="pagehead">' +
-        '<span class="eyebrow">High-yield PDF sheets</span>' +
+        '<span class="eyebrow">Dual-mode rapid revision</span>' +
         '<h1>' + icon("fileText") + ' Rapid Revision</h1>' +
-        '<p class="lede">Exam-ready rapid revision PDF sheets for all four VCI Animal Nutrition units. Tap any card to preview inside the website, open in a browser tab, or download for offline study.</p>' +
+        '<p class="lede">Choose <b>Interactive Study</b> (cards, active-recall blur, flashcards, search &amp; mastery tracking) or <b>PDF View</b> (print-ready A4 sheets) for all four VCI Animal Nutrition units.</p>' +
         '<div class="row row--wrap mt-4">' +
-          '<span class="chip chip--accent">' + icon("fileText") + ' ' + RAPID_REVISION_SHEETS.length + ' PDF sheets</span>' +
-          '<span class="chip">' + icon("clipboard") + ' ' + totalSheets + ' working sheets · ' + totalPages + ' pages</span>' +
+          '<span class="chip chip--accent">' + icon("sparkle") + ' Interactive Cards &amp; Flashcards</span>' +
+          '<span class="chip">' + icon("fileText") + ' ' + totalSheets + ' printable sheets · ' + totalPages + ' pages</span>' +
           '<span class="chip">' + icon("check") + ' ' + totalTopics + ' / ' + totalTopics + ' syllabus topics</span>' +
         '</div>' +
       '</div>' +
@@ -2922,6 +2934,14 @@ var app = (function () {
       det.addEventListener("click", function (e) { e.stopPropagation(); });
     });
 
+    els("[data-rev-study]").forEach(function (btn) {
+      btn.addEventListener("click", function (e) {
+        e.stopPropagation();
+        var uid = btn.getAttribute("data-rev-study");
+        if (window.rapidStudy) rapidStudy.open(uid);
+      });
+    });
+
     els("[data-rev-open]").forEach(function (btn) {
       btn.addEventListener("click", function (e) {
         e.stopPropagation();
@@ -2935,7 +2955,9 @@ var app = (function () {
 
     els(".rev-card").forEach(function (card) {
       var openHandler = function () {
-        openRevisionPdf(card.getAttribute("data-rev-id"));
+        var uid = card.getAttribute("data-rev-id");
+        if (window.rapidStudy) rapidStudy.open(uid);
+        else openRevisionPdf(uid);
       };
       card.addEventListener("click", openHandler);
       card.addEventListener("keydown", function (e) {
@@ -2968,6 +2990,9 @@ var app = (function () {
           '<div class="rev-pdf-meta">' + sheet.sheets + ' working sheets · ' + sheet.pages + ' pages · ' + sheet.topics + ' topics · ' + esc(sheet.sizeLabel) + '</div>' +
         '</div>' +
         '<div class="rev-pdf-head__actions">' +
+          '<button type="button" class="btn btn--soft btn--sm" onclick="app.closeRevisionPdf(); if(window.rapidStudy) rapidStudy.open(\'' + esc(sheet.id) + '\')">' +
+            icon("sparkle") + ' <span>Interactive Study</span>' +
+          '</button>' +
           '<a class="btn btn--soft btn--sm" href="' + esc(sheet.file) + '" target="_blank" rel="noopener noreferrer">' +
             icon("external") + ' <span>Open in Tab</span>' +
           '</a>' +
@@ -5332,7 +5357,8 @@ var app = (function () {
     copySyncLink: copySyncLink,
     copySyncPin: copySyncPin,
     openRevisionPdf: openRevisionPdf,
-    closeRevisionPdf: closeRevisionPdf
+    closeRevisionPdf: closeRevisionPdf,
+    refreshRevision: function () { if (state.section === "revision") renderRevision(); }
   };
 })();
 
