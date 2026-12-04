@@ -3,7 +3,7 @@
 Read this file before working on the project. It records the current release, the
 codebase layout, the content rules and the website and Android workflows.
 
-**Last updated:** 2026-11-30 (Paper II / Units 3 & 4 full accuracy audit & remediation across Theory, Practical, Q&A, WHY, Quiz, Rapid Revision HTML+PDFs, Images, and Home WHY count; earlier on 2026-11-30: Paper I / Units 1 & 2 scientific, formula & calculation accuracy audit & fixes; previous: 2026-11-24 interactive theory study aids, website cache v31, Android 2.5)
+**Last updated:** 2026-12-02 (Android APK v2.6 / versionCode 9 built with full Paper I & II audits; previous: 2026-11-30 Paper I & II accuracy audits, website cache 1cb0ed936320, Android 2.5)
 
 ---
 
@@ -160,7 +160,7 @@ medical blue on a soft blue-grey ground, typography in Inter + JetBrains Mono).
 ### Website and Android Release
 
 - Website source is the `VET-ANIMAL-NUTRITION` checkout, with its own Git repository. Its live site uses GitHub Pages at [Animal Nutrition Studio](https://fazalzama77-sys.github.io/VET-ANIMAL-NUTRITION/).
-- The Android project lives separately in `D:/ANIMAL NUTRITION APK/`. Android release 2.5 uses version code 8 and package `com.fazalzama.animalnutrition`. The versioned release artifact is `D:/ANIMAL NUTRITION APK/Animal-Nutrition-v2.5.apk`.
+- The Android project lives separately in `D:/ANIMAL NUTRITION APK/`. Android release 2.6 uses version code 9 and package `com.fazalzama.animalnutrition`. The versioned release artifact is `D:/ANIMAL NUTRITION APK/Animal-Nutrition-v2.6.apk` (also copied to `D:/ANIMAL NUTRITION APK/Animal-Nutrition.apk`).
 - `gradle.properties` points the Android build at the website checkout. `bundleWebsite` stages the website into `assets/www` for offline use. The existing WebView serves it under the site's original URL to keep the same storage origin. Rebuild the APK whenever shipped website content changes.
 - Build from the Android project with `BUILD-APK.bat` or `gradlew.bat :app:assembleRelease`. Keep the release signing material private. Verify the APK signature, package, version and bundled assets before delivery. Phone testing requires a connected device.
 

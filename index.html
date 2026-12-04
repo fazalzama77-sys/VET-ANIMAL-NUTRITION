@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="app-version" content="1cb0ed936320f95d3f4ad2ecb1bf2f4d2896c59c3ede43cdd4133d158f479005">
+<meta name="app-version" content="b4b8735701ca88f58954e04c2ade76185e103d51ad43e5e5df6f6425ebd23459">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Animal Nutrition Studio — Notes, Q&amp;A and Quizzes</title>
 <meta name="description" content="A complete study companion for B.V.Sc second-year Animal Nutrition: four theory units, four practical units, question bank, quizzes and progress dashboard. Works offline.">
@@ -41,13 +41,13 @@
   })();
 </script>
 
-<link rel="stylesheet" href="assets/css/tokens.css?v=1cb0ed936320">
-<link rel="stylesheet" href="assets/css/main.css?v=1cb0ed936320">
-<link rel="stylesheet" href="assets/css/sections.css?v=1cb0ed936320">
-<link rel="stylesheet" href="assets/css/deep-guide.css?v=1cb0ed936320">
-<link rel="stylesheet" href="assets/css/events.css?v=1cb0ed936320">
-<link rel="stylesheet" href="assets/css/animations.css?v=1cb0ed936320">
-<link rel="stylesheet" href="assets/css/study-visuals.css?v=1cb0ed936320">
+<link rel="stylesheet" href="assets/css/tokens.css?v=b4b8735701ca">
+<link rel="stylesheet" href="assets/css/main.css?v=b4b8735701ca">
+<link rel="stylesheet" href="assets/css/sections.css?v=b4b8735701ca">
+<link rel="stylesheet" href="assets/css/deep-guide.css?v=b4b8735701ca">
+<link rel="stylesheet" href="assets/css/events.css?v=b4b8735701ca">
+<link rel="stylesheet" href="assets/css/animations.css?v=b4b8735701ca">
+<link rel="stylesheet" href="assets/css/study-visuals.css?v=b4b8735701ca">
 </head>
 
 <body>
@@ -79,6 +79,9 @@
         <a class="nav__link" data-nav="why" href="#/why">
           <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.2 9a3 3 0 1 1 4 2.8c-.8.4-1.2 1-1.2 1.9v.3"/><path d="M12 17.5h.01"/></svg>
           WHY</a>
+        <a class="nav__link" data-nav="revision" href="#/revision">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><line x1="10" y1="9" x2="8" y2="9"/></svg>
+          Rapid Revision <span class="nav__badge">4</span></a>
       </div>
 
       <div class="nav__group">
@@ -234,6 +237,13 @@
   </div>
 </div>
 
+<!-- ==================== RAPID REVISION PDF VIEWER MODAL ==================== -->
+<div class="rev-pdf-modal" id="rev-pdf-modal" style="display:none;" onclick="if(event.target===this) app.closeRevisionPdf()">
+  <div class="rev-pdf-dialog" role="dialog" aria-modal="true" aria-labelledby="rev-pdf-modal-title">
+    <div id="rev-pdf-modal-content"></div>
+  </div>
+</div>
+
 <!-- ==================== ONBOARDING TOUR ==================== -->
 <div class="onboard-modal" id="onboard-modal" style="display:none;" onclick="if(event.target===this) app.closeOnboarding(true)">
   <div class="onboard-card" role="dialog" aria-modal="true" aria-label="Welcome tour">
@@ -328,30 +338,30 @@
      4. glossary.js, search.js, deep-guide.js, events.js.
      5. app.js LAST — it boots the whole site.
 ================================================== -->
-<script src="data/data-syllabus.JS?v=1cb0ed936320"></script>
-<script src="data/data-theory-unit1.JS?v=1cb0ed936320"></script>
-<script src="data/data-theory-unit2.JS?v=1cb0ed936320"></script>
-<script src="data/data-theory-unit3.JS?v=1cb0ed936320"></script>
-<script src="data/data-theory-unit4.JS?v=1cb0ed936320"></script>
-<script src="data/data-study-visuals.js?v=1cb0ed936320"></script>
-<script src="data/data-practical.JS?v=1cb0ed936320"></script>
-<script src="data/data-images.js?v=1cb0ed936320"></script>
-<script src="data/data-why.JS?v=1cb0ed936320"></script>
-<script src="data/data-qa.JS?v=1cb0ed936320"></script>
-<script src="data/data-quiz.JS?v=1cb0ed936320"></script>
-<script src="data/events-data.js?v=1cb0ed936320"></script>
+<script src="data/data-syllabus.JS?v=b4b8735701ca"></script>
+<script src="data/data-theory-unit1.JS?v=b4b8735701ca"></script>
+<script src="data/data-theory-unit2.JS?v=b4b8735701ca"></script>
+<script src="data/data-theory-unit3.JS?v=b4b8735701ca"></script>
+<script src="data/data-theory-unit4.JS?v=b4b8735701ca"></script>
+<script src="data/data-study-visuals.js?v=b4b8735701ca"></script>
+<script src="data/data-practical.JS?v=b4b8735701ca"></script>
+<script src="data/data-images.js?v=b4b8735701ca"></script>
+<script src="data/data-why.JS?v=b4b8735701ca"></script>
+<script src="data/data-qa.JS?v=b4b8735701ca"></script>
+<script src="data/data-quiz.JS?v=b4b8735701ca"></script>
+<script src="data/events-data.js?v=b4b8735701ca"></script>
 
-<script src="js/store.js?v=1cb0ed936320"></script>
-<script src="js/quiz.js?v=1cb0ed936320"></script>
-<script src="js/dashboard.js?v=1cb0ed936320"></script>
-<script src="js/glossary.js?v=1cb0ed936320"></script>
-<script src="js/search.js?v=1cb0ed936320"></script>
-<script src="js/deep-guide.js?v=1cb0ed936320"></script>
-<script src="js/events.js?v=1cb0ed936320"></script>
-<script src="js/sync.js?v=1cb0ed936320"></script>
-<script src="js/study-scenes.js?v=1cb0ed936320"></script>
-<script src="js/study-visuals.js?v=1cb0ed936320"></script>
-<script src="js/app.js?v=1cb0ed936320"></script>
+<script src="js/store.js?v=b4b8735701ca"></script>
+<script src="js/quiz.js?v=b4b8735701ca"></script>
+<script src="js/dashboard.js?v=b4b8735701ca"></script>
+<script src="js/glossary.js?v=b4b8735701ca"></script>
+<script src="js/search.js?v=b4b8735701ca"></script>
+<script src="js/deep-guide.js?v=b4b8735701ca"></script>
+<script src="js/events.js?v=b4b8735701ca"></script>
+<script src="js/sync.js?v=b4b8735701ca"></script>
+<script src="js/study-scenes.js?v=b4b8735701ca"></script>
+<script src="js/study-visuals.js?v=b4b8735701ca"></script>
+<script src="js/app.js?v=b4b8735701ca"></script>
 
 <script>
   /* ---- Offline indicator ---- */

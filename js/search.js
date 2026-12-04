@@ -168,6 +168,26 @@ const searchEngine = {
                 });
             });
         }
+
+        // 7. Index Rapid Revision PDF Sheets
+        [
+            { id: 'unit-1', title: 'Rapid Revision: Unit 1 — Principles of Animal Nutrition and Feed Technology', sub: 'Paper I · 6 working sheets · 6 pages PDF' },
+            { id: 'unit-2', title: 'Rapid Revision: Unit 2 — Applied Ruminant Nutrition-I', sub: 'Paper I · 4 working sheets · 4 pages PDF' },
+            { id: 'unit-3', title: 'Rapid Revision: Unit 3 — Applied Ruminant Nutrition-II', sub: 'Paper II · 5 working sheets · 5 pages PDF' },
+            { id: 'unit-4', title: 'Rapid Revision: Unit 4 — Applied Non-Ruminant Nutrition', sub: 'Paper II · 5 working sheets · 5 pages PDF' }
+        ].forEach(rev => {
+            searchEngine.index.push({
+                type: 'revision',
+                id: 'rev-' + rev.id,
+                title: rev.title,
+                subtitle: rev.sub,
+                description: 'Printable high-yield rapid revision PDF sheet.',
+                badge: 'PDF',
+                icon: 'fa-file-pdf',
+                color: 'var(--ivri-blue)',
+                url: `#/revision/${rev.id}`
+            });
+        });
     },
 
     stripHtml(html) {

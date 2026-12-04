@@ -12,7 +12,7 @@
    - The worker activates at once with skipWaiting() and clients.claim().
    ============================================================ */
 
-var CACHE_VERSION = "vanut-1cb0ed936320";
+var CACHE_VERSION = "vanut-b4b8735701ca";
 var SHELL_CACHE = CACHE_VERSION + "-shell";
 
 /* Cache keys carry no query string, so ?v=<hash> versions share one entry. */
@@ -65,7 +65,12 @@ var PRECACHE = [
   "revision/unit-1-rapid-revision.html",
   "revision/unit-2-rapid-revision.html",
   "revision/unit-3-rapid-revision.html",
-  "revision/unit-4-rapid-revision.html"
+  "revision/unit-4-rapid-revision.html",
+
+  "revision-pdf/Animal-Nutrition-Unit-1-Rapid-Revision.pdf",
+  "revision-pdf/Animal-Nutrition-Unit-2-Rapid-Revision.pdf",
+  "revision-pdf/Animal-Nutrition-Unit-3-Rapid-Revision.pdf",
+  "revision-pdf/Animal-Nutrition-Unit-4-Rapid-Revision.pdf"
 ];
 
 /* ---- Helpers ---- */

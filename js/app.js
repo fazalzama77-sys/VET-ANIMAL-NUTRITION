@@ -10,6 +10,7 @@
      #/unit/<unitId>        One unit, its topic list
      #/topic/<topicId>      One lesson
      #/why                  WHY section
+     #/revision             Rapid Revision PDF sheets
      #/qa                   Question & Answer bank
      #/qa/<unitId>          Q&A for one unit
      #/quiz                 Quiz hub  (rendered by quiz.js)
@@ -86,6 +87,8 @@ var app = (function () {
     phone:     '<rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/>',
     refresh:   '<path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/>',
     offline:   '<line x1="1" y1="1" x2="23" y2="23"/><path d="M16.72 11.06A10.94 10.94 0 0 1 19 12.55"/><path d="M5 12.55a10.94 10.94 0 0 1 5.17-2.39"/><path d="M10.71 5.05A16 16 0 0 1 22.56 9"/><path d="M1.42 9a15.91 15.91 0 0 1 4.7-2.88"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/>',
+    fileText:  '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><line x1="10" y1="9" x2="8" y2="9"/>',
+    external:  '<path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/>',
   };
 
   function icon(name, cls) {
@@ -251,6 +254,7 @@ var app = (function () {
 
     stopSpeech();              // never let a lesson keep reading after you leave it
     teardownHighlightPopup();  // remove floating selection toolbar if active
+    closeRevisionPdf();        // close PDF modal if navigating away
 
     var oldWhyModal = document.getElementById("whyModalOverlay");
     if (oldWhyModal && name !== "why") {
@@ -260,7 +264,7 @@ var app = (function () {
 
     var map = {
       home: "home", theory: "theory", practical: "practical",
-      unit: "unit", topic: "topic", why: "why", qa: "qa",
+      unit: "unit", topic: "topic", why: "why", revision: "revision", qa: "qa",
       quiz: "quiz", dashboard: "dashboard", library: "library", me: "me"
     };
     state.section = map[name] || "home";
@@ -269,7 +273,7 @@ var app = (function () {
     var accentFor = {
       theory: "theory", unit: "theory", topic: "theory",
       practical: "practical", quiz: "quiz", why: "why",
-      dashboard: "dashboard", qa: "theory"
+      revision: "theory", dashboard: "dashboard", qa: "theory"
     };
     var sec = accentFor[state.section] || "";
     if (sec) document.body.setAttribute("data-section", sec);
@@ -304,6 +308,7 @@ var app = (function () {
       unit: renderUnit,
       topic: renderTopic,
       why: renderWhy,
+      revision: renderRevision,
       qa: renderQa,
       library: renderLibrary,
       me: renderMe,
@@ -344,6 +349,7 @@ var app = (function () {
     if (state.section === "theory") push("Theory", null, "theory");
     else if (state.section === "practical") push("Practical", null, "practical");
     else if (state.section === "why") push("WHY", null, "why");
+    else if (state.section === "revision") push("Rapid Revision", null, "fileText");
     else if (state.section === "qa") push("Q & A", null, "qa");
     else if (state.section === "quiz") push("Quiz", null, "quiz");
     else if (state.section === "dashboard") push("Dashboard", null, "dashboard");
@@ -1149,6 +1155,7 @@ var app = (function () {
             '<a href="#/qa">Written Exam Q&amp;A</a>' +
             '<a href="#/quiz">Interactive Quizzes</a>' +
             '<a href="#/why">WHY Mechanisms</a>' +
+            '<a href="#/revision">Rapid Revision PDFs</a>' +
             '<a href="#/dashboard">Progress Dashboard</a>' +
             '<a href="#/library">My Library</a>' +
           '</div>' +
@@ -2731,6 +2738,263 @@ var app = (function () {
     if (idx === -1) idx = 0;
     var nextIdx = (idx + delta + _activeWhyFilteredList.length) % _activeWhyFilteredList.length;
     openWhyModal(_activeWhyFilteredList[nextIdx]);
+  }
+
+  /* ============================================================
+     RAPID REVISION — PDF sheets rendered as cards
+     ============================================================ */
+  var RAPID_REVISION_SHEETS = [
+    {
+      id: "unit-1",
+      unitNo: 1,
+      paper: "paper-1",
+      paperLabel: "Paper I",
+      icon: "atom",
+      title: "Principles of Animal Nutrition and Feed Technology",
+      short: "Principles & Feed Tech",
+      file: "revision-pdf/Animal-Nutrition-Unit-1-Rapid-Revision.pdf",
+      filename: "Animal-Nutrition-Unit-1-Rapid-Revision.pdf",
+      sheets: 6,
+      pages: 6,
+      topics: 25,
+      passTime: "30 min pass",
+      sizeLabel: "941 KB",
+      summary: "All 25 syllabus topics compressed to six working sheets — proximate & Van Soest analysis, nutrients, calorimetry, energy/protein systems, feed processing, conservation & additives.",
+      sheetList: [
+        "01 · Foundations, body vs plant composition, terms & proximate/detergent analysis",
+        "02 · Carbohydrate, protein, lipid & water — nutritional aspects",
+        "03 · Macro & trace minerals and vitamins — deficiency matrix",
+        "04 · Energy evaluation, calorimetry & protein evaluation formulas",
+        "05 · Feeds & fodders, feed technology, silage & hay conservation",
+        "06 · Anti-nutritional factors, common adulterants & feed additives"
+      ]
+    },
+    {
+      id: "unit-2",
+      unitNo: 2,
+      paper: "paper-1",
+      paperLabel: "Paper I",
+      icon: "pulse",
+      title: "Applied Ruminant Nutrition-I",
+      short: "Ruminant Nutrition-I",
+      file: "revision-pdf/Animal-Nutrition-Unit-2-Rapid-Revision.pdf",
+      filename: "Animal-Nutrition-Unit-2-Rapid-Revision.pdf",
+      sheets: 4,
+      pages: 4,
+      topics: 9,
+      passTime: "20 min pass",
+      sizeLabel: "620 KB",
+      summary: "All 9 syllabus topics on four working sheets — scientific feeding, feeding experiments, digestion & metabolism trials, digestibility calculations, feeding standards & balanced rations.",
+      sheetList: [
+        "01 · Scientific feeding, feeding experiments & comparative slaughter",
+        "02 · Digestion & metabolism trials, norms & digestibility calculations",
+        "03 · Factors affecting digestibility & ruminant feeding standards",
+        "04 · Balanced ration characteristics & rapid-fire drill"
+      ]
+    },
+    {
+      id: "unit-3",
+      unitNo: 3,
+      paper: "paper-2",
+      paperLabel: "Paper II",
+      icon: "cycle",
+      title: "Applied Ruminant Nutrition-II",
+      short: "Ruminant Nutrition-II",
+      file: "revision-pdf/Animal-Nutrition-Unit-3-Rapid-Revision.pdf",
+      filename: "Animal-Nutrition-Unit-3-Rapid-Revision.pdf",
+      sheets: 5,
+      pages: 5,
+      topics: 17,
+      passTime: "25 min pass",
+      sizeLabel: "333 KB",
+      summary: "All 17 syllabus topics on five working sheets — factorial requirements, cattle/buffalo/sheep/goat ration formulation, bypass nutrients, NPN & metabolic disorders.",
+      sheetList: [
+        "01 · Nutrient requirements — maintenance, growth, gestation, milk, wool & draft",
+        "02 · Life-cycle feeding of dairy cattle & buffalo (calf to breeding bull)",
+        "03 · Sheep & goat nutrition, bypass nutrients & NPN (urea) feeding",
+        "04 · Metabolic disorders (ketosis, milk fever, acidosis, bloat) & interventions",
+        "05 · Scarcity feeding, ration templates & rapid-fire drill"
+      ]
+    },
+    {
+      id: "unit-4",
+      unitNo: 4,
+      paper: "paper-2",
+      paperLabel: "Paper II",
+      icon: "feather",
+      title: "Applied Non-Ruminant Nutrition",
+      short: "Non-Ruminant Nutrition",
+      file: "revision-pdf/Animal-Nutrition-Unit-4-Rapid-Revision.pdf",
+      filename: "Animal-Nutrition-Unit-4-Rapid-Revision.pdf",
+      sheets: 5,
+      pages: 5,
+      topics: 17,
+      passTime: "25 min pass",
+      sizeLabel: "346 KB",
+      summary: "All 17 syllabus topics on five working sheets — BIS/ICAR standards, swine, equine, broilers/layers, ducks/quails/turkeys, lab animals, rabbits, dogs, cats & captive wildlife.",
+      sheetList: [
+        "01 · Non-ruminant principles, requirement methods & BIS/ICAR standards",
+        "02 · Swine nutrition & equine nutrition (contrasting monogastrics)",
+        "03 · Poultry nutrition — broilers, layers, ducks, quails & turkeys",
+        "04 · Rabbit, laboratory animals, dog, cat & captive wild animals",
+        "05 · Comparative species master table & rapid-fire drill"
+      ]
+    }
+  ];
+
+  var revisionPaperFilter = "all";
+
+  function renderRevision() {
+    var totalSheets = RAPID_REVISION_SHEETS.reduce(function (n, item) { return n + item.sheets; }, 0);
+    var totalPages = RAPID_REVISION_SHEETS.reduce(function (n, item) { return n + item.pages; }, 0);
+    var totalTopics = RAPID_REVISION_SHEETS.reduce(function (n, item) { return n + item.topics; }, 0);
+
+    var filtered = RAPID_REVISION_SHEETS.filter(function (item) {
+      return revisionPaperFilter === "all" || item.paper === revisionPaperFilter;
+    });
+
+    var cardsHtml = filtered.map(function (item) {
+      var sheetsListHtml = item.sheetList.map(function (line) {
+        return '<li>' + esc(line) + '</li>';
+      }).join("");
+
+      return '<article class="card card--link rev-card" data-rev-id="' + esc(item.id) + '" tabindex="0" role="button" aria-label="Preview Unit ' + item.unitNo + ' ' + esc(item.title) + ' PDF">' +
+        '<div class="row row--wrap">' +
+          '<span class="unitcard__no">' + icon(item.icon) + ' Unit ' + item.unitNo + '</span>' +
+          '<span class="chip chip--accent">' + icon("fileText") + ' PDF · ' + item.pages + ' pp</span>' +
+          '<span class="chip push">' + esc(item.paperLabel) + '</span>' +
+        '</div>' +
+        '<div class="card__title mt-2">' + esc(item.title) + '</div>' +
+        '<p class="card__desc">' + esc(item.summary) + '</p>' +
+        '<details class="rev-card__sheets">' +
+          '<summary>Working sheets inside (' + item.sheets + ')</summary>' +
+          '<ul class="rev-card__sheetlist">' + sheetsListHtml + '</ul>' +
+        '</details>' +
+        '<div class="unitcard__meta">' +
+          '<span>' + icon("clipboard") + ' ' + item.sheets + ' sheets</span>' +
+          '<span>' + icon("book") + ' ' + item.topics + ' topics</span>' +
+          '<span>' + icon("clock") + ' ' + esc(item.passTime) + '</span>' +
+          '<span>' + icon("folder") + ' ' + esc(item.sizeLabel) + '</span>' +
+        '</div>' +
+        '<div class="card__foot rev-card__actions">' +
+          '<button type="button" class="btn btn--primary btn--sm" data-rev-open="' + esc(item.id) + '">' +
+            icon("eye") + ' <span>Preview PDF</span>' +
+          '</button>' +
+          '<a class="btn btn--soft btn--sm" href="' + esc(item.file) + '" target="_blank" rel="noopener noreferrer">' +
+            icon("external") + ' <span>Open Tab</span>' +
+          '</a>' +
+          '<a class="btn btn--sm push" href="' + esc(item.file) + '" download="' + esc(item.filename) + '">' +
+            icon("download") + ' <span>Download</span>' +
+          '</a>' +
+        '</div>' +
+      '</article>';
+    }).join("");
+
+    var filterHtml =
+      '<div class="rev-filters" role="group" aria-label="Filter rapid revision sheets by exam paper">' +
+        '<button type="button" class="why-filter-pill' + (revisionPaperFilter === "all" ? ' is-active' : '') + '" data-rev-filter="all">All Units (' + RAPID_REVISION_SHEETS.length + ')</button>' +
+        '<button type="button" class="why-filter-pill' + (revisionPaperFilter === "paper-1" ? ' is-active' : '') + '" data-rev-filter="paper-1">Paper I · Units 1–2 (2)</button>' +
+        '<button type="button" class="why-filter-pill' + (revisionPaperFilter === "paper-2" ? ' is-active' : '') + '" data-rev-filter="paper-2">Paper II · Units 3–4 (2)</button>' +
+      '</div>';
+
+    view.innerHTML =
+      '<div class="pagehead">' +
+        '<span class="eyebrow">High-yield PDF sheets</span>' +
+        '<h1>' + icon("fileText") + ' Rapid Revision</h1>' +
+        '<p class="lede">Exam-ready rapid revision PDF sheets for all four VCI Animal Nutrition units. Tap any card to preview inside the website, open in a browser tab, or download for offline study.</p>' +
+        '<div class="row row--wrap mt-4">' +
+          '<span class="chip chip--accent">' + icon("fileText") + ' ' + RAPID_REVISION_SHEETS.length + ' PDF sheets</span>' +
+          '<span class="chip">' + icon("clipboard") + ' ' + totalSheets + ' working sheets · ' + totalPages + ' pages</span>' +
+          '<span class="chip">' + icon("check") + ' ' + totalTopics + ' / ' + totalTopics + ' syllabus topics</span>' +
+        '</div>' +
+      '</div>' +
+      filterHtml +
+      '<div class="grid grid--2 rev-grid">' + cardsHtml + '</div>';
+
+    els("[data-rev-filter]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        revisionPaperFilter = btn.getAttribute("data-rev-filter") || "all";
+        renderRevision();
+      });
+    });
+
+    els(".rev-card__sheets").forEach(function (det) {
+      det.addEventListener("click", function (e) { e.stopPropagation(); });
+    });
+
+    els("[data-rev-open]").forEach(function (btn) {
+      btn.addEventListener("click", function (e) {
+        e.stopPropagation();
+        openRevisionPdf(btn.getAttribute("data-rev-open"));
+      });
+    });
+
+    els(".rev-card a").forEach(function (link) {
+      link.addEventListener("click", function (e) { e.stopPropagation(); });
+    });
+
+    els(".rev-card").forEach(function (card) {
+      var openHandler = function () {
+        openRevisionPdf(card.getAttribute("data-rev-id"));
+      };
+      card.addEventListener("click", openHandler);
+      card.addEventListener("keydown", function (e) {
+        if (e.key === "Enter" || e.key === " ") {
+          if (e.target.closest("summary, details, a, button")) return;
+          e.preventDefault();
+          openHandler();
+        }
+      });
+    });
+
+    if (state.params.a) {
+      var target = RAPID_REVISION_SHEETS.find(function (s) { return s.id === state.params.a; });
+      if (target) openRevisionPdf(target.id);
+    }
+  }
+
+  function openRevisionPdf(unitId) {
+    var sheet = RAPID_REVISION_SHEETS.find(function (s) { return s.id === unitId; });
+    if (!sheet) return;
+    var modal = el("#rev-pdf-modal");
+    var content = el("#rev-pdf-modal-content");
+    if (!modal || !content) return;
+
+    content.innerHTML =
+      '<div class="rev-pdf-head">' +
+        '<div class="rev-pdf-head__info">' +
+          '<span class="chip chip--accent">' + icon(sheet.icon) + ' Unit ' + sheet.unitNo + ' · ' + esc(sheet.paperLabel) + '</span>' +
+          '<h3 id="rev-pdf-modal-title">' + esc(sheet.title) + '</h3>' +
+          '<div class="rev-pdf-meta">' + sheet.sheets + ' working sheets · ' + sheet.pages + ' pages · ' + sheet.topics + ' topics · ' + esc(sheet.sizeLabel) + '</div>' +
+        '</div>' +
+        '<div class="rev-pdf-head__actions">' +
+          '<a class="btn btn--soft btn--sm" href="' + esc(sheet.file) + '" target="_blank" rel="noopener noreferrer">' +
+            icon("external") + ' <span>Open in Tab</span>' +
+          '</a>' +
+          '<a class="btn btn--primary btn--sm" href="' + esc(sheet.file) + '" download="' + esc(sheet.filename) + '">' +
+            icon("download") + ' <span>Download PDF</span>' +
+          '</a>' +
+          '<button type="button" class="rev-pdf-close" onclick="app.closeRevisionPdf()" aria-label="Close PDF viewer">&times;</button>' +
+        '</div>' +
+      '</div>' +
+      '<div class="rev-pdf-stage">' +
+        '<iframe class="rev-pdf-frame" src="' + esc(sheet.file) + '#view=FitH" title="Unit ' + sheet.unitNo + ' Rapid Revision PDF: ' + esc(sheet.title) + '"></iframe>' +
+      '</div>' +
+      '<div class="rev-pdf-foot">' +
+        '<span>Tip: On mobile browsers that only show page 1 inline, tap <b>Open in Tab</b> or <b>Download PDF</b> to scroll all ' + sheet.pages + ' pages.</span>' +
+      '</div>';
+
+    modal.style.display = "flex";
+    document.body.style.overflow = "hidden";
+  }
+
+  function closeRevisionPdf() {
+    var modal = el("#rev-pdf-modal");
+    if (!modal || modal.style.display === "none") return;
+    var content = el("#rev-pdf-modal-content");
+    if (content) content.innerHTML = "";
+    modal.style.display = "none";
+    document.body.style.overflow = "";
   }
 
   function renderWhy() {
@@ -4699,7 +4963,7 @@ var app = (function () {
     var sec = state.section;
     var slotFor = {
       home: "home", theory: "theory", unit: "theory", topic: "theory",
-      practical: "practical", why: "why", qa: "qa", quiz: "quiz",
+      practical: "practical", why: "why", revision: "revision", qa: "qa", quiz: "quiz",
       dashboard: "dashboard", library: "library", me: "me"
     };
     // A topic/unit in the practical stream should light the Practical slot
@@ -4783,7 +5047,15 @@ var app = (function () {
       });
     });
 
-    [["Dashboard", "#/dashboard"], ["Quiz", "#/quiz"], ["Library", "#/library"], ["Settings", "#/me"], ["Glossary", "#/library/glossary"]]
+    RAPID_REVISION_SHEETS.forEach(function (r) {
+      searchIndex.push({
+        title: "Rapid Revision: Unit " + r.unitNo + " — " + r.title,
+        sub: r.paperLabel + " · " + r.sheets + " working sheets · " + r.pages + " pages PDF",
+        kind: "PDF", href: "#/revision/" + r.id
+      });
+    });
+
+    [["Rapid Revision", "#/revision"], ["Dashboard", "#/dashboard"], ["Quiz", "#/quiz"], ["Library", "#/library"], ["Settings", "#/me"], ["Glossary", "#/library/glossary"]]
       .forEach(function (p) { searchIndex.push({ title: p[0], sub: "Go to section", kind: "Page", href: p[1] }); });
 
     return searchIndex;
@@ -4929,6 +5201,7 @@ var app = (function () {
         closeAbout();
         closeOnboarding(true);
         closeImageModal();
+        closeRevisionPdf();
       }
       else if (e.key === "/" && document.activeElement.tagName !== "INPUT" &&
                document.activeElement.tagName !== "TEXTAREA") { e.preventDefault(); openSearch(); }
@@ -5057,7 +5330,9 @@ var app = (function () {
     closePasteModal: closePasteModal,
     closeSyncModal: closeSyncModal,
     copySyncLink: copySyncLink,
-    copySyncPin: copySyncPin
+    copySyncPin: copySyncPin,
+    openRevisionPdf: openRevisionPdf,
+    closeRevisionPdf: closeRevisionPdf
   };
 })();
 
