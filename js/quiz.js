@@ -1318,8 +1318,10 @@ var quizApp = (function () {
             '</button>' +
           '</div>' +
 
-          '<h2 class="qz-question-text mt-4">' + app.esc(q.q) + '</h2>' +
-          app.questionBookmarkButton("quiz", q.unitId + ":" + q.format + ":" + q.q, q.q) +
+          '<div class="question-bookmark-heading">' +
+            '<h2 class="qz-question-text">' + app.esc(q.q) + '</h2>' +
+            app.questionBookmarkButton("quiz", q.unitId + ":" + q.format + ":" + q.q, q.q) +
+          '</div>' +
 
           body +
 
