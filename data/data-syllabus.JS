@@ -98,7 +98,7 @@ var syllabus = {
         },
         {
           "id": "u1-t14",
-          "title": "Measures of Food Energy — GE, DE, ME, NE, TDN and Starch Equivalent"
+          "title": "Measures of Food Energy — GE, DE, ME, NE, TDN, Starch Equivalent, Food Units & PFV"
         },
         {
           "id": "u1-t15",

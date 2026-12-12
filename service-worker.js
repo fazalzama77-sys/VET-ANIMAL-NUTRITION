@@ -12,7 +12,7 @@
    - The worker activates at once with skipWaiting() and clients.claim().
    ============================================================ */
 
-var CACHE_VERSION = "vanut-26db1d4627ba";
+var CACHE_VERSION = "vanut-31aac571b57c";
 var SHELL_CACHE = CACHE_VERSION + "-shell";
 
 /* Cache keys carry no query string, so ?v=<hash> versions share one entry. */

@@ -2,10 +2,10 @@
    data-quiz.JS  —  Quiz Question Bank
    Animal Nutrition Studio
    ------------------------------------------------------------
-   820 Examination-Grade Questions across Units 1 to 4
-   About 2 : 1 : 1 Ratio (MCQ : TF : FIB) in every unit
-   Units 1 & 4: 230 each (116 : 57 : 57) | Units 2 & 3: 180 each (90 : 45 : 45)
-   13 Thematic Sub-Sections
+   950 Examination-Grade Questions across Theory Units 1–4 & Practical Units 1–4
+   Theory: 830 Questions (Unit 1: 230 | Unit 2: 180 | Unit 3: 190 | Unit 4: 230)
+   Practical: 120 Questions (Prac 1: 42 | Prac 2: 18 | Prac 3: 25 | Prac 4: 35)
+   100% Coverage across all 97 VCI MSVE 2016 Syllabus Topics
    ============================================================ */
 
 var quizBank = {
@@ -4294,7 +4294,7 @@ var quizBank = {
       {
         "q": "Indigenous zebu cattle have a lower fasting heat production per unit metabolic body size than exotic European cattle.",
         "a": true,
-        "e": "True. Zebu cattle have lower basal metabolic rates (~10-15% lower) as an evolutionary adaptation to tropical heat stress.",
+        "e": "True. Zebu cattle have lower basal metabolic rates (~10-15% lower) as a physiological adaptation to tropical heat stress.",
         "topicId": "u2-t08",
         "diff": 2,
         "subSection": "u2-s2"
@@ -6237,6 +6237,90 @@ var quizBank = {
         "topicId": "u3-t17",
         "diff": 2,
         "subSection": "u3-s3"
+      },
+      {
+        "q": "Why is the gross energy cost per kg of body weight gain much lower in young calves (1.2–1.5 kcal/g) than in finishing cattle (6.0–7.5 kcal/g)?",
+        "o": [
+          "Young calves deposit primarily water (70–75%) and lean protein (18–20%), whereas finishing stock deposit anhydrous fat (9.4 kcal/g)",
+          "Finishing cattle cannot digest dietary starch in the rumen",
+          "Young calves have a higher heat increment than adult cattle",
+          "Bone mineral deposition requires more energy than fat synthesis"
+        ],
+        "a": 0,
+        "e": "Early lean tissue gain is ~75% water with low energy density, whereas late finishing gain is 50–65% anhydrous adipose tissue (9.4 kcal/g), escalating energy cost per kg gain.",
+        "topicId": "u3-t02",
+        "diff": 1,
+        "subSection": "u3-s1"
+      },
+      {
+        "q": "Which experimental technique is considered the gold standard for measuring exact protein, fat, and energy retention during growth and meat production?",
+        "o": [
+          "Direct bomb calorimetry of feed alone",
+          "Comparative (serial) slaughter technique",
+          "Indicator digestibility trial using chromic oxide",
+          "In sacco nylon bag incubation"
+        ],
+        "a": 1,
+        "e": "In the comparative (serial) slaughter technique, a baseline cohort is slaughtered at Day 0 and experimental groups at trial end to quantify exact whole-body protein, lipid, and gross energy accretion.",
+        "topicId": "u3-t02",
+        "diff": 1,
+        "subSection": "u3-s1"
+      },
+      {
+        "q": "Overfeeding high-energy diets to prepubertal dairy heifers (ADG > 750 g/day) causes 'Fat Heifer Syndrome', which permanently reduces future milk yield primarily by:",
+        "o": [
+          "Causing irreversible liver cirrhosis",
+          "Infiltrating the developing mammary fat pad with adipocytes and impairing secretory ductal parenchyma",
+          "Inducing chronic hypocalcemia before puberty",
+          "Destroying ruminal cellulolytic protozoa"
+        ],
+        "a": 1,
+        "e": "Excess prepubertal energy causes premature adipose infiltration into the mammary parenchyma, permanently lowering lifetime lactation yield by 20–30%.",
+        "topicId": "u3-t02",
+        "diff": 2,
+        "subSection": "u3-s1"
+      },
+      {
+        "q": "Using Pearson's Square to formulate a 20% CP concentrate mix from maize (9% CP) and mustard oilcake (36% CP), what is the exact proportion of mustard oilcake required?",
+        "o": [
+          "27.0%",
+          "40.74%",
+          "59.26%",
+          "36.0%"
+        ],
+        "a": 1,
+        "e": "Maize parts = 36 − 20 = 16; Mustard cake parts = 20 − 9 = 11; Total parts = 27. Mustard cake % = (11 / 27) × 100 = 40.74% (and Maize = 59.26%).",
+        "topicId": "u3-t07",
+        "diff": 2,
+        "subSection": "u3-s1"
+      },
+      {
+        "q": "Which ration computation technique is used by commercial feed mills to balance energy, protein, amino acids, and minerals simultaneously at minimum economic cost?",
+        "o": [
+          "Pearson's Square method",
+          "Trial-and-error method",
+          "Linear programming (least-cost computer formulation)",
+          "Single-ingredient thumb rule"
+        ],
+        "a": 2,
+        "e": "Linear programming (simplex method) optimizes dozens of ingredients against simultaneous nutritional bounds (CP, ME/TDN, Ca, P, inclusion limits) to achieve the lowest possible ration cost.",
+        "topicId": "u3-t07",
+        "diff": 1,
+        "subSection": "u3-s1"
+      },
+      {
+        "q": "In Pearson's Square ration balancing, what essential mathematical condition must be satisfied for a valid solution?",
+        "o": [
+          "Both feed ingredients must have identical crude protein percentages",
+          "The desired target nutrient level placed in the center must lie strictly between the values of the two ingredients",
+          "Only roughages can be placed on the left corners",
+          "The total parts must always equal 100"
+        ],
+        "a": 1,
+        "e": "One ingredient must be lower and the other higher than the target value placed in the center; otherwise diagonal subtraction yields negative or impossible proportions.",
+        "topicId": "u3-t07",
+        "diff": 1,
+        "subSection": "u3-s1"
       }
     ],
     "tf": [
@@ -6599,6 +6683,22 @@ var quizBank = {
         "topicId": "u3-t17",
         "diff": 2,
         "subSection": "u3-s3"
+      },
+      {
+        "q": "Compensatory (catch-up) growth after a period of undernutrition occurs partly because reduced visceral organ mass lowers maintenance energy expenditure during early realimentation.",
+        "a": true,
+        "e": "True. Shrunken visceral organs (liver, gut) lower basal maintenance cost by 15–25%, combined with hyperphagia and efficient lean protein-water deposition upon refeeding.",
+        "topicId": "u3-t02",
+        "diff": 2,
+        "subSection": "u3-s1"
+      },
+      {
+        "q": "Pearson's Square can directly balance five different nutrients simultaneously across ten feed ingredients in a single step.",
+        "a": false,
+        "e": "False. Classical Pearson's Square balances only one nutrient (such as CP or TDN) at a time using two ingredients (or two pre-fixed ingredient mixtures); multi-nutrient least-cost balancing requires linear programming.",
+        "topicId": "u3-t07",
+        "diff": 1,
+        "subSection": "u3-s1"
       }
     ],
     "fib": [
@@ -7146,6 +7246,32 @@ var quizBank = {
         "topicId": "u3-t16",
         "diff": 2,
         "subSection": "u3-s3"
+      },
+      {
+        "q": "Accelerated growth exhibited by previously underfed livestock upon restoration of a balanced ad libitum diet is termed ____ growth.",
+        "a": [
+          "compensatory",
+          "catch-up",
+          "catch up"
+        ],
+        "a_display": "Compensatory (catch-up)",
+        "e": "Compensatory growth reflects lowered basal maintenance demand, elevated voluntary intake, and efficient lean tissue accretion during realimentation.",
+        "topicId": "u3-t02",
+        "diff": 1,
+        "subSection": "u3-s1"
+      },
+      {
+        "q": "The simple diagonal-subtraction graphical method widely used to mix two feed ingredients to a target crude protein percentage is ____ Square.",
+        "a": [
+          "pearson's",
+          "pearsons",
+          "pearson"
+        ],
+        "a_display": "Pearson's",
+        "e": "Pearson's Square places the target nutrient level in the center and subtracts diagonally from a low-nutrient and high-nutrient ingredient to obtain exact mixing parts.",
+        "topicId": "u3-t07",
+        "diff": 1,
+        "subSection": "u3-s1"
       }
     ]
   },
@@ -8081,7 +8207,7 @@ var quizBank = {
           "Feline gastrointestinal anatomy possesses a completely non-glandular fore-stomach that undergoes acute necrotic ulceration upon physical contact with soluble cereal starches",
           "Domestic cats possess an absolute anatomical inability to swallow plant material due to specialized retroflexed filiform papillae covering the entire dorsal tongue surface",
           "Feline enterocytes completely lack brush-border peptide and amino acid transporters and must absorb intact animal proteins directly via massive enterocytic endocytosis",
-          "Cats have unique metabolic evolutionary constraints requiring nutrients found exclusively in animal tissues (taurine, arachidonic acid, preformed vitamin A, high protein)"
+          "Cats have unique obligate metabolic constraints requiring nutrients found exclusively in animal tissues (taurine, arachidonic acid, preformed vitamin A, high protein)"
         ],
         "a": 3,
         "e": "Felines must consume animal tissues to obtain nutrients they cannot synthesize: taurine, arachidonic acid, retinol, niacin, and high obligatory nitrogen catabolism.",
@@ -9921,6 +10047,1375 @@ var quizBank = {
         "topicId": "u4-t17",
         "diff": 2,
         "subSection": "u4-s1"
+      }
+    ]
+  },
+  "prac-unit-1": {
+    "mcq": [
+      {
+        "q": "What is the golden safety rule when diluting concentrated sulfuric acid (H2SO4) with distilled water in a nutrition laboratory?",
+        "o": [
+          "Pour water rapidly into concentrated acid",
+          "Add concentrated acid slowly along the wall of the vessel into cold water while stirring",
+          "Mix equal volumes in a sealed volumetric flask and shake vigorously",
+          "Heat the water to boiling before adding acid"
+        ],
+        "a": 1,
+        "e": "Always add Acid to Water (A-to-W) slowly with cooling/stirring. Pouring water into concentrated H2SO4 causes violent exothermic splattering.",
+        "topicId": "p1-t01",
+        "diff": 1
+      },
+      {
+        "q": "Why must a hot crucible taken from a 550–600°C muffle furnace be cooled inside a desiccator before weighing on an analytical balance?",
+        "o": [
+          "To oxidize residual carbon in the ash",
+          "To prevent moisture absorption from humid air and avoid convection-current weighing errors",
+          "To convert total ash into acid insoluble ash",
+          "To increase the weight of calcium carbonate"
+        ],
+        "a": 1,
+        "e": "Dry ash is highly hygroscopic and absorbs atmospheric moisture rapidly; hot objects also create upward air currents inside the balance chamber causing erratic readings.",
+        "topicId": "p1-t01",
+        "diff": 1
+      },
+      {
+        "q": "Under the standard physical and chemical classification of feeds, dry roughages are defined as feedstuffs containing:",
+        "o": [
+          "< 18% Crude Fibre and > 60% TDN",
+          "> 18% Crude Fibre and < 60% TDN on a dry matter basis",
+          "> 20% Crude Protein and < 10% Crude Fibre",
+          "> 70% Moisture and < 15% Crude Fibre"
+        ],
+        "a": 1,
+        "e": "Dry roughages (wheat straw, paddy straw, hay, stovers) contain >18% CF and <60% TDN on DM basis, whereas concentrates contain <18% CF and >60% TDN.",
+        "topicId": "p1-t02",
+        "diff": 1
+      },
+      {
+        "q": "Which physical/organoleptic defect in stored groundnut cake or maize is a red flag for Aflatoxin B1 contamination?",
+        "o": [
+          "Bright golden-yellow colour and sweet nutty odour",
+          "Musty/earthy odour, caking/clumping, and greenish-yellow fungal growth",
+          "Dry free-flowing granules at 10% moisture",
+          "Slight coarse particle size"
+        ],
+        "a": 1,
+        "e": "Musty odour, lump formation, and greenish-yellow Aspergillus flavus mold signal moisture >12% and high risk of Aflatoxin B1 (>20 ppb BIS limit).",
+        "topicId": "p1-t02",
+        "diff": 1
+      },
+      {
+        "q": "What is the standard laboratory method for reducing a large composite feed sample to a representative 250–500 g analytical sample without particle segregation?",
+        "o": [
+          "Simple hand-grabbing from the top of the bag",
+          "Method of coning and quartering",
+          "Sieving out all fine particles and keeping only coarse grains",
+          "Centrifugation at 3,000 RPM"
+        ],
+        "a": 1,
+        "e": "Coning and quartering forms a symmetrical cone, flattens it, divides into four quadrants, discards two opposite quarters, and repeats until a uniform 250–500 g laboratory sample remains.",
+        "topicId": "p1-t03",
+        "diff": 1
+      },
+      {
+        "q": "Why are fresh green herbage and silage samples pre-dried at 60–65°C (rather than 105°C initially) before grinding through a 1 mm Wiley mill sieve?",
+        "o": [
+          "To prevent caramelization of sugars, Maillard browning, and volatilization of organic nitrogen/VFAs",
+          "Because hot air ovens cannot exceed 65°C",
+          "To increase the ash percentage of the sample",
+          "To preserve moisture inside the ground flour"
+        ],
+        "a": 0,
+        "e": "High initial heat (>70°C) on wet samples causes non-enzymatic Maillard reactions (artifact lignin/ADIN) and loss of volatile organic acids and ammonia.",
+        "topicId": "p1-t03",
+        "diff": 2
+      },
+      {
+        "q": "How is 24-hour urine collected during a ruminant nitrogen balance trial preserved to prevent loss of ammonia nitrogen?",
+        "o": [
+          "Adding sodium bicarbonate to raise pH above 9.0",
+          "Adding 20% H2SO4 (keeping pH < 3.0) along with a few drops of toluene/thymol",
+          "Boiling the urine immediately after voiding",
+          "Storing uncovered at room temperature"
+        ],
+        "a": 1,
+        "e": "Acidifying urine with 20% H2SO4 (pH < 3.0) traps volatile ammonia as non-volatile (NH4)2SO4, while thymol or toluene inhibits urease-producing microbes.",
+        "topicId": "p1-t03",
+        "diff": 1
+      },
+      {
+        "q": "How much pure NaOH (molecular weight = 40 g/mol) is required to prepare 1 liter of 0.1 N (N/10) NaOH solution?",
+        "o": [
+          "40.0 g",
+          "4.0 g",
+          "0.4 g",
+          "20.0 g"
+        ],
+        "a": 1,
+        "e": "Equivalent weight of NaOH = 40 g. For 1 L of 0.1 N solution: Weight = Normality × Eq. Wt × Volume (L) = 0.1 × 40 × 1 = 4.0 g.",
+        "topicId": "p1-t04",
+        "diff": 1
+      },
+      {
+        "q": "What standard oven temperature is used in Weende proximate analysis to estimate final Dry Matter (DM) and moisture in air-dry feed samples?",
+        "o": [
+          "60 ± 2°C for 2 hours",
+          "100 ± 2°C (or 105°C) to constant weight",
+          "250°C for 1 hour",
+          "550°C for 3 hours"
+        ],
+        "a": 1,
+        "e": "Final Dry Matter is determined by drying a weighed sample in a hot air oven at 100–105°C until consecutive weights are constant.",
+        "topicId": "p1-t05",
+        "diff": 1
+      },
+      {
+        "q": "Which specialized method accurately determines Dry Matter in silage without losing volatile fatty acids (VFAs) and alcohols during oven drying?",
+        "o": [
+          "Muffle furnace incineration at 600°C",
+          "Toluene distillation method (or Dulphy & Demarquilly volatile correction)",
+          "Soxhlet ether extraction",
+          "Micro-Kjeldahl digestion"
+        ],
+        "a": 1,
+        "e": "Oven drying at 100°C drives off volatile acids (acetic, butyric, lactic fraction) and ethanol from silage, underestimating true DM; toluene distillation or volatile-corrected equations prevent this error.",
+        "topicId": "p1-t05",
+        "diff": 2
+      },
+      {
+        "q": "Total Ash in Weende analysis is obtained by igniting a feed sample in a muffle furnace at:",
+        "o": [
+          "105°C for 12 hours",
+          "250°C for 1 hour",
+          "550–600°C for 2–3 hours until white or light grey ash remains",
+          "1000°C for 10 minutes"
+        ],
+        "a": 2,
+        "e": "Igniting organic matter at 550–600°C burns off all carbon/organic matter while avoiding volatilization of alkali chlorides that occurs above 650°C.",
+        "topicId": "p1-t06",
+        "diff": 1
+      },
+      {
+        "q": "Acid Insoluble Ash (AIA) is determined by boiling Total Ash with dilute HCl (1:2 or 10% HCl). High AIA (>2.5–3% in BIS cattle feed) primarily indicates:",
+        "o": [
+          "High bioavailable calcium and phosphorus",
+          "Contamination or adulteration with sand, soil, silica, or rice husk",
+          "Excessive vitamin premix addition",
+          "High soluble starch content"
+        ],
+        "a": 1,
+        "e": "Nutritive minerals (Ca, P, Mg, Na, K) dissolve in dilute HCl, leaving insoluble silica/sand behind as AIA—making AIA a statutory quality benchmark against soil/sand adulteration.",
+        "topicId": "p1-t06",
+        "diff": 1
+      },
+      {
+        "q": "In the Micro-Kjeldahl method for Crude Protein estimation, why is the percentage of Nitrogen multiplied by the factor 6.25?",
+        "o": [
+          "Because feed proteins contain an average of 16% Nitrogen (100 / 16 = 6.25)",
+          "Because 6.25 mL of H2SO4 is used in digestion",
+          "Because ammonia has a molecular weight of 6.25",
+          "Because 6.25% of feed dry matter is pure protein"
+        ],
+        "a": 0,
+        "e": "Most feed proteins average 16% nitrogen; therefore, % Crude Protein = % N × (100 / 16) = % N × 6.25 (milk protein uses 6.38; wheat uses 5.70).",
+        "topicId": "p1-t07",
+        "diff": 1
+      },
+      {
+        "q": "In Kjeldahl digestion, what are the roles of Potassium Sulfate (K2SO4) and Copper Sulfate (CuSO4) in the digestion mixture?",
+        "o": [
+          "K2SO4 acts as an indicator and CuSO4 neutralizes H2SO4",
+          "K2SO4 elevates the boiling point of H2SO4 (~370–400°C), while CuSO4 acts as a catalyst accelerating oxidation",
+          "Both act as reducing agents to convert nitrates to ammonia",
+          "They precipitate crude fibre out of solution"
+        ],
+        "a": 1,
+        "e": "Anhydrous K2SO4 (or Na2SO4) raises the boiling point of concentrated H2SO4 for faster organic breakdown, while CuSO4 (or selenium) catalyzes conversion of organic N into (NH4)2SO4.",
+        "topicId": "p1-t07",
+        "diff": 2
+      },
+      {
+        "q": "Which apparatus and solvent are classically used to estimate Ether Extract (Crude Fat) in dry feed samples?",
+        "o": [
+          "Kjeldahl flask with concentrated H2SO4",
+          "Soxhlet extraction apparatus with petroleum ether (boiling point 40–60°C) or diethyl ether",
+          "Muffle furnace with dilute HCl",
+          "Spectrophotometer with vanadomolybdate reagent"
+        ],
+        "a": 1,
+        "e": "Soxhlet continuous reflux extraction using anhydrous petroleum ether (40–60°C) extracts triglycerides, free fatty acids, fat-soluble vitamins, waxes, and pigments from a moisture-free sample.",
+        "topicId": "p1-t08",
+        "diff": 1
+      },
+      {
+        "q": "In Weende Crude Fibre (CF) estimation, the moisture- and fat-free feed residue is boiled sequentially for 30 minutes each in:",
+        "o": [
+          "10% HCl followed by 10% NH4OH",
+          "1.25% H2SO4 (0.255 N) followed by 1.25% NaOH (0.313 N)",
+          "4% Boric acid followed by 40% NaOH",
+          "Neutral Detergent Solution followed by Acid Detergent Solution"
+        ],
+        "a": 1,
+        "e": "Sequential 30-minute refluxing in 1.25% H2SO4 (simulating gastric acid) and 1.25% NaOH (simulating intestinal alkali), followed by drying and ashing, leaves Crude Fibre.",
+        "topicId": "p1-t09",
+        "diff": 1
+      },
+      {
+        "q": "How is Nitrogen-Free Extract (NFE %) obtained in the Weende system of proximate analysis?",
+        "o": [
+          "Direct enzymatic hydrolysis of starch with amylase",
+          "By difference: 100 − (% Moisture + % CP + % EE + % CF + % Total Ash) on as-fed basis",
+          "By Kjeldahl distillation without digestion",
+          "By subtracting ADF from NDF"
+        ],
+        "a": 1,
+        "e": "NFE is never measured directly; it is computed by difference and therefore accumulates all analytical errors of the other five Weende determinations.",
+        "topicId": "p1-t10",
+        "diff": 1
+      },
+      {
+        "q": "In the Talapatra / oxalate-permanganate titrimetric estimation of Calcium in feed ash extract, calcium is precipitated as calcium oxalate at pH ~4.5–5.0 and titrated warm against standard:",
+        "o": [
+          "0.1 N NaOH",
+          "0.01 N or 0.1 N Potassium Permanganate (KMnO4)",
+          "0.1 N Silver Nitrate (AgNO3)",
+          "1.25% Sulfuric Acid"
+        ],
+        "a": 1,
+        "e": "Calcium oxalate is dissolved in dilute H2SO4 to liberate oxalic acid, which is titrated hot (~70°C) against standardized KMnO4 until a persistent faint pink end-point appears.",
+        "topicId": "p1-t11",
+        "diff": 2
+      },
+      {
+        "q": "In colorimetric estimation of Phosphorus (ammonium vanadomolybdate method), orthophosphate reacts in acid medium to form a stable yellow complex measured spectrophotometrically at:",
+        "o": [
+          "260 nm (UV)",
+          "400–420 nm (or 470 nm)",
+          "680 nm",
+          "900 nm (infrared)"
+        ],
+        "a": 1,
+        "e": "Phosphate reacts with ammonium molybdate and ammonium metavanadate in nitric acid medium to form yellow phosphovanadomolybdate, whose absorbance is read at 400–420 nm (up to 470 nm).",
+        "topicId": "p1-t12",
+        "diff": 2
+      },
+      {
+        "q": "According to the Van Soest detergent system of forage analysis, which formula correctly calculates Hemicellulose content?",
+        "o": [
+          "ADF − ADL",
+          "NDF − ADF",
+          "100 − NDF",
+          "Crude Fibre − Lignin"
+        ],
+        "a": 1,
+        "e": "NDF = Hemicellulose + Cellulose + Lignin + Silica; ADF = Cellulose + Lignin + Silica. Therefore, Hemicellulose = NDF − ADF.",
+        "topicId": "p1-t13",
+        "diff": 1
+      },
+      {
+        "q": "Which rapid qualitative spot test detects Hydrocyanic Acid (HCN / prussic acid) released from immature sorghum (chari) leaves?",
+        "o": [
+          "Diphenylamine blue-ring test",
+          "Guignard Sodium Picrate paper test (yellow filter paper turns brick-red)",
+          "Dilute HCl brisk effervescence test",
+          "Biuret violet colour test"
+        ],
+        "a": 1,
+        "e": "In the Guignard test, volatile HCN liberated by dhurrinase converts yellow alkaline sodium picrate paper into brick-red/orange-red sodium isopurpurate.",
+        "topicId": "p1-t14",
+        "diff": 1
+      },
+      {
+        "q": "Which simple qualitative laboratory test detects adulteration of oilcake or compound cattle feed with cheap limestone/chalk (CaCO3) or urea respectively?",
+        "o": [
+          "Brisk effervescence with dilute HCl for CaCO3; soybean urease + phenol red (pink/red colour) for urea",
+          "Soxhlet ether extraction for both",
+          "Picrate paper for CaCO3; iodine blue test for urea",
+          "AgNO3 white precipitate for urea"
+        ],
+        "a": 0,
+        "e": "Carbonates (chalk/limestone) release CO2 bubbles (brisk effervescence) upon adding dilute HCl; urea is hydrolyzed by urease (soybean flour) into alkaline NH3, turning phenol red indicator pink/red.",
+        "topicId": "p1-t14",
+        "diff": 2
+      }
+    ],
+    "tf": [
+      {
+        "q": "Volatile solvents like petroleum ether used in Soxhlet extraction should be heated over an open Bunsen flame to speed up fat extraction.",
+        "a": false,
+        "e": "False. Petroleum ether and diethyl ether are extremely flammable with low flash points; they must ONLY be heated on electric heating mantles or steam/water baths inside a ventilated area, never over an open flame.",
+        "topicId": "p1-t01",
+        "diff": 1
+      },
+      {
+        "q": "For determining Nitrogen in wet faeces from a digestion trial, a separate fresh (un-oven-dried) aliquot preserved with dilute H2SO4 is preferred to avoid volatile ammonia loss.",
+        "a": true,
+        "e": "True. Oven-drying wet faeces drives off volatile ammoniacal nitrogen; preserving a fresh aliquot with 1:1 dilute H2SO4 ensures accurate faecal nitrogen measurement.",
+        "topicId": "p1-t03",
+        "diff": 2
+      },
+      {
+        "q": "To prepare 0.1 N H2SO4 from 36 N concentrated sulfuric acid, the exact dilution formula N1V1 = N2V2 is applied.",
+        "a": true,
+        "e": "True. Normality dilution uses N1V1 = N2V2 (e.g., 36 × V1 = 0.1 × 1000 → V1 ≈ 2.78 mL conc. H2SO4 diluted slowly into distilled water to 1,000 mL, then standardized).",
+        "topicId": "p1-t04",
+        "diff": 1
+      },
+      {
+        "q": "Before starting Soxhlet Ether Extract determination, the feed sample must be completely moisture-free because water dissolves water-soluble non-lipid compounds and blocks ether penetration.",
+        "a": true,
+        "e": "True. Moisture impairs penetration of hydrophobic petroleum ether and extracts water-soluble sugars/urea, artificially inflating Ether Extract.",
+        "topicId": "p1-t08",
+        "diff": 1
+      },
+      {
+        "q": "During Weende Crude Fibre determination, a substantial portion of lignin and hemicellulose dissolves in the 1.25% alkali step and erroneously shifts into the NFE fraction.",
+        "a": true,
+        "e": "True. This is the major flaw of the Weende system (especially in tropical roughages): variable amounts of indigestible lignin and hemicellulose solubilize into NFE, which led Van Soest to develop detergent fibre analysis.",
+        "topicId": "p1-t09",
+        "diff": 2
+      },
+      {
+        "q": "On a Dry Matter basis, the sum of % CP + % EE + % CF + % Total Ash + % NFE always equals 100%.",
+        "a": true,
+        "e": "True. Because NFE is calculated by difference as 100 − (% CP + % EE + % CF + % Ash) on a DM basis, all five proximate fractions sum identically to 100%.",
+        "topicId": "p1-t10",
+        "diff": 1
+      },
+      {
+        "q": "In Van Soest detergent analysis, Neutral Detergent Solubles (NDS = 100 − NDF) represent the highly digestible cell contents (starch, sugars, soluble protein, lipids, pectin).",
+        "a": true,
+        "e": "True. Neutral detergent solution (pH 7.0, sodium lauryl sulfate + EDTA) dissolves nearly 100% digestible cell contents (NDS), leaving plant cell walls behind as NDF.",
+        "topicId": "p1-t13",
+        "diff": 1
+      },
+      {
+        "q": "In the Talapatra calcium estimation, washing the calcium oxalate precipitate with dilute ammonium hydroxide (NH4OH) removes excess ammonium oxalate before KMnO4 titration.",
+        "a": true,
+        "e": "True. Unwashed excess ammonium oxalate would react with KMnO4 and falsely inflate the estimated calcium percentage; washing with dilute NH4OH (or warm water) removes free oxalate while keeping CaC2O4 insoluble.",
+        "topicId": "p1-t11",
+        "diff": 2
+      },
+      {
+        "q": "In the Diphenylamine spot test for toxic nitrates in lush green oats or maize fodder, a deep blue colour indicates high nitrate accumulation.",
+        "a": true,
+        "e": "True. Nitrates oxidize diphenylamine in concentrated H2SO4 to form a bright, intense blue-violet colour, rapidly screening green fodder before grazing.",
+        "topicId": "p1-t14",
+        "diff": 1
+      },
+      {
+        "q": "Acid Detergent Lignin (ADL) is isolated by treating Acid Detergent Fibre (ADF) with 72% sulfuric acid (H2SO4) to dissolve cellulose.",
+        "a": true,
+        "e": "True. 72% H2SO4 hydrolyzes and dissolves cellulose from ADF, leaving lignin + silica (which is then ashed at 550°C to separate true ash-free ADL from acid-insoluble silica).",
+        "topicId": "p1-t13",
+        "diff": 2
+      }
+    ],
+    "fib": [
+      {
+        "q": "The bulk sample reduction method in which mixed feed is piled into a cone, flattened, and opposite quadrants are discarded is called coning and ____.",
+        "a": [
+          "quartering"
+        ],
+        "a_display": "Quartering",
+        "e": "Coning and quartering ensures a small 250–500 g laboratory sample accurately mirrors both fine and coarse fractions of a large consignment.",
+        "topicId": "p1-t03",
+        "diff": 1
+      },
+      {
+        "q": "In Weende proximate analysis, Total Ash is determined by incinerating the feed sample in a ____ furnace at 550–600°C.",
+        "a": [
+          "muffle"
+        ],
+        "a_display": "Muffle",
+        "e": "A muffle furnace isolates the sample from direct flame contact while completely oxidizing organic matter at 550–600°C.",
+        "topicId": "p1-t06",
+        "diff": 1
+      },
+      {
+        "q": "In the Micro-Kjeldahl method, the three sequential chemical stages are digestion, ____, and titration.",
+        "a": [
+          "distillation"
+        ],
+        "a_display": "Distillation",
+        "e": "Organic N is digested to (NH4)2SO4, distilled as NH3 after adding 40% NaOH into boric acid, and titrated with standard acid.",
+        "topicId": "p1-t07",
+        "diff": 1
+      },
+      {
+        "q": "The continuous-reflux glass apparatus used to extract Ether Extract (crude fat) with petroleum ether is the ____ apparatus.",
+        "a": [
+          "soxhlet"
+        ],
+        "a_display": "Soxhlet",
+        "e": "The Soxhlet extractor continuously cycles condensed petroleum ether through a cellulose thimble containing the dried feed sample.",
+        "topicId": "p1-t08",
+        "diff": 1
+      },
+      {
+        "q": "The concentration of H2SO4 and NaOH solutions used for sequential 30-minute refluxing in Crude Fibre determination is ____ percent (w/v).",
+        "a": [
+          "1.25",
+          "1.25%"
+        ],
+        "a_display": "1.25",
+        "e": "Weende crude fibre extraction uses 1.25% H2SO4 (0.255 N) followed by 1.25% NaOH (0.313 N).",
+        "topicId": "p1-t09",
+        "diff": 1
+      },
+      {
+        "q": "In the Van Soest detergent system, the cell-wall fraction that remains insoluble in neutral detergent solution (hemicellulose + cellulose + lignin + silica) is abbreviated ____.",
+        "a": [
+          "ndf",
+          "neutral detergent fibre",
+          "neutral detergent fiber"
+        ],
+        "a_display": "NDF (Neutral Detergent Fibre)",
+        "e": "NDF represents total structural plant cell wall and is negatively correlated with voluntary dry matter intake.",
+        "topicId": "p1-t13",
+        "diff": 1
+      },
+      {
+        "q": "In Van Soest analysis, Cellulose content is calculated by subtracting unashed ____ from ADF.",
+        "a": [
+          "adl",
+          "acid detergent lignin"
+        ],
+        "a_display": "ADL (Acid Detergent Lignin)",
+        "e": "ADF = Cellulose + Lignin + Silica, while unashed ADL = Lignin + Silica; hence Cellulose = ADF − unashed ADL.",
+        "topicId": "p1-t13",
+        "diff": 2
+      },
+      {
+        "q": "In the colorimetric estimation of Phosphorus, phosphate reacts with ammonium molybdate and ammonium metavanadate to form a yellow complex called heteropoly ____.",
+        "a": [
+          "phosphovanadomolybdate",
+          "vanadomolybdophosphoric acid"
+        ],
+        "a_display": "Phosphovanadomolybdate",
+        "e": "Yellow phosphovanadomolybdate absorbance at 400–420 nm is directly proportional to feed phosphorus concentration (Beer-Lambert Law).",
+        "topicId": "p1-t12",
+        "diff": 2
+      },
+      {
+        "q": "The rapid yellow-to-brick-red paper test used to detect HCN (prussic acid) in young sorghum fodder is the ____ sodium picrate test.",
+        "a": [
+          "guignard",
+          "guignard's"
+        ],
+        "a_display": "Guignard",
+        "e": "Volatile HCN released from dhurrin converts alkaline yellow sodium picrate paper to brick-red sodium isopurpurate.",
+        "topicId": "p1-t14",
+        "diff": 2
+      },
+      {
+        "q": "Adulteration of fish meal or mineral mixture with excessive common salt (NaCl) is qualitatively detected by adding silver nitrate (AgNO3), which forms a curdy white precipitate of ____.",
+        "a": [
+          "agcl",
+          "silver chloride"
+        ],
+        "a_display": "Silver chloride (AgCl)",
+        "e": "Chloride ions react with AgNO3 in nitric acid medium to yield a curdy white AgCl precipitate soluble in ammonium hydroxide.",
+        "topicId": "p1-t14",
+        "diff": 2
+      }
+    ]
+  },
+  "prac-unit-2": {
+    "mcq": [
+      {
+        "q": "A forage contains 12.0% Crude Protein on DM basis and has an apparent CP digestibility coefficient of 65%. What is its Digestible Crude Protein (DCP) percentage?",
+        "o": [
+          "18.5%",
+          "7.8%",
+          "6.5%",
+          "5.2%"
+        ],
+        "a": 1,
+        "e": "% DCP = (% CP × Digestibility Coefficient) / 100 = (12.0 × 65) / 100 = 7.8% DCP.",
+        "topicId": "p2-t01",
+        "diff": 1
+      },
+      {
+        "q": "Calculate the % TDN of a feedstuff containing 8.0% DCP, 18.0% DCF, 35.0% DNFE, and 4.0% DEE.",
+        "o": [
+          "65.0%",
+          "70.0%",
+          "74.0%",
+          "61.0%"
+        ],
+        "a": 1,
+        "e": "% TDN = % DCP + % DCF + % DNFE + (% DEE × 2.25) = 8.0 + 18.0 + 35.0 + (4.0 × 2.25) = 61.0 + 9.0 = 70.0%.",
+        "topicId": "p2-t01",
+        "diff": 1
+      },
+      {
+        "q": "Why is Digestible Ether Extract (% DEE) multiplied by 2.25 in the TDN equation?",
+        "o": [
+          "Fat is 2.25 times heavier than carbohydrate",
+          "Fat yields ~2.25 times more gross energy per gram (9.40 kcal/g) than carbohydrate (4.15 kcal/g)",
+          "Only 2.25% of ether extract is absorbed",
+          "Fat contains 2.25 times more nitrogen than protein"
+        ],
+        "a": 1,
+        "e": "Because fat has a gross energy of ~9.40 kcal/g vs ~4.15 kcal/g for carbohydrates (9.40 / 4.15 ≈ 2.265 ≈ 2.25), DEE is multiplied by 2.25 to express TDN on a carbohydrate-energy equivalent basis.",
+        "topicId": "p2-t01",
+        "diff": 1
+      },
+      {
+        "q": "A feedstuff has 72% TDN and 12% DCP. What is its Nutritive Ratio (NR)?",
+        "o": [
+          "1 : 6.0",
+          "1 : 5.0",
+          "1 : 7.2",
+          "1 : 12.0"
+        ],
+        "a": 1,
+        "e": "NR = (% TDN − % DCP) / % DCP = (72 − 12) / 12 = 60 / 12 = 5.0, expressed as 1 : 5.0.",
+        "topicId": "p2-t02",
+        "diff": 1
+      },
+      {
+        "q": "How is a Nutritive Ratio of 1 : 2.5 (typical of oilseed cakes or leguminous green berseem) classified, and for which animals is it most suitable?",
+        "o": [
+          "Wide ratio — suitable only for adult maintenance",
+          "Narrow ratio (< 1 : 6) — ideal for growing calves, high-yielding dairy cows, and pregnant/lactating stock",
+          "Medium ratio — suitable only for working bullocks",
+          "Balanced ratio — suitable for straws"
+        ],
+        "a": 1,
+        "e": "Narrow NR (< 1 : 6) indicates a high proportion of digestible protein relative to non-nitrogenous energy, ideal for growth, lactation, wool, and reproduction.",
+        "topicId": "p2-t02",
+        "diff": 1
+      },
+      {
+        "q": "Which feedstuff exhibits an extremely WIDE Nutritive Ratio (often > 1 : 50 or wider)?",
+        "o": [
+          "Groundnut cake",
+          "Green berseem",
+          "Wheat straw / Paddy straw",
+          "Soybean meal"
+        ],
+        "a": 2,
+        "e": "Cereal straws have almost zero DCP (0–0.5%) relative to 40–42% TDN, producing an extremely wide NR (> 1 : 80).",
+        "topicId": "p2-t02",
+        "diff": 1
+      },
+      {
+        "q": "In a Nitrogen balance trial on a lactating cow: N intake = 224 g/day, Faecal N = 65 g/day, Urinary N = 100 g/day, and Milk N = 52 g/day. What is the daily Nitrogen Balance?",
+        "o": [
+          "+7.0 g N/day (Positive balance)",
+          "+59.0 g N/day (Positive balance)",
+          "−7.0 g N/day (Negative balance)",
+          "+159.0 g N/day"
+        ],
+        "a": 0,
+        "e": "N Balance = N intake − (Faecal N + Urinary N + Milk N) = 224 − (65 + 100 + 52) = 224 − 217 = +7.0 g N/day (positive balance; always include Milk N in lactating animals!).",
+        "topicId": "p2-t03",
+        "diff": 2
+      },
+      {
+        "q": "A negative Nitrogen balance (Excretion > Intake) is characteristically observed in which physiological condition?",
+        "o": [
+          "Healthy growing calf gaining 500 g/day",
+          "Late-pregnant cow building fetal muscle",
+          "Starvation, febrile illness, severe dietary protein deficiency, or peak early-lactation tissue catabolism",
+          "Mature dry cow at exact maintenance"
+        ],
+        "a": 2,
+        "e": "When total nitrogen output (faeces + urine + milk) exceeds intake, the animal is catabolizing its own skeletal muscle/body protein, producing a negative N balance.",
+        "topicId": "p2-t03",
+        "diff": 1
+      },
+      {
+        "q": "In a ruminant Calcium and Phosphorus balance trial, where is the vast majority (>95%) of excreted Calcium and Phosphorus normally voided?",
+        "o": [
+          "In urine",
+          "In faeces (and milk in lactating animals), with only minimal amounts in urine",
+          "In eructated methane gas",
+          "In sweat"
+        ],
+        "a": 1,
+        "e": "In ruminants, the primary excretory route for both Ca and P is faecal (endogenous salivary P + unabsorbed dietary Ca/P), while urinary Ca and P losses are very small.",
+        "topicId": "p2-t03",
+        "diff": 2
+      },
+      {
+        "q": "If a bullock consumes 6.0 kg dry matter of hay containing 8.0% CP and voids 2.0 kg faecal DM containing 6.0% CP, what is the Apparent CP Digestibility Coefficient?",
+        "o": [
+          "50.0%",
+          "66.7%",
+          "75.0%",
+          "80.0%"
+        ],
+        "a": 2,
+        "e": "CP intake = 6.0 × 0.08 = 0.48 kg; Faecal CP = 2.0 × 0.06 = 0.12 kg; Digestibility = ((0.48 − 0.12) / 0.48) × 100 = (0.36 / 0.48) × 100 = 75.0%.",
+        "topicId": "p2-t01",
+        "diff": 2
+      }
+    ],
+    "tf": [
+      {
+        "q": "TDN percentage of a high-fat oilseed feedstuff can theoretically exceed 100% because Digestible Ether Extract is multiplied by 2.25.",
+        "a": true,
+        "e": "True. Pure fats or high-oil seeds (e.g., whole soybeans, vegetable oil) yield TDN values >100% (up to ~225% for pure digestible fat) due to the 2.25 energy multiplier.",
+        "topicId": "p2-t01",
+        "diff": 2
+      },
+      {
+        "q": "A ration for a working draft bullock requires a wider Nutritive Ratio (around 1 : 10 to 1 : 12) than a ration for a growing calf (around 1 : 5 to 1 : 6).",
+        "a": true,
+        "e": "True. Muscular work demands carbohydrate/VFA energy rather than protein, so working bullocks need a wider NR, whereas growing calves need high protein (narrow NR).",
+        "topicId": "p2-t02",
+        "diff": 1
+      },
+      {
+        "q": "In calculating Nitrogen balance of a lactating dairy cow, Nitrogen secreted in milk is ignored because only faecal and urinary losses matter.",
+        "a": false,
+        "e": "False. Milk contains ~3.2–4.0% protein (~0.50–0.63% N); omitting Milk N causes a massive false-positive Nitrogen balance.",
+        "topicId": "p2-t03",
+        "diff": 1
+      },
+      {
+        "q": "Zero Nitrogen balance (Intake = Excretion) represents normal protein equilibrium in a healthy, non-pregnant, non-lactating mature adult animal at maintenance.",
+        "a": true,
+        "e": "True. At maintenance, a mature adult neither gains nor loses body protein, so total nitrogen intake equals total nitrogen output (balance = 0).",
+        "topicId": "p2-t03",
+        "diff": 1
+      }
+    ],
+    "fib": [
+      {
+        "q": "The formula for Nutritive Ratio (NR) expressed using TDN and DCP is (% TDN minus % DCP) divided by ____.",
+        "a": [
+          "% dcp",
+          "dcp",
+          "digestible crude protein"
+        ],
+        "a_display": "% DCP",
+        "e": "NR = (% TDN − % DCP) / % DCP, representing the ratio of digestible non-nitrogenous energy nutrients to digestible crude protein.",
+        "topicId": "p2-t02",
+        "diff": 1
+      },
+      {
+        "q": "In the TDN formula, Digestible Ether Extract (% DEE) is multiplied by the factor ____.",
+        "a": [
+          "2.25"
+        ],
+        "a_display": "2.25",
+        "e": "% TDN = % DCP + % DCF + % DNFE + (% DEE × 2.25).",
+        "topicId": "p2-t01",
+        "diff": 1
+      },
+      {
+        "q": "One kilogram of Total Digestible Nutrients (TDN) is energetically equivalent to approximately ____ Mcal of Digestible Energy (DE).",
+        "a": [
+          "4.4",
+          "4.409",
+          "4.41"
+        ],
+        "a_display": "4.4 (4.409)",
+        "e": "1 kg TDN = 4.409 Mcal DE ≈ 3.62 Mcal ME in ruminants.",
+        "topicId": "p2-t01",
+        "diff": 1
+      },
+      {
+        "q": "When total Nitrogen intake exceeds the sum of faecal, urinary, and milk Nitrogen losses, the animal is in ____ Nitrogen balance.",
+        "a": [
+          "positive"
+        ],
+        "a_display": "Positive",
+        "e": "Positive N balance signifies net body protein accretion (growth, pregnancy, or recovery from illness).",
+        "topicId": "p2-t03",
+        "diff": 1
+      }
+    ]
+  },
+  "prac-unit-3": {
+    "mcq": [
+      {
+        "q": "Under ICAR (2013) standards, what are the daily production allowances per kg of 4.0% fat cow milk vs. 7.0% fat Murrah buffalo milk?",
+        "o": [
+          "Cow: 45 g DCP & 0.32 kg TDN; Buffalo: 65 g DCP & 0.45 kg TDN",
+          "Cow: 65 g DCP & 0.45 kg TDN; Buffalo: 45 g DCP & 0.32 kg TDN",
+          "Both require identically 45 g DCP & 0.32 kg TDN",
+          "Cow: 20 g DCP & 0.15 kg TDN; Buffalo: 30 g DCP & 0.25 kg TDN"
+        ],
+        "a": 0,
+        "e": "Buffalo milk (~7% fat, ~1,050 kcal/kg) requires 65 g DCP & 0.45 kg TDN per kg, whereas 4% fat cow milk (~700 kcal/kg) requires 45 g DCP & 0.32 kg TDN per kg.",
+        "topicId": "p3-t01",
+        "diff": 1
+      },
+      {
+        "q": "Using Gaines' formula (4% FCM = 0.4M + 15F), what is the 4% Fat Corrected Milk yield of a buffalo producing 10 kg milk with 7.0% fat?",
+        "o": [
+          "10.0 kg",
+          "12.5 kg",
+          "14.5 kg",
+          "17.0 kg"
+        ],
+        "a": 2,
+        "e": "Fat yield F = 10 × 0.07 = 0.70 kg. 4% FCM = (0.4 × 10) + (15 × 0.70) = 4.0 + 10.5 = 14.5 kg.",
+        "topicId": "p3-t01",
+        "diff": 1
+      },
+      {
+        "q": "If a 400 kg crossbred cow requires 6.97 kg TDN/day, what is her approximate daily Metabolizable Energy (ME) requirement (using 1 kg TDN = 3.62 Mcal ME)?",
+        "o": [
+          "14.5 Mcal ME",
+          "25.2 Mcal ME",
+          "30.7 Mcal ME",
+          "11.3 Mcal ME"
+        ],
+        "a": 1,
+        "e": "ME (Mcal) = TDN (kg) × 3.62 = 6.97 × 3.62 = 25.23 Mcal ME/day.",
+        "topicId": "p3-t01",
+        "diff": 2
+      },
+      {
+        "q": "According to the classic Indian ruminant ration partitioning rule, how should total daily Dry Matter (DM) be split between roughages and concentrates for a moderate-yielding dairy cow?",
+        "o": [
+          "1/3 Roughage : 2/3 Concentrate",
+          "2/3 Roughage : 1/3 Concentrate (with roughage DM ideally 1/3 green + 2/3 dry)",
+          "100% Concentrate and 0% Roughage",
+          "50% Straw : 50% Urea"
+        ],
+        "a": 1,
+        "e": "Supplying 2/3 of DM as roughage (1/3 green succulent + 2/3 dry straw/hay) and 1/3 as balanced concentrate preserves rumen motility, cud chewing, and normal milk fat.",
+        "topicId": "p3-t02",
+        "diff": 1
+      },
+      {
+        "q": "What is the standard practical thumb rule for concentrate feeding in lactating dairy cattle and buffaloes in India?",
+        "o": [
+          "1 kg concentrate for maintenance + 1 kg per 2.5–3.0 kg cow milk (or per 2.0 kg buffalo milk)",
+          "5 kg concentrate for maintenance + 0.5 kg per 10 kg milk",
+          "1 kg concentrate per 5 kg buffalo milk only",
+          "Zero concentrate during peak lactation"
+        ],
+        "a": 0,
+        "e": "Standard Indian field thumb rule: 1.0–1.5 kg concentrate for maintenance, plus 1 kg per 2.5–3.0 kg cow milk or 1 kg per 2.0 kg buffalo milk (+ 1.0–1.5 kg in last 2 months of pregnancy).",
+        "topicId": "p3-t02",
+        "diff": 1
+      },
+      {
+        "q": "What is the Voluntary Dry Matter Intake (DMI) capacity of adult goats compared to indigenous zebu cattle?",
+        "o": [
+          "Goats: 1.0–1.5% BW; Zebu cattle: 5.0% BW",
+          "Goats: 3.0–4.5% (up to 5%) BW; Zebu cattle: 2.0–2.5% BW",
+          "Both consume identically 2.0% BW",
+          "Goats: 8.0% BW; Zebu cattle: 1.0% BW"
+        ],
+        "a": 1,
+        "e": "Goats have a faster passage rate and higher relative intake capacity (3.0–4.5% BW, up to 5–6% in dairy goats) compared to zebu cattle (2.0–2.5% BW).",
+        "topicId": "p3-t03",
+        "diff": 1
+      },
+      {
+        "q": "When formulating mineral mixtures for sheep rations, why must dairy cattle mineral mixtures NEVER be used blindly?",
+        "o": [
+          "Sheep require 10× more copper than cattle",
+          "Sheep are extremely susceptible to chronic copper toxicity (>15 ppm Cu) due to poor biliary copper excretion",
+          "Cattle mineral mixtures lack calcium",
+          "Sheep cannot absorb sodium chloride"
+        ],
+        "a": 1,
+        "e": "Dairy cattle mineral mixes often contain 1,000–1,500 ppm Cu; sheep accumulate hepatic copper silently and suffer fatal acute hemolytic crisis ('gun-metal' kidneys, port-wine urine).",
+        "topicId": "p3-t03",
+        "diff": 1
+      },
+      {
+        "q": "What is the standard IVRI/ICAR protocol for 4% Urea Ammoniation of poor-quality wheat or paddy straw during scarcity periods?",
+        "o": [
+          "Dissolve 4 kg urea in 40–50 L water per 100 kg dry straw, stack anaerobically under polythene for 21 days (summer) or 28 days (winter), and aerate 2–3 hrs before feeding",
+          "Mix 20 kg dry urea directly with 100 kg straw and feed immediately",
+          "Boil straw in 4% urea for 10 minutes without covering",
+          "Soak straw in 100 L water with 1% salt for 2 days"
+        ],
+        "a": 0,
+        "e": "4 kg urea + 40–50 L water per 100 kg straw cured anaerobically for 21 days doubles straw CP (from ~3.5% to 8–9%) and raises TDN by 10–12 units; aerating dissipates pungent free NH3.",
+        "topicId": "p3-t04",
+        "diff": 1
+      },
+      {
+        "q": "Why are Urea Molasses Mineral Blocks (UMMB) safer than mixing loose urea into scarcity rations for grazing ruminants?",
+        "o": [
+          "UMMB contains zero urea",
+          "The solidified block restricts intake to slow, continuous licking, synchronizing slow ammonia release with molasses energy and preventing ammonia toxicity",
+          "UMMB is fed only to pre-ruminant calves",
+          "UMMB neutralizes all ammonia in the abomasum"
+        ],
+        "a": 1,
+        "e": "Licking UMMB delivers a steady drip of urea, fermentable cane molasses sugars, and minerals throughout the day, preventing rapid surges of toxic ruminal NH3.",
+        "topicId": "p3-t04",
+        "diff": 1
+      },
+      {
+        "q": "During a commercial feed mill visit, how is mixing homogeneity of a horizontal ribbon batch mixer officially verified?",
+        "o": [
+          "Visual inspection of pellet shine alone",
+          "Sampling 10 locations for a salt/micro-tracer and confirming Coefficient of Variation (CV) < 8–10%",
+          "Measuring raw grain moisture",
+          "Checking only the bag weight"
+        ],
+        "a": 1,
+        "e": "Mixer uniformity is certified by taking 10 grab samples and assaying a tracer (commonly 0.5% NaCl); CV < 10% denotes excellent mixing, while CV > 15% signals worn paddles or short mixing time.",
+        "topicId": "p3-t05",
+        "diff": 2
+      },
+      {
+        "q": "What is the target Pellet Durability Index (PDI) benchmark for high-quality commercial cattle/poultry pellets tested in a tumbling box tester?",
+        "o": [
+          "PDI < 50%",
+          "PDI 60–70%",
+          "PDI > 90–95%",
+          "PDI = 25%"
+        ],
+        "a": 2,
+        "e": "High-quality steam-conditioned ring-die pellets should achieve PDI > 90–95% (fewer than 5–10% broken fines during bagging and transport).",
+        "topicId": "p3-t05",
+        "diff": 1
+      },
+      {
+        "q": "During an organized dairy farm feeding audit, what is the recommended linear manger (feeding trough) space per adult cow/buffalo and chaff-cut length of roughage?",
+        "o": [
+          "20 cm manger space; 1 mm powder chaff",
+          "60–75 cm manger space per adult animal; 2–3 cm chaffed roughage length",
+          "200 cm manger space; unchopped 1-meter stalks",
+          "10 cm manger space; 15 cm roughage length"
+        ],
+        "a": 1,
+        "e": "60–75 cm linear manger space prevents bullying/feed competition, and 2–3 cm chaffing reduces wastage while preserving physically effective NDF (peNDF) for rumination.",
+        "topicId": "p3-t05",
+        "diff": 2
+      },
+      {
+        "q": "In a commercial feed mill, steam conditioning the mash at 80–85°C (15–16% moisture) prior to ring-die extrusion achieves which dual benefit?",
+        "o": [
+          "Increases moisture above 25% for storage and destroys vitamins",
+          "Gelatinizes starch (natural pellet binder) and destroys vegetative pathogens like Salmonella",
+          "Removes crude fibre and increases sand content",
+          "Prevents pellet cooling"
+        ],
+        "a": 1,
+        "e": "Steam conditioning gelatinizes starch to bind durable pellets, lubricates the ring die, and sanitizes vegetative bacteria before counter-flow cooling drops moisture back below 12%.",
+        "topicId": "p3-t05",
+        "diff": 1
+      }
+    ],
+    "tf": [
+      {
+        "q": "Indigenous Zebu cattle (Bos indicus) have a lower maintenance DCP requirement per kg W^0.75 (~2.4 g) than crossbred cattle (~2.84 g).",
+        "a": true,
+        "e": "True. Bos indicus breeds have ~10–20% lower fasting heat production and lower maintenance protein/energy demands than temperate crossbreds.",
+        "topicId": "p3-t01",
+        "diff": 1
+      },
+      {
+        "q": "During late pregnancy (final 2 months), a 400 kg dairy cow requires an additional ~150–200 g DCP and ~1.0–1.5 kg TDN above maintenance.",
+        "a": true,
+        "e": "True. Because 75–80% of fetal growth occurs in the final 2 months, ICAR standards add 150–200 g DCP and 1.0–1.5 kg TDN (~1.0–1.5 kg concentrate) daily.",
+        "topicId": "p3-t01",
+        "diff": 1
+      },
+      {
+        "q": "Creep feeding of suckling lambs and kids begins at 6 months of age with a low-protein (8% CP) straw ration.",
+        "a": false,
+        "e": "False. Creep feeding begins at 10–14 days (2 weeks) of age using a palatable, nutrient-dense 18–22% CP, ~75% TDN concentrate mix.",
+        "topicId": "p3-t03",
+        "diff": 1
+      },
+      {
+        "q": "4% urea-ammoniated straw should be fed to pre-ruminant calves under 3 months of age as their primary feed during droughts.",
+        "a": false,
+        "e": "False. Never feed urea-treated straw or NPN to young pre-ruminant calves (<6 months) lacking a fully functional rumen microbiome, as it causes acute ammonia toxicity.",
+        "topicId": "p3-t04",
+        "diff": 1
+      },
+      {
+        "q": "After ring-die pelleting at 85°C, hot pellets must pass through a counter-flow cooler to lower moisture below 11–12% before bagging, otherwise mold growth and caking occur in storage.",
+        "a": true,
+        "e": "True. Bagging warm, moist (15–16%) pellets triggers condensation, Aspergillus mold growth, mycotoxin buildup, and spontaneous heating.",
+        "topicId": "p3-t05",
+        "diff": 1
+      },
+      {
+        "q": "During a livestock farm visit, finding undigested whole maize grains and frothy loose dung across the dairy herd is a field indicator of Subacute Ruminal Acidosis (SARA) or poor grain processing.",
+        "a": true,
+        "e": "True. Dung scoring during a farm audit directly diagnoses feeding errors: frothy, loose, low-pH dung with undigested starch signals acidosis or insufficient peNDF.",
+        "topicId": "p3-t05",
+        "diff": 2
+      }
+    ],
+    "fib": [
+      {
+        "q": "Under Gaines' formula, 4% Fat Corrected Milk (FCM) equals (0.4 × Milk weight) plus ____ × Fat weight.",
+        "a": [
+          "15"
+        ],
+        "a_display": "15",
+        "e": "4% FCM (kg) = 0.4M + 15F standardizes milk of different fat percentages onto a uniform 4% fat energetic basis.",
+        "topicId": "p3-t01",
+        "diff": 1
+      },
+      {
+        "q": "In Indian ruminant ration balancing, total Dry Matter is partitioned as two-thirds roughage and ____ concentrate.",
+        "a": [
+          "one-third",
+          "1/3",
+          "one third"
+        ],
+        "a_display": "One-third (1/3)",
+        "e": "The 2/3 roughage : 1/3 concentrate DM rule maintains rumen fermentation health and milk fat percentage.",
+        "topicId": "p3-t02",
+        "diff": 1
+      },
+      {
+        "q": "Increasing the plane of nutrition of breeding ewes and does 2–3 weeks before mating to boost ovulation and twinning is called ____.",
+        "a": [
+          "flushing"
+        ],
+        "a_display": "Flushing",
+        "e": "Flushing (200–300 g concentrate/day) elevates blood glucose and insulin, boosting ovulation rates by 15–30%.",
+        "topicId": "p3-t03",
+        "diff": 1
+      },
+      {
+        "q": "In the standard IVRI urea ammoniation protocol, ____ kg of fertilizer-grade urea is dissolved in 40–50 L water per 100 kg dry straw.",
+        "a": [
+          "4",
+          "4.0",
+          "four"
+        ],
+        "a_display": "4",
+        "e": "4% urea ammoniation cured anaerobically for 21 days (summer) / 28 days (winter) doubles straw CP and boosts digestibility by 10–12%.",
+        "topicId": "p3-t04",
+        "diff": 1
+      },
+      {
+        "q": "A solidified drought/scarcity multinutrient lick block made from cane molasses, urea, bran, minerals, and binder is abbreviated ____.",
+        "a": [
+          "ummb",
+          "urea molasses mineral block"
+        ],
+        "a_display": "UMMB (Urea Molasses Mineral Block)",
+        "e": "UMMB licks provide safe slow-release nitrogen, fermentable energy, and minerals during scarcity periods.",
+        "topicId": "p3-t04",
+        "diff": 1
+      },
+      {
+        "q": "In feed mill quality control, the statistical measure used to certify batch mixer uniformity (target < 10%) is the Coefficient of ____.",
+        "a": [
+          "variation",
+          "variation (cv)",
+          "cv"
+        ],
+        "a_display": "Variation (CV)",
+        "e": "CV (%) = (Standard Deviation / Mean) × 100 across 10 grab samples; CV < 10% indicates homogeneous mixing.",
+        "topicId": "p3-t05",
+        "diff": 2
+      }
+    ]
+  },
+  "prac-unit-4": {
+    "mcq": [
+      {
+        "q": "What are the FIRST-limiting essential amino acids in typical maize-soybean meal rations for poultry and swine respectively?",
+        "o": [
+          "Poultry: Lysine; Swine: Methionine",
+          "Poultry: Methionine; Swine: Lysine",
+          "Poultry: Tryptophan; Swine: Arginine",
+          "Both have Histidine as first-limiting"
+        ],
+        "a": 1,
+        "e": "In maize-soybean diets, Methionine is first-limiting for poultry (feathering and egg mass), whereas Lysine is strictly first-limiting for lean muscle accretion in swine.",
+        "topicId": "p4-t01",
+        "diff": 1
+      },
+      {
+        "q": "According to BIS (IS:1374-2007) poultry standards, what are the minimum Crude Protein and Metabolizable Energy requirements for Broiler Pre-Starter (0–7 days) and Broiler Finisher (22–42 days)?",
+        "o": [
+          "Pre-Starter: 23% CP & 3,000 kcal ME/kg; Finisher: 20% CP & 3,200 kcal ME/kg",
+          "Pre-Starter: 16% CP & 3,200 kcal ME/kg; Finisher: 24% CP & 2,600 kcal ME/kg",
+          "Pre-Starter: 18% CP & 2,750 kcal ME/kg; Finisher: 16% CP & 2,700 kcal ME/kg",
+          "Pre-Starter: 28% CP & 2,500 kcal ME/kg; Finisher: 14% CP & 3,500 kcal ME/kg"
+        ],
+        "a": 0,
+        "e": "BIS broiler phase standards step down protein while stepping up energy: Pre-Starter 23% CP / 3000 ME → Starter 22% CP / 3100 ME → Finisher 20% CP / 3200 ME.",
+        "topicId": "p4-t01",
+        "diff": 1
+      },
+      {
+        "q": "A commercial broiler flock of 5,000 finisher birds consumes 130 g/bird/day of feed containing 3,150 kcal ME/kg and 20% CP. What is the total daily Crude Protein consumed by the flock?",
+        "o": [
+          "65.0 kg CP",
+          "130.0 kg CP",
+          "260.0 kg CP",
+          "26.0 kg CP"
+        ],
+        "a": 1,
+        "e": "Daily flock feed = 5,000 × 0.130 kg = 650 kg/day. Daily CP = 650 kg × 20% = 130.0 kg CP/day (26 g CP/bird).",
+        "topicId": "p4-t01",
+        "diff": 2
+      },
+      {
+        "q": "Why does the dietary Calcium requirement of commercial White Leghorn layers jump sharply from 1.0% (Grower) to 3.5–4.25% (Laying Phases)?",
+        "o": [
+          "To prevent feather pecking",
+          "Because each eggshell contains ~2.0–2.2 g of pure calcium (~5.5 g CaCO3), requiring ~4 g dietary Ca/day at ~55% absorption",
+          "To increase egg yolk yellow pigmentation",
+          "Because layers cannot digest phosphorus"
+        ],
+        "a": 1,
+        "e": "Calcifying an eggshell draws ~2.2 g Ca every 24–26 hours; supplying 3.5–4.25% Ca (partially as coarse limestone grit for nighttime release) prevents Cage Layer Fatigue.",
+        "topicId": "p4-t02",
+        "diff": 1
+      },
+      {
+        "q": "When formulating practical broiler or layer diets using alternate ingredients, which enzyme is routinely added at 500 FTU/kg to release bound plant phosphorus from maize, soybean meal, and rice bran?",
+        "o": [
+          "Urease",
+          "Microbial Phytase",
+          "Lactase",
+          "Catalase"
+        ],
+        "a": 1,
+        "e": "Monogastrics lack endogenous phytase to hydrolyze phytic acid (myo-inositol hexaphosphate); exogenous phytase releases available P, reduces DCP cost, and cuts manure P pollution.",
+        "topicId": "p4-t02",
+        "diff": 1
+      },
+      {
+        "q": "What is the recommended dietary Crude Fibre (CF) ceiling for growing pigs (20–50 kg BW), and what happens if swine feed is ground too finely (<400 microns)?",
+        "o": [
+          "CF max 18%; fine grinding prevents diarrhea",
+          "CF < 4–5%; ultra-fine grinding (<400 μm) causes fatal esophagogastric ulcers (pars esophagea)",
+          "CF > 15%; fine grinding increases backfat",
+          "CF < 1%; fine grinding causes parakeratosis"
+        ],
+        "a": 1,
+        "e": "Growing pigs have limited cellulolytic capacity (keep CF <4–5%), and optimal grind size is 500–700 microns because ultra-fine meal strips gastric mucus and triggers pars esophagea ulcers.",
+        "topicId": "p4-t03",
+        "diff": 2
+      },
+      {
+        "q": "When incorporating unconventional hotel/kitchen swill into Indian smallholder pig rations, what mandatory processing step must be performed before feeding?",
+        "o": [
+          "Freezing for 1 hour",
+          "Boiling thoroughly at 100°C for at least 30 minutes to destroy viral pathogens (Classical Swine Fever, FMD)",
+          "Adding 5% urea",
+          "Drying in sunlight for 2 hours"
+        ],
+        "a": 1,
+        "e": "Raw meat/food scraps can transmit Classical Swine Fever (CSF), African Swine Fever, and FMD; strict boiling at 100°C for 30 min sterilizes swill safely.",
+        "topicId": "p4-t03",
+        "diff": 1
+      },
+      {
+        "q": "Which grinding mill operates by high-speed rotating steel beaters (1800–3000 RPM) shattering grains against a perforated screen and is most versatile for compound poultry/cattle feeds?",
+        "o": [
+          "Pellet crumble roller",
+          "Hammer mill",
+          "Horizontal ribbon mixer",
+          "Soxhlet extractor"
+        ],
+        "a": 1,
+        "e": "Hammer mills use impact grinding against interchangeable perforated screens (e.g., 2 mm for poultry, 3–4 mm for cattle) and handle diverse grains and cakes.",
+        "topicId": "p4-t04",
+        "diff": 1
+      },
+      {
+        "q": "In feed compounding, why are micro-ingredients (vitamins, trace minerals, coccidiostats, synthetic amino acids) pre-blended with a carrier (e.g., wheat bran or maize meal) before entering the main batch mixer?",
+        "o": [
+          "To increase moisture above 20%",
+          "To increase bulk volume so minute gram-level additives distribute uniformly (CV < 10%) without electrostatic clumping or toxic hot spots",
+          "To make pellets softer",
+          "To reduce grinding electricity cost"
+        ],
+        "a": 1,
+        "e": "Adding 50 g of a trace additive directly to a 1,000 kg batch causes severe maldistribution; pre-mixing 1:10 to 1:20 with a compatible carrier ensures homogeneity.",
+        "topicId": "p4-t04",
+        "diff": 1
+      },
+      {
+        "q": "In a commercial broiler farm audit, what is the target Feed Conversion Ratio (FCR) at 35–40 days and optimal dry litter moisture percentage?",
+        "o": [
+          "FCR 3.5 : 1; Litter moisture 50%",
+          "FCR 1.50–1.65 : 1; Litter moisture 20–25%",
+          "FCR 0.80 : 1; Litter moisture 5%",
+          "FCR 2.80 : 1; Litter moisture 45%"
+        ],
+        "a": 1,
+        "e": "Modern broilers achieve FCR 1.50–1.65:1; litter moisture of 20–25% stays dry and friable, whereas >35% causes caking, high ammonia (>20 ppm), footpad dermatitis, and keratitis.",
+        "topicId": "p4-t05",
+        "diff": 1
+      },
+      {
+        "q": "During a poultry farm visit, a flock shows poor FCR (1.95) due to severe feed spillage into the litter. Adjusting hanging pan feeders to what height eliminates beak-flicking wastage?",
+        "o": [
+          "Resting flat on the litter floor",
+          "Pan lip level with the birds' mid-breast / back height",
+          "20 cm above the birds' heads",
+          "At ankle height"
+        ],
+        "a": 1,
+        "e": "Adjusting pan lip height to the birds' back/mid-breast level forces birds to reach cleanly into the pan without flicking crumbles out onto the bedding.",
+        "topicId": "p4-t05",
+        "diff": 1
+      },
+      {
+        "q": "When formulating a daily ration for a 450–500 kg riding horse, what are the two critical safety limits to prevent colic and carbohydrate-overload laminitis?",
+        "o": [
+          "Forage minimum 1.0–1.5% BW/day; never exceed 0.5 kg concentrate per 100 kg BW in a single meal",
+          "Forage maximum 0.5% BW/day; feed all grain in one single evening meal",
+          "Add 3% urea to oats and restrict water",
+          "Feed 50% wheat bran and zero hay"
+        ],
+        "a": 0,
+        "e": "Horses need ≥1.0–1.5% BW daily as long forage for hindgut motility, and ≤0.5 kg concentrate/100 kg BW per meal so starch does not spill into the caecum and trigger lactic acidosis/laminitis.",
+        "topicId": "p4-t06",
+        "diff": 1
+      },
+      {
+        "q": "When formulating a home-cooked chicken-and-rice diet for an adult dog or cat, why is adding Calcium Carbonate (or bonemeal) mandatory?",
+        "o": [
+          "Chicken meat has excess calcium",
+          "Boneless muscle meat has a severely inverted Ca:P ratio (~1:15 to 1:20); adding Ca restores the safe 1.2:1–1.4:1 ratio and prevents Nutritional Secondary Hyperparathyroidism",
+          "Calcium supplies taurine",
+          "Rice destroys all dietary phosphorus"
+        ],
+        "a": 1,
+        "e": "Pure meat is phosphorus-rich (~0.2%) and calcium-depleted (~0.01%); omitting a calcium supplement causes fibrous osteodystrophy and pathological bone fractures.",
+        "topicId": "p4-t06",
+        "diff": 1
+      },
+      {
+        "q": "What is the minimum dietary Taurine specification for dry extruded vs. canned wet cat foods to prevent Feline Central Retinal Degeneration (FCRD) and Dilated Cardiomyopathy (DCM)?",
+        "o": [
+          "100 mg/kg dry; 200 mg/kg wet",
+          "1,000 mg/kg dry; 2,000 mg/kg canned wet food",
+          "50 mg/kg dry; 50 mg/kg wet",
+          "Taurine is synthesized endogenously by cats and is not required"
+        ],
+        "a": 1,
+        "e": "Canned wet diets require double the taurine (2,000 ppm vs 1,000 ppm in dry food) because Maillard heat processing increases intestinal microbial degradation of taurocholic acid.",
+        "topicId": "p4-t06",
+        "diff": 2
+      },
+      {
+        "q": "To prevent struvite urolithiasis (FLUTD) without inducing calcium oxalate stones in adult cats, therapeutic feline diets target what urine pH range?",
+        "o": [
+          "pH 4.5–5.0",
+          "pH 6.2–6.5",
+          "pH 7.5–8.0",
+          "pH 8.5–9.0"
+        ],
+        "a": 1,
+        "e": "Struvite precipitates above pH 6.6–7.0, while calcium oxalate forms below pH 6.0; maintaining urine pH at 6.2–6.5 with high moisture (>75%) prevents both crystal types.",
+        "topicId": "p4-t06",
+        "diff": 2
+      },
+      {
+        "q": "In zoo diet charts for adult Royal Bengal Tigers and Asiatic Lions, why is one mandatory fasting day per week prescribed alongside bone-in carabeef (8–12 kg/day for 6 days)?",
+        "o": [
+          "Only to save budget",
+          "Mimics natural wild gorge-and-fast cycles, clears GI debris, and prevents captive obesity and fatty liver, while bones provide calcium",
+          "To induce ketosis",
+          "Because big cats cannot digest protein 7 days a week"
+        ],
+        "a": 1,
+        "e": "One weekly fast day mirrors wild feeding patterns and prevents obesity/hepatic lipidosis, while attached marrow bones (or 10 g CaCO3/kg boneless meat) prevent Metabolic Bone Disease.",
+        "topicId": "p4-t07",
+        "diff": 1
+      },
+      {
+        "q": "In an Indian zoo diet chart for an adult Asian Elephant (~3,500–4,000 kg), approximately how much fresh green forage/browse is fed daily?",
+        "o": [
+          "20–30 kg",
+          "150–250 kg (1.5–2.0% BW as dry matter) plus boiled concentrate mash and mineral-salt",
+          "600–800 kg",
+          "50 kg pure bananas and sugar"
+        ],
+        "a": 1,
+        "e": "Adult Asian elephants consume 150–250 kg fresh green fodder, sugarcane tops, and Peepal/Banyan tree browse daily, plus 10–15 kg cooked grain mash, 250 g mineral mix, and 100 g salt.",
+        "topicId": "p4-t07",
+        "diff": 1
+      },
+      {
+        "q": "Why must captive raptors (eagles, owls, vultures) be fed whole dead prey (mice, rats, day-old chicks) intact with fur, feathers, and bones?",
+        "o": [
+          "Only to slow down eating speed",
+          "Bones supply balanced Ca:P against MBD, and indigestible fur/feathers form regurgitated castings (pellets) that cleanse the upper GI tract",
+          "Fur provides Vitamin C",
+          "Raptors cannot digest muscle meat"
+        ],
+        "a": 1,
+        "e": "Whole prey delivers complete skeletal calcium/phosphorus, visceral vitamins, and indigestible fur/feathers needed for normal daily casting regurgitation.",
+        "topicId": "p4-t07",
+        "diff": 1
+      },
+      {
+        "q": "Which human food item is strictly banned in zoo aviaries because its toxin (persin) causes acute, fatal myocardial necrosis in captive parrots and birds?",
+        "o": [
+          "Carrots",
+          "Avocado",
+          "Papaya",
+          "Pumpkin"
+        ],
+        "a": 1,
+        "e": "Avocado contains persin, which induces acute myocardial necrosis, pulmonary edema, and sudden death in psittacines and other captive birds.",
+        "topicId": "p4-t07",
+        "diff": 1
+      }
+    ],
+    "tf": [
+      {
+        "q": "During hot Indian summers (>32°C), poultry feed consumption drops by 1.5–2.0% per °C rise above 25°C, so nutrient density (amino acids, vitamins, fat calories) must be fortified.",
+        "a": true,
+        "e": "True. Because heat-stressed birds eat less, nutrient density is raised 10–15% and low-heat-increment fats partially replace starch calories.",
+        "topicId": "p4-t01",
+        "diff": 1
+      },
+      {
+        "q": "In commercial broiler diets, synthetic DL-Methionine (0.10–0.20%) and L-Lysine HCl (0.05–0.10%) allow formulators to balance limiting amino acids without overfeeding total crude protein.",
+        "a": true,
+        "e": "True. Crystalline amino acids match the Ideal Protein profile precisely, improving FCR while reducing nitrogen excretion and litter ammonia.",
+        "topicId": "p4-t02",
+        "diff": 1
+      },
+      {
+        "q": "Excess dietary calcium (>0.80–1.0%) in cereal-based swine rations competitively blocks intestinal Zinc absorption via a Ca-phytate-Zn complex, precipitating Parakeratosis.",
+        "a": true,
+        "e": "True. High limestone/calcium binds phytate and zinc in the pig gut; controlling Ca (<0.80%) and adding 100–120 ppm Zn prevents crusty skin parakeratosis.",
+        "topicId": "p4-t03",
+        "diff": 1
+      },
+      {
+        "q": "Horizontal twin-shaft ribbon/paddle mixers generally achieve uniform feed mixing in 3 to 4 minutes, much faster than vertical screw mixers (12–15 minutes).",
+        "a": true,
+        "e": "True. Counter-rotating horizontal ribbons create a fluidized bed achieving CV < 10% in 3–4 minutes and also accommodate liquid molasses/oil spraying.",
+        "topicId": "p4-t04",
+        "diff": 1
+      },
+      {
+        "q": "In commercial poultry farm biosecurity, 'All-In, All-Out' management houses single-age flocks per shed with a 14-day cleaning and disinfection downtime between batches.",
+        "a": true,
+        "e": "True. All-In, All-Out breaks pathogen transmission cycles between older and younger flocks.",
+        "topicId": "p4-t05",
+        "diff": 1
+      },
+      {
+        "q": "Cats can safely thrive on a plant-based diet rich in carrots because they efficiently convert plant β-carotene into active Vitamin A.",
+        "a": false,
+        "e": "False. Cats lack intestinal β-carotene 15,15'-dioxygenase and MUST receive preformed retinol (Vitamin A) from animal liver/tissues.",
+        "topicId": "p4-t06",
+        "diff": 1
+      },
+      {
+        "q": "Higher non-human primates (macaques, langurs, chimpanzees) housed in zoos lack L-gulonolactone oxidase and require daily dietary Vitamin C to prevent scurvy.",
+        "a": true,
+        "e": "True. Like humans and guinea pigs, higher primates cannot synthesize ascorbic acid and require daily fresh citrus/guava/vegetables or fortified primate chow.",
+        "topicId": "p4-t07",
+        "diff": 1
+      },
+      {
+        "q": "Standard window glass transmits full-spectrum UVB (290–315 nm) radiation, so indoor reptiles and primates behind glass windows synthesize plenty of endogenous Vitamin D3.",
+        "a": false,
+        "e": "False. Ordinary window glass blocks UVB (290–315 nm) completely, arresting skin conversion of 7-dehydrocholesterol to Vitamin D3 and causing Metabolic Bone Disease unless artificial UVB lamps or outdoor runs are provided.",
+        "topicId": "p4-t07",
+        "diff": 2
+      }
+    ],
+    "fib": [
+      {
+        "q": "In poultry nutrition, the ratio of Metabolizable Energy (kcal/kg) divided by percentage Crude Protein is called the ____ ratio.",
+        "a": [
+          "calorie-protein",
+          "calorie to protein",
+          "calorie:protein",
+          "c:p",
+          "cp"
+        ],
+        "a_display": "Calorie-Protein (C:P)",
+        "e": "Optimal C:P ratio prevents energy-induced under-consumption of protein (e.g., Broiler Pre-starter ~130:1, Starter ~140:1, Finisher ~160:1).",
+        "topicId": "p4-t01",
+        "diff": 1
+      },
+      {
+        "q": "In practical swine feeding, the strictly first-limiting essential amino acid used as the 100% reference standard in the Ideal Protein Concept is ____.",
+        "a": [
+          "lysine",
+          "l-lysine"
+        ],
+        "a_display": "Lysine",
+        "e": "Swine rations are formulated on Lysine-to-DE ratio, with all other essential amino acids expressed as percentages of Lysine (= 100).",
+        "topicId": "p4-t03",
+        "diff": 1
+      },
+      {
+        "q": "To prevent Piglet Nutritional Anemia ('Thumps'), indoor piglets are injected intramuscularly with 150–200 mg of ____ at Day 3 of life.",
+        "a": [
+          "iron dextran",
+          "iron",
+          "iron gleptoferron"
+        ],
+        "a_display": "Iron Dextran",
+        "e": "Sow milk supplies only ~1 mg Fe/day against a 7–10 mg/day requirement; a single 150–200 mg IM Iron Dextran injection at Day 3 prevents fatal anemia.",
+        "topicId": "p4-t03",
+        "diff": 1
+      },
+      {
+        "q": "The standard durability test metric measuring the percentage of intact pellets remaining after 10 minutes in a tumbling box is abbreviated ____.",
+        "a": [
+          "pdi",
+          "pellet durability index"
+        ],
+        "a_display": "PDI (Pellet Durability Index)",
+        "e": "Commercial pellets should achieve PDI > 90–95% to minimize fines and dust losses.",
+        "topicId": "p4-t04",
+        "diff": 1
+      },
+      {
+        "q": "The comprehensive poultry farm performance index combining livability (%), average body weight (kg), age (days), and FCR is abbreviated ____.",
+        "a": [
+          "epef",
+          "pef",
+          "european production efficiency factor"
+        ],
+        "a_display": "EPEF (European Production Efficiency Factor)",
+        "e": "EPEF = [Livability (%) × Avg. BW (kg) / (Age in days × FCR)] × 100; values >350–400 indicate elite management.",
+        "topicId": "p4-t05",
+        "diff": 2
+      },
+      {
+        "q": "Cats lack the hepatic enzyme Δ-6 desaturase and therefore have an absolute dietary requirement for the essential animal fatty acid ____ acid.",
+        "a": [
+          "arachidonic",
+          "arachidonic acid"
+        ],
+        "a_display": "Arachidonic",
+        "e": "Cats cannot convert plant linoleic acid into arachidonic acid (20:4 n-6) and must obtain it from animal fat or fish oil.",
+        "topicId": "p4-t06",
+        "diff": 2
+      },
+      {
+        "q": "Feeding boneless meat (Ca:P ≈ 1:20) to captive tiger cubs or puppies causes soft, paper-thin bones and folding fractures due to Nutritional Secondary ____.",
+        "a": [
+          "hyperparathyroidism"
+        ],
+        "a_display": "Hyperparathyroidism",
+        "e": "Low Ca and high P trigger persistent PTH secretion, resorbing cortical bone and replacing it with fibrous tissue (Metabolic Bone Disease / Osteodystrophia Fibrosa).",
+        "topicId": "p4-t07",
+        "diff": 1
+      },
+      {
+        "q": "Designing zoo feeding presentations (ice blocks, overhead carcass poles, bamboo puzzle feeders) to stimulate natural foraging and prevent stereotypic pacing is called Nutritional Behavioral ____.",
+        "a": [
+          "enrichment"
+        ],
+        "a_display": "Enrichment",
+        "e": "Nutritional behavioral enrichment satisfies natural predatory or foraging instincts in captive wild animals and birds.",
+        "topicId": "p4-t07",
+        "diff": 1
       }
     ]
   }

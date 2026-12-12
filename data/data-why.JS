@@ -33,7 +33,7 @@ window.whyData = [
     "category": "species",
     "unit": "unit-1",
     "comparison": "Guinea Pig vs Domestic Livestock",
-    "why": "Guinea pigs (and primates) harbor an evolutionary loss-of-function mutation in the gene encoding hepatic <b>L-gulonolactone oxidase (GULO)</b>.<br><br>This terminal enzyme catalyzes the conversion of L-gulono-1,4-lactone into L-ascorbic acid. Farm livestock (cattle, sheep, pigs, dogs) maintain active hepatic and renal GULO, synthesizing abundant endogenous Vitamin C from D-glucose via the glucuronic acid pathway without needing dietary vitamin C.",
+    "why": "Guinea pigs (and primates) have a non-functional gene encoding hepatic <b>L-gulonolactone oxidase (GULO)</b>.<br><br>This terminal enzyme catalyzes the conversion of L-gulono-1,4-lactone into L-ascorbic acid. Farm livestock (cattle, sheep, pigs, dogs) maintain active hepatic and renal GULO, synthesizing abundant endogenous Vitamin C from D-glucose via the glucuronic acid pathway without needing dietary vitamin C.",
     "clinical": "Laboratory guinea pigs fed unfortified rabbit or cattle pellets develop scurvy within 3 weeks, presenting with painful swollen joints, gingival hemorrhages, and loose teeth.",
     "concept": "L-Gulonolactone Oxidase Defect"
   },
@@ -63,7 +63,7 @@ window.whyData = [
     "category": "species",
     "unit": "unit-1",
     "comparison": "Avian vs Mammalian",
-    "why": "Avian species completely lack a functional urea cycle due to the absence of the mitochondrial enzyme <b>carbamoyl phosphate synthetase I (CPS-I)</b>.<br><br>Instead, birds evolved uricotelism: hepatic purine synthesis converts ammonia into <b>Uric Acid</b>. Uric acid is virtually insoluble in water and precipitates out of urine in the cloaca, allowing birds to reabsorb 98% of urinary water without osmotic loss, an essential adaptation for flight and development within shelled eggs.",
+    "why": "Avian species completely lack a functional urea cycle due to the absence of the mitochondrial enzyme <b>carbamoyl phosphate synthetase I (CPS-I)</b>.<br><br>Instead, birds exhibit uricotelism: hepatic purine synthesis converts ammonia into <b>Uric Acid</b>. Uric acid is virtually insoluble in water and precipitates out of urine in the cloaca, allowing birds to reabsorb 98% of urinary water without osmotic loss, an essential adaptation for flight and development within shelled eggs.",
     "clinical": "Dehydration or excess dietary protein in broilers precipitates white insoluble sodium urate crystals onto visceral organ surfaces, causing fatal Visceral Gout.",
     "concept": "Uricotelism vs Ureotelism"
   },
@@ -173,7 +173,7 @@ window.whyData = [
     "category": "species",
     "unit": "unit-2",
     "comparison": "Zebu (Bos indicus) vs Taurine (Bos taurus)",
-    "why": "Zebu cattle have evolved a <b>10% to 20% lower basal fasting heat production</b> (~60–65 kcal NE / kg W^0.75 vs ~75–80 kcal NE in European taurine cattle).<br><br>They possess a smaller proportional visceral organ mass (liver and gut tissue consume 40% of basal energy) and exhibit longer ruminal retention times, allowing superior microbial extraction of energy from highly lignified tropical crop residues under high ambient heat.",
+    "why": "Zebu cattle exhibit a <b>10% to 20% lower basal fasting heat production</b> (~60–65 kcal NE / kg W^0.75 vs ~75–80 kcal NE in European taurine cattle).<br><br>They possess a smaller proportional visceral organ mass (liver and gut tissue consume 40% of basal energy) and exhibit longer ruminal retention times, allowing superior microbial extraction of energy from highly lignified tropical crop residues under high ambient heat.",
     "clinical": "Applying temperate NRC standards directly to Indian indigenous cattle results in overfeeding energy, leading to excessive fattening and wastage of scarce concentrates.",
     "concept": "Basal Metabolic Rate & Urea Recycling"
   },
@@ -323,7 +323,7 @@ window.whyData = [
     "category": "species",
     "unit": "unit-4",
     "comparison": "Feline vs Canine/Bovine",
-    "why": "The feline intestinal mucosa completely lacks the enzyme <b>β-carotene-15,15'-dioxygenase</b>, rendering cats biologically incapable of cleaving plant carotenoids into retinol.<br><br>In dogs, pigs, and ruminants, mucosal dioxygenase efficiently hydrolyzes one molecule of β-carotene into two molecules of active retinaldehyde. Cats have an absolute evolutionary requirement for pre-formed Vitamin A (retinyl esters) found exclusively in animal fats and liver.",
+    "why": "The feline intestinal mucosa completely lacks the enzyme <b>β-carotene-15,15'-dioxygenase</b>, rendering cats biologically incapable of cleaving plant carotenoids into retinol.<br><br>In dogs, pigs, and ruminants, mucosal dioxygenase efficiently hydrolyzes one molecule of β-carotene into two molecules of active retinaldehyde. Cats have an absolute physiological requirement for pre-formed Vitamin A (retinyl esters) found exclusively in animal fats and liver.",
     "clinical": "Cats fed strictly vegetarian or vegan diets develop severe Vitamin A deficiency manifesting in squamous metaplasia, corneal ulceration, and reproductive failure.",
     "concept": "Intestinal Carotene Dioxygenase Absence"
   },
@@ -334,7 +334,7 @@ window.whyData = [
     "unit": "unit-4",
     "comparison": "Lagomorph (Rabbit) vs Equine (Horse)",
     "why": "Both species practice hindgut cecal fermentation, but the horse voids all synthesized microbial crude protein unabsorbed in manure because the equine colon cannot absorb macromolecules.<br><br>Rabbits practice <b>Cecotrophy</b>: they excrete specialized soft, mucus-coated cecotropes directly from the anus and ingest them whole, allowing the microbial protein and B-vitamins to be enzymatically digested and absorbed in the upper small intestine.",
-    "clinical": "Rabbits re-ingest up to 80% of their hindgut microbial protein production, giving them an evolutionary survival advantage over larger hindgut fermenters on sparse vegetation.",
+    "clinical": "Rabbits re-ingest up to 80% of their hindgut microbial protein production, giving them a distinct nutritional survival advantage over larger hindgut fermenters on sparse vegetation.",
     "concept": "Cecotrophy & Microbial Coprophagy"
   },
   {
