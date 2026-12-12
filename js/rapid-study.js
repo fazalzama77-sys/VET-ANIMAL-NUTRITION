@@ -293,7 +293,7 @@
     modal.style.display = "none";
     document.body.style.overflow = "";
     // Refresh revision page cards so mastery counters update live
-    if (window.app && window.location.hash.indexOf("#revision") === 0 && typeof window.app.refreshRevision === "function") {
+    if (window.app && (window.location.hash.indexOf("#/revision") === 0 || window.location.hash.indexOf("#revision") === 0) && typeof window.app.refreshRevision === "function") {
       window.app.refreshRevision();
     }
   }
@@ -732,7 +732,12 @@
         }
         saveState();
         var list = getFilteredDrills(data);
-        if (session.fcIndex + 1 >= list.length) {
+        if (session.fcFilter === "review" && rate === "got") {
+          // Removing the mastered card shifts the next card into session.fcIndex
+          if (!list.length || session.fcIndex >= list.length) {
+            session.fcDone = true;
+          }
+        } else if (session.fcIndex + 1 >= list.length) {
           session.fcDone = true;
         } else {
           session.fcIndex++;
@@ -795,6 +800,7 @@
       else if (e.key === "ArrowRight") { e.preventDefault(); session.focusIdx++; render(); }
     } else if (session.mode === "flashcards" && !session.fcDone) {
       if (e.key === " " || e.key === "Enter") {
+        if (e.target && (e.target.tagName === "BUTTON" || e.target.tagName === "A")) return;
         e.preventDefault();
         session.fcFlipped = !session.fcFlipped;
         render();

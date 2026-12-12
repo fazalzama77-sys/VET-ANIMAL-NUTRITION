@@ -1,3 +1,8 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Unit 1 Rapid Revision Sheet</title>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap">
@@ -166,7 +171,9 @@ td.fix-cell{background:#fff1f1!important;border-left:2.5px solid #b91c1c;-webkit
   .xs{font-size:5.9pt;line-height:1.22}
   .sm{font-size:6.2pt;line-height:1.22}
   .tag{font-size:5.2pt;padding:1px 3px}
-  .fx{font-size:6pt;padding:1.5px 4px;margin:2px 0;border-left-width:2px}
+  .fx{font-size:6pt;padding:1.5px 4px;margin:2px 0;border-left-width:2px;white-space:normal;overflow-x:visible;overflow-wrap:break-word}
+  .tw{overflow-x:visible}
+  td.mn{white-space:normal}
   .rf{font-size:5.8pt;line-height:1.24;column-gap:10px}
   .rf div{margin-bottom:1px;padding-left:7px;text-indent:-7px}
   .mnem,.alert,.clin{font-size:5.9pt;padding:2px 4px;margin:2px 0;border-left-width:2px}
@@ -186,13 +193,15 @@ td.fix-cell{background:#fff1f1!important;border-left:2.5px solid #b91c1c;-webkit
   .sheet.compact .rf{font-size:5.4pt;line-height:1.16}
   .sheet.compact .rf div{margin-bottom:0.4px}
 }
-@media (max-width:760px){
+@media screen and (max-width:760px){
   .g{grid-template-columns:repeat(6,1fr)}
   .c4,.c5,.c6,.c7,.c8,.c9,.c12{grid-column:span 6}
   .c3{grid-column:span 3} .rf,.rf.three{column-count:1}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
+</head>
+<body>
 
 <div class="wrap">
 
@@ -274,7 +283,7 @@ td.fix-cell{background:#fff1f1!important;border-left:2.5px solid #b91c1c;-webkit
         <thead><tr><th>Fraction</th><th>Method / Reagent</th><th>Key number &amp; trap</th></tr></thead>
         <tbody>
           <tr><td><b>Moisture / DM</b></td><td>Hot air oven 100–105 °C, 12–24 h</td><td class="mn">DM = 100 − moisture</td></tr>
-          <tr><td><b>Total Ash</b></td><td>Muffle furnace <b>550–600 °C</b>, 4–6 h</td><td>AIA (boil in 10% HCl) &gt; 3% = <b>sand adulteration</b></td></tr>
+          <tr><td><b>Total Ash</b></td><td>Muffle furnace <b>550–600 °C</b>, 4–6 h</td><td>AIA (boil in 10% HCl) &gt; 2.5% Type I / &gt; 3.0% Type II (IS:2052:2023) = <b>sand adulteration</b></td></tr>
           <tr><td><b>Crude Protein</b></td><td><b>Kjeldahl</b>: digest (H₂SO₄ + K₂SO₄ + CuSO₄) → distil (NaOH) → titrate</td><td class="mn">CP = N × 6.25</td></tr>
           <tr class="fix-row"><td><b>Ether Extract</b> <span class="badge-fix">✎ FIXED</span></td><td><b>Soxhlet</b>, petroleum/diethyl ether, <b>6–16 h reflux (4–6 siphons/h)</b> <span class="was">(Earlier PDF error: "16 siphons")</span></td><td>Includes waxes, pigments, sterols → <b>"crude" fat</b></td></tr>
           <tr><td><b>Crude Fibre</b></td><td>Boil <b>1.25% H₂SO₄</b> then <b>1.25% NaOH</b>, 30 min each</td><td>Loses <b>up to 80% lignin + 50% hemicellulose</b> into NFE</td></tr>
@@ -285,7 +294,7 @@ td.fix-cell{background:#fff1f1!important;border-left:2.5px solid #b91c1c;-webkit
       <div class="alert"><b>Chief defect of Weende:</b> the CF/NFE split is <b>artificial</b> — lignin (the truly indigestible part) migrates into NFE, so NFE is often <i>less</i> digestible than CF in roughages. This single line answers "limitations of proximate analysis".</div>
     </div>
 
-    <div class="b c5">
+    <div class="b c7">
       <h3>Van Soest Detergent System — the fix</h3>
       <div class="flow">
         <div class="node"><span class="t1">FEED</span><span class="t2"></span></div>
@@ -297,16 +306,16 @@ td.fix-cell{background:#fff1f1!important;border-left:2.5px solid #b91c1c;-webkit
         <tbody>
           <tr><td><b>NDF</b></td><td>Neutral detergent (Na lauryl sulphate, pH 7)</td><td>Cellulose + Hemicellulose + Lignin + silica <b>= total cell wall</b></td></tr>
           <tr><td><b>ADF</b></td><td>Acid detergent (CTAB in 1 N H₂SO₄)</td><td>Cellulose + Lignin + silica</td></tr>
-          <tr><td><b>ADL</b></td><td>72% H₂SO₄ or KMnO₄ on ADF</td><td>Lignin + silica</td></tr>
+          <tr><td><b>ADL</b></td><td>72% H₂SO₄ (residue ignited at 550 °C) or KMnO₄ on ADF</td><td><b>True lignin</b> (ash-free loss on ignition); silica stays as AIA</td></tr>
         </tbody>
       </table></div>
-      <div class="fx b2">Hemicellulose = NDF − ADF   ·   Cellulose = ADF − ADL</div>
+      <div class="fx b2">Hemicellulose = NDF − ADF   ·   Cellulose = ADF − Unashed ADL (Lignin + Silica)</div>
       <p class="xs"><b>NDF ⇒ predicts <u>intake</u></b> (rumen fill). <b>ADF ⇒ predicts <u>digestibility</u> &amp; energy</b> (lignin). Both ↑ with maturity of the fodder ⇒ both intake and digestibility fall. <b>Cell contents ≈ 98% digestible; cell wall is variably digestible depending on lignification.</b></p>
       <div class="mnem"><b>NDF = Intake, ADF = Digestibility.</b> "N for Nibble, A for Absorb."</div>
     </div>
 
-    <div class="b s c12">
-      <h3>Why nutrients matter — production &amp; health (the opening paragraph for any long answer)</h3>
+    <div class="b s c5">
+      <h3>Why nutrients matter — production &amp; health</h3>
       <p class="xs"><b>Six nutrient classes:</b> water, carbohydrate, protein, lipid, minerals, vitamins. <b>Functions grouped in 3:</b> ① <b>Energy-yielding</b> (CHO, lipid, protein) ② <b>Body-building / structural</b> (protein, minerals, water, lipid) ③ <b>Regulatory</b> (vitamins, minerals, water, enzymes/hormones). <b>Feed = 60–70% of total cost of livestock production</b> — hence nutrition is the single largest determinant of profitability. Under-nutrition ⇒ delayed puberty, anoestrus, low milk yield, low immunity (T-cell &amp; antibody suppression), high neonatal mortality; over-nutrition ⇒ fatty liver, dystocia, ketosis, acidosis, lameness. <b>Nutrition–immunity–reproduction–production is one continuum</b> — that sentence earns marks in any "importance of nutrients" question.</p>
     </div>
 
@@ -389,7 +398,7 @@ td.fix-cell{background:#fff1f1!important;border-left:2.5px solid #b91c1c;-webkit
       <div class="tw"><table>
         <thead><tr><th>Mineral</th><th>Core function</th><th>Deficiency — name the disease</th><th>Excess / interaction</th><th>Source &amp; number</th></tr></thead>
         <tbody>
-          <tr class="fix-row"><td><b>Calcium</b> <span class="badge-fix">✎ FIXED</span></td><td>99% in bone as hydroxyapatite; muscle contraction, clotting (factor IV), nerve, milk</td><td><b>Rickets</b> (young) · <b>Osteomalacia</b> (adult) · <b>Milk fever / parturient paresis</b> · <b>Cage layer fatigue</b>, thin shells</td><td>↑Ca in dry period ⇒ milk fever; Ca ↓ Zn &amp; P absorption</td><td>Limestone (38% Ca), DCP, bone meal; <b>Ca:P = 2:1</b> (1–2:1 ruminant; <b>1.5:1 broilers/growers; ~8–10:1 layers</b>) <span class="was">(Earlier: "1.5:1 poultry")</span></td></tr>
+          <tr class="fix-row"><td><b>Calcium</b> <span class="badge-fix">✎ FIXED</span></td><td>99% in bone as hydroxyapatite; muscle contraction, clotting (factor IV), nerve, milk</td><td><b>Rickets</b> (young) · <b>Osteomalacia</b> (adult) · <b>Milk fever / parturient paresis</b> · <b>Cage layer fatigue</b>, thin shells</td><td>↑Ca in dry period ⇒ milk fever; Ca ↓ Zn &amp; P absorption</td><td>Limestone (38% Ca), DCP, bone meal; <b>Ca:P = 2:1</b> (1–2:1 ruminant; <b>1.5:1 total P / ~2.2:1 avail. P broilers; ~8–10:1 avail. P layers</b>) <span class="was">(Earlier: "1.5:1 poultry")</span></td></tr>
           <tr><td><b>Phosphorus</b></td><td>Bone, ATP, DNA/RNA, phospholipid, buffer; <b>rumen microbial growth</b></td><td>Rickets/osteomalacia, <b>Pica / Aphosphorosis</b> (bone chewing) → <b>botulism risk</b>; anoestrus, low yield</td><td>Excess P ⇒ urolithiasis in male sheep/goat (Ca:P &lt;1.5:1)</td><td>Cereals/brans (as <b>phytate P</b> — unavailable to poultry &amp; pigs without <b>phytase</b>)</td></tr>
           <tr class="fix-row"><td><b>Magnesium</b> <span class="badge-fix">✎ FIXED</span></td><td>Cofactor for &gt;300 enzymes (all kinases/ATPases); bone; neuromuscular</td><td><b>Grass tetany / Hypomagnesaemic tetany</b> in lactating cows on lush young spring pasture; <b>milk tetany</b> in calves</td><td>High K &amp; N in lush grass block Mg absorption</td><td>MgO; <b>&lt;1.7 mg/dL = hypomagnesaemia; &lt;1.0–1.2 mg/dL = clinical tetany</b> <span class="was">(Earlier: &lt;1.7 = tetany)</span></td></tr>
           <tr class="fix-row"><td><b>Sodium</b> <span class="badge-fix">✎ FIXED</span></td><td>Chief <b>extracellular</b> cation; osmotic pressure, acid–base, Na⁺/K⁺-ATPase, saliva buffer</td><td>Pica/salt hunger, ↓ appetite &amp; growth, rough coat, ↓ milk</td><td>Excess ⇒ <b>salt poisoning</b> (pigs/poultry — water deprivation), nervous signs</td><td>Common salt <b>1% of concentrate</b> (BIS max 1%; <span class="was">earlier: 1–2%</span>); saliva NaHCO₃ buffers rumen</td></tr>
@@ -407,7 +416,7 @@ td.fix-cell{background:#fff1f1!important;border-left:2.5px solid #b91c1c;-webkit
         <tbody>
           <tr><td><b>Iron</b></td><td>Haemoglobin, myoglobin, cytochromes, catalase</td><td><b>Piglet anaemia</b> (sow milk is Fe-poor, no soil contact) — hypochromic microcytic; <b>white scours</b></td><td>Prevented by <b>iron-dextran 150–200 mg IM on day 3</b></td></tr>
           <tr><td><b>Copper</b></td><td>Ceruloplasmin (Fe mobilisation), cytochrome oxidase, lysyl oxidase, tyrosinase, keratinisation of wool</td><td><b>Swayback / Enzootic ataxia</b> in lambs · <b>Falling disease</b> in cattle · achromotrichia (loss of coat pigment), <b>steely/stringy wool</b>, anaemia</td><td><b>Sheep are the most Cu-susceptible species</b> → haemolytic crisis, jaundice, "gun-metal" kidney. Antagonists: <b>Mo, S, Fe, Zn</b></td></tr>
-          <tr><td><b>Cobalt</b></td><td>Sole role: rumen microbial synthesis of <b>Vitamin B₁₂</b></td><td><b>Pine / Bush sickness / Coast disease</b> — wasting, anaemia, ↑ liver ketones</td><td>Give as cobalt bullet or 1 ppm in mineral mixture</td></tr>
+          <tr class="fix-row"><td><b>Cobalt</b> <span class="badge-fix">✎ FIXED</span></td><td>Sole role: rumen microbial synthesis of <b>Vitamin B₁₂</b></td><td><b>Pine / Bush sickness / Coast disease</b> — wasting, anaemia, ↑ liver ketones</td><td>Give as cobalt bullet or <b>0.1 ppm in total diet</b> (<b>90–120 ppm / 0.009–0.012% in BIS mineral mixture</b>) <span class="was">(Earlier error: 1 ppm in mineral mix)</span></td></tr>
           <tr><td><b>Manganese</b></td><td>Bone matrix (mucopolysaccharide), arginase, pyruvate carboxylase, reproduction</td><td><b>Perosis / slipped tendon</b> in chicks · <b>chondrodystrophy</b> · <b>silent heat &amp; low conception</b> in cattle</td><td>Also caused by choline, biotin, folic acid, niacin deficiency (perosis is multifactorial)</td></tr>
           <tr><td><b>Zinc</b></td><td>&gt;300 metalloenzymes (carbonic anhydrase, alkaline phosphatase); immunity, spermatogenesis, taste</td><td><b>Parakeratosis</b> in swine · <b>thymic atrophy &amp; impaired immunity</b> · shortened long bones, poor feathering in chicks · <b>testicular hypoplasia</b></td><td>Excess dietary <b>Ca precipitates Zn as phytate</b> → parakeratosis on high-Ca pig diets</td></tr>
           <tr><td><b>Iodine</b></td><td>Thyroxine T₃/T₄ — controls BMR</td><td><b>Goitre</b>; <b>hairless / stillborn weak calves</b> and piglets, <b>foetal resorption</b></td><td><b>Goitrogens</b>: glucosinolates of Brassica/mustard cake, thiocyanates; treat with stabilised iodised salt (KIO₃)</td></tr>
@@ -480,7 +489,7 @@ td.fix-cell{background:#fff1f1!important;border-left:2.5px solid #b91c1c;-webkit
       <div class="fx">1 kg TDN = 4.409 Mcal DE = 4409 kcal  ·  ME = DE × 0.82 (ruminant)</div>
       <div class="fx">Digestibility coefficient (%) = [(Nutrient eaten − Nutrient in faeces) ÷ Nutrient eaten] × 100</div>
       <div class="fx">Nutritive Ratio (NR) = (TDN − DCP) ÷ DCP   →  express as 1 : x</div>
-      <p class="xs"><b>NR interpretation:</b> <b>narrow</b> (1:3 to 1:5) = protein-rich, for young growing/high-yielding animals; <b>wide</b> (1:8 and above) = energy-rich, for maintenance, fattening &amp; draft. <b>Calorie : protein ratio</b> = kcal ME per kg diet ÷ % CP — a poultry concept; broiler starter ≈ <span class="num-hl">135–140</span>, layer ≈ <span class="num-hl">160–175</span>. If it widens, birds eat to satisfy energy and become <b>protein-deficient and fat</b>.</p>
+      <p class="xs"><b>NR interpretation:</b> <b>narrow</b> (1:3 to 1:5) = protein-rich, for young growing/high-yielding animals; <b>wide</b> (1:8 and above) = energy-rich, for maintenance, fattening &amp; draft. <b>Calorie : protein ratio</b> = kcal ME per kg diet ÷ % CP — a poultry concept; broiler starter ≈ <span class="num-hl">135–141</span>, finisher ≈ <span class="num-hl">155–160</span>, layer ≈ <span class="num-hl">150–170</span>. If it widens, birds eat to satisfy energy and become <b>protein-deficient and fat</b>.</p>
     </div>
 
     <div class="b c6">
@@ -547,7 +556,7 @@ td.fix-cell{background:#fff1f1!important;border-left:2.5px solid #b91c1c;-webkit
 
 <!-- ═══════════════ SHEET 5 ═══════════════ -->
 <section class="sheet">
-  <div class="shead"><span class="num">05</span><h2>Feeds &amp; Fodders · Feed Technology · Conservation · Toxins · Additives</h2><span class="wt">FEED TECHNOLOGY HALF OF PAPER I</span></div>
+  <div class="shead"><span class="num">05</span><h2>Feeds &amp; Fodders · Feed Industry · Processing · Conservation (Silage &amp; Hay)</h2><span class="wt">FEED TECHNOLOGY HALF OF PAPER I</span></div>
   <div class="g">
 
     <div class="b t c6">
@@ -640,7 +649,7 @@ td.fix-cell{background:#fff1f1!important;border-left:2.5px solid #b91c1c;-webkit
         <thead><tr><th>Toxin</th><th>Source</th><th>Lesion / sign &amp; remedy</th></tr></thead>
         <tbody>
           <tr><td><b>HCN (dhurrin)</b></td><td>Young/drought-stressed <b>sorghum &amp; chari &lt; 50 days</b>, Sudan grass, cassava</td><td>Cytochrome oxidase block; <b>bright cherry-red blood</b>, sudden death. <b>Antidote: sodium nitrite + sodium thiosulphate IV</b>. Never graze sorghum below 3 ft / 50 days</td></tr>
-          <tr><td><b>Gossypol</b></td><td>Raw <b>cottonseed cake</b> (free gossypol)</td><td>Cardiac &amp; hepatic damage, ↓ fertility in bulls; monogastrics susceptible. Limit <b>&lt; 0.04% free gossypol</b>; treat with <b>FeSO₄ 1:1 (Fe:gossypol)</b> or heat</td></tr>
+          <tr><td><b>Gossypol</b></td><td>Raw <b>cottonseed cake</b> (free gossypol)</td><td>Cardiac &amp; hepatic damage, ↓ fertility in bulls; monogastrics susceptible. Limit <b>&lt; 0.01% pigs / &lt; 0.04% poultry</b> free gossypol; treat with <b>FeSO₄ 1:1 (Fe:gossypol)</b> or heat</td></tr>
           <tr><td><b>Mimosine / DHP</b></td><td><b>Subabul</b> (<i>Leucaena leucocephala</i>)</td><td>Alopecia, salivation, goitre; limit to <b>&lt; 30% of ration</b>; <i>Synergistes jonesii</i> degrades DHP</td></tr>
           <tr><td><b>Oxalates</b></td><td>Hybrid Napier, setaria, <i>Amaranthus</i>, sugarbeet tops</td><td>Bind Ca ⇒ hypocalcaemia; <b>"Big head" (osteodystrophia fibrosa) in horses</b>; renal oxalate crystals</td></tr>
           <tr><td><b>Nitrate → Nitrite</b></td><td>Heavily N-manured lush oats, maize, weeds; polluted water</td><td><b>Methaemoglobinaemia — chocolate-brown blood</b>, dyspnoea. <b>Antidote: 1% methylene blue IV @ 4–15 mg/kg</b></td></tr>
@@ -652,7 +661,7 @@ td.fix-cell{background:#fff1f1!important;border-left:2.5px solid #b91c1c;-webkit
           <tr><td><b>Tannins, saponins, phytate</b></td><td>Sorghum, tea waste, mahua cake, cereal brans</td><td>Bind protein/minerals; phytate P is unavailable to poultry &amp; pigs ⇒ add <b>phytase</b></td></tr>
         </tbody>
       </table></div>
-      <p class="xs"><b>Common adulterants &amp; their detection:</b> <b>sand/silica</b> in brans (⇒ <b>AIA &gt; 3%</b>) · <b>urea</b> in oil cakes (urease/Nessler's test) · <b>marble/limestone powder</b> in mineral mixture (effervescence with HCl) · <b>argemone seed</b> in mustard cake (nitric acid test) · <b>sawdust &amp; husk</b> in wheat bran (floatation) · <b>mahua &amp; kapok cake</b> in GNC (microscopy) · <b>common salt</b> excess (AgNO₃) · <b>melamine</b> as a false-protein adulterant (Kjeldahl reads N, not true protein — <i>the reason NPN cannot be detected by CP alone</i>).</p>
+      <p class="xs"><b>Common adulterants &amp; their detection:</b> <b>sand/silica</b> in brans/feeds (⇒ <b>AIA &gt; 2.5–3%</b>, IS:2052:2023) · <b>urea</b> in oil cakes (urease/Nessler's test) · <b>marble/limestone powder</b> in DCP, bone meal or salt (brisk effervescence with HCl; <i>note: calcite is normal in mineral mixes</i>) · <b>argemone seed</b> in mustard cake (nitric acid test) · <b>sawdust &amp; husk</b> in wheat bran (floatation) · <b>mahua &amp; kapok cake</b> in GNC (microscopy) · <b>common salt</b> excess (AgNO₃) · <b>melamine</b> as a false-protein adulterant (Kjeldahl reads N, not true protein — <i>the reason NPN cannot be detected by CP alone</i>).</p>
     </div>
 
     <div class="b p c12">
@@ -751,6 +760,7 @@ td.fix-cell{background:#fff1f1!important;border-left:2.5px solid #b91c1c;-webkit
           <tr><td><b>Mg · NaCl · S</b></td><td class="mn">Mg 0.2%; NaCl 0.5–1%; S 0.2% (N:S 10–14:1)</td><td>MgO in tetany risk; common salt 1% in conc; Na₂SO₄ with urea</td></tr>
           <tr><td><b>Trace (Fe, Cu, Zn, Mn, I, Co, Se)</b></td><td class="mn">Fe 40–50 · Cu 10 · Zn 40–50 · Mn 40 · I 0.5 · Co 0.1 · Se 0.1–0.3 ppm</td><td><b>BIS IS:1664 mineral mixture @ 2% of concentrate</b> (30–50 g/day cow); <b>Area-Specific Mineral Mixture (ASMM)</b>; chelated minerals (Cu/Zn-Met) for high yielders; Co bullets</td></tr>
           <tr><td><b>Vitamins A · D · E</b></td><td class="mn">Cattle: A 3000–4000, D 300–500, E 15–30 IU/kg DM (Poultry A 8000–12000, D₃ 1500–2500 IU/kg)</td><td>Green fodder/berseem (β-carotene); stabilised AD₃E premix in concentrate; parenteral AD₃E in dry season</td></tr>
+          <tr class="new-row"><td><b>Vit K &amp; B-Complex</b> <span class="badge-new">★ NEWLY ADDED</span></td><td class="mn">Poultry/Swine: K 0.5–2 · B₂ 4–6 · B₃ 30–60 · B₅ 10–15 · B₁₂ 0.01–0.02 · Choline 1000–1300 mg/kg</td><td>Menadione (K₃) &amp; B-complex premix in poultry/swine (ducks need ~55 mg/kg B₃; adult ruminants synthesise B &amp; K in rumen)</td></tr>
         </tbody>
       </table></div>
       <p class="xs"><b>BIS IS:1664:2002 Mineral Mixture:</b> <b>Type II (salt-free)</b> min Ca <b>20%</b>, P <b>12%</b>, Mg 5%, Zn 0.8%, Fe 0.4%, Mn 0.12%, Cu 0.10%, I 0.026%, Co 0.012%, F max 0.07%, moisture max 5% (<b>Type I w/ ≥22% salt:</b> min Ca 16%, P 9%, Mg 4%).</p>
@@ -760,7 +770,7 @@ td.fix-cell{background:#fff1f1!important;border-left:2.5px solid #b91c1c;-webkit
       <h3>Metabolism of Carbohydrates, Proteins &amp; Lipids <span class="badge-new">★ NEWLY ADDED</span></h3>
       <p class="xs"><b>1. Carbohydrate metabolism:</b> <b>Monogastrics</b> absorb glucose/fructose/galactose → <b>glycolysis</b> (cytosol → pyruvate) → <b>TCA cycle</b> (mitochondria, 30–32 ATP/glucose) + HMP shunt (NADPH + ribose); excess stored via <b>glycogenesis</b> (liver/muscle). <b>Ruminants</b> ferment CHO to VFAs → <b>propionate</b> enters liver mitochondrial <b>gluconeogenesis</b> via methylmalonyl-CoA (needs <b>B₁₂/Co</b>) → oxaloacetate → glucose/lactose; <b>acetate</b> → mammary &amp; adipose de novo fat synthesis.</p>
       <p class="xs"><b>2. Protein metabolism:</b> Absorbed AAs → tissue protein synthesis (governed by limiting AA &amp; mTOR) or hepatic <b>transamination</b> (PLP/B₆) + <b>oxidative deamination</b> → NH₃ detoxified via <b>urea cycle</b> (mammals) or <b>uric acid</b> (birds, energy-costly; excreted via kidneys). Carbon skeletons enter TCA / gluconeogenesis / ketogenesis.</p>
-      <p class="xs"><b>3. Lipid metabolism:</b> Long-chain FAs absorbed as chylomicrons (lymph); oxidised via mitochondrial <b>β-oxidation</b> → acetyl-CoA → TCA cycle (requires oxaloacetate; deficit → <b>ketone bodies</b>). De novo <b>lipogenesis</b> uses acetyl-CoA (monogastric: from glucose/citrate; ruminant: from acetate directly in adipose/mammary via ATP-citrate lyase bypass).</p>
+      <p class="xs"><b>3. Lipid metabolism:</b> Long-chain FAs absorbed as chylomicrons (lymph); oxidised via mitochondrial <b>β-oxidation</b> → acetyl-CoA → TCA cycle (requires oxaloacetate; deficit → <b>ketone bodies</b>). De novo <b>lipogenesis</b> uses acetyl-CoA (monogastric: from glucose/citrate via ATP-citrate lyase; ruminant: from acetate directly via <b>cytosolic acetyl-CoA synthetase</b>, bypassing the low-activity ATP-citrate lyase pathway).</p>
     </div>
 
   </div>
@@ -768,3 +778,5 @@ td.fix-cell{background:#fff1f1!important;border-left:2.5px solid #b91c1c;-webkit
 </section>
 
 </div>
+</body>
+</html>

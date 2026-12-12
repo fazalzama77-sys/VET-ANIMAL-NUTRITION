@@ -1,3 +1,8 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Unit 3 Rapid Revision Sheet</title>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap">
@@ -166,7 +171,9 @@ td.fix-cell{background:#fff1f1!important;border-left:2.5px solid #b91c1c;-webkit
   .xs{font-size:5.9pt;line-height:1.22}
   .sm{font-size:6.2pt;line-height:1.22}
   .tag{font-size:5.2pt;padding:1px 3px}
-  .fx{font-size:6pt;padding:1.5px 4px;margin:2px 0;border-left-width:2px}
+  .fx{font-size:6pt;padding:1.5px 4px;margin:2px 0;border-left-width:2px;white-space:normal;overflow-x:visible;overflow-wrap:break-word}
+  .tw{overflow-x:visible}
+  td.mn{white-space:normal}
   .rf{font-size:5.8pt;line-height:1.24;column-gap:10px}
   .rf div{margin-bottom:1px;padding-left:7px;text-indent:-7px}
   .mnem,.alert,.clin{font-size:5.9pt;padding:2px 4px;margin:2px 0;border-left-width:2px}
@@ -182,13 +189,15 @@ td.fix-cell{background:#fff1f1!important;border-left:2.5px solid #b91c1c;-webkit
   .was{font-size:5.1pt}
   .rf .badge-new,.rf .badge-fix{font-size:4.2pt;padding:0.3px 2px;margin-left:2px}
 }
-@media (max-width:760px){
+@media screen and (max-width:760px){
   .g{grid-template-columns:repeat(6,1fr)}
   .c4,.c5,.c6,.c7,.c8,.c9,.c12{grid-column:span 6}
   .c3{grid-column:span 3} .rf,.rf.three{column-count:1}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
+</head>
+<body>
 
 <div class="wrap">
 
@@ -215,7 +224,8 @@ td.fix-cell{background:#fff1f1!important;border-left:2.5px solid #b91c1c;-webkit
     <div class="b c7">
       <h3>Maintenance — the base on which everything is added</h3>
       <p class="xs"><b>Definition:</b> the maintenance requirement is the quantity of nutrients needed by an animal to keep <b>body weight, body composition and nitrogen balance constant</b>, with <b>no production and no work</b>, in a thermoneutral environment.</p>
-      <p class="xs"><b>How it is measured — 3 methods:</b> ① <b>Fasting catabolism / basal metabolism</b> — heat produced by a fasted, resting, thermoneutral animal (fasting heat production is the true zero). ② <b>Feeding trial / regression</b> — feed graded levels and find the intake at which weight change and N balance are zero. ③ <b>Comparative slaughter</b> — carcass energy compared against a baseline group.</p>
+      <p class="xs"><b>How maintenance energy is measured — 3 methods:</b> ① <b>Fasting catabolism / basal metabolism</b> — heat produced by a fasted, resting, thermoneutral animal (fasting heat production is the true zero). ② <b>Feeding trial / regression</b> — feed graded levels and find the intake at which weight change and N balance are zero. ③ <b>Comparative slaughter</b> — carcass energy compared against a baseline group.</p>
+      <p class="xs new-line"><span class="badge-new">★ NEWLY ADDED</span> <b>How maintenance protein is assessed:</b> ① <b>Factorial method</b> — sum <b>Endogenous Urinary N (EUN ≈ 0.146 g N × W<sup>0.75</sup>; Smuts formula = 2 mg EUN / kcal BMR)</b> + <b>Metabolic Faecal N (MFN ≈ 0.5 g N / 100 g DMI)</b> + dermal/scurf N, then divide by <b>BV</b> (or utilisation efficiency) to get DCP/MP. ② <b>N-balance trial</b> — minimum N intake achieving <b>zero N equilibrium</b>. ③ <b>Feeding trial</b> — minimum protein keeping weight constant.</p>
       <div class="fx">Metabolic Body Size = W<sup>0.75</sup>  (Kleiber's law — energy needs scale with surface area, not body weight)</div>
       <div class="fx">Fasting Heat Production ≈ 70 kcal × W<sup>0.75</sup> per day  ·  ME for maintenance ≈ 125 kcal × W<sup>0.75</sup></div>
       <p class="xs"><b>Why W<sup>0.75</sup> and not W:</b> heat is lost through the body surface, and surface area is proportional to W<sup>0.67–0.75</sup>. A 40 kg calf therefore needs far more energy <b>per kg body weight</b> than a 400 kg cow — the single most useful concept in this unit.</p>
@@ -229,7 +239,7 @@ td.fix-cell{background:#fff1f1!important;border-left:2.5px solid #b91c1c;-webkit
         <thead><tr><th>Function</th><th>Requirement over &amp; above maintenance</th></tr></thead>
         <tbody>
           <tr><td><b>Milk — cow</b> (4% fat)</td><td>≈ <b>45 g DCP + 320 g TDN</b> per kg milk</td></tr>
-          <tr><td><b>Milk — buffalo</b> (7% fat)</td><td>≈ <b>60 g DCP + 400–450 g TDN</b> per kg milk</td></tr>
+          <tr class="fix-row"><td><b>Milk — buffalo</b> (7% fat) <span class="badge-fix">✎ FIXED</span></td><td>≈ <b>60–63 g DCP + 450–460 g TDN</b> per kg milk <span class="was">(Earlier: 400–450 g TDN)</span></td></tr>
           <tr><td><b>Growth</b></td><td>Rises with ADG; protein need is <b>highest per kg gain in the young</b> (early gain is lean tissue &amp; water; later gain is fat)</td></tr>
           <tr><td><b>Pregnancy</b></td><td><b>60–70% of foetal growth occurs in the last 3 months</b> ⇒ allowance given only in the last trimester: extra <b>1–1.75 kg concentrate</b></td></tr>
           <tr><td><b>Wool</b></td><td>Wool is <b>pure keratin protein</b>, rich in <b>cystine (10–14% S-amino acids)</b> ⇒ requirement is for <b>sulphur amino acids</b>, not energy. 1 kg clean wool ≈ 1 kg protein deposited</td></tr>
@@ -328,10 +338,10 @@ td.fix-cell{background:#fff1f1!important;border-left:2.5px solid #b91c1c;-webkit
       <div class="tw"><table>
         <thead><tr><th>Production</th><th>Assessment Method &amp; Key ICAR Benchmark</th></tr></thead>
         <tbody>
-          <tr><td><b>Growth &amp; Meat</b></td><td><b>Comparative / serial slaughter</b> + N-balance + feeding trials. Growing cattle (200 kg, 500 g ADG) need ~<b>400–450 g DCP + 3.2–3.5 kg TDN/day</b> (higher CP% in early lean growth; higher energy in finishing)</td></tr>
+          <tr class="fix-row"><td><b>Growth &amp; Meat</b> <span class="badge-fix">✎ FIXED</span></td><td><b>Comparative / serial slaughter</b> + N-balance + feeding trials. Growing cattle (200 kg, 500 g ADG) need ~<b>300–350 g DCP (~450–500 g CP) + 2.8–3.1 kg TDN/day</b> <span class="was">(Earlier: 400–450 g DCP / 3.2–3.5 kg TDN)</span></td></tr>
           <tr><td><b>Gestation</b></td><td><b>Serial slaughter of gravid uterus</b> (foetus + membranes + fluid) at intervals; extra ~<b>140 g DCP + 1.0–1.4 kg TDN/day</b> in last 2 months</td></tr>
           <tr><td><b>Milk</b></td><td><b>Milk energy output (FCM) + N-balance + factorial k<sub>l</sub> (0.62)</b>; 45 g DCP + 320 g TDN per kg 4% FCM (cow)</td></tr>
-          <tr><td><b>Wool</b></td><td><b>Fleece clipping weight &amp; S-AA/N retention</b>; 1 kg clean wool ≈ 1 kg keratin protein (needs ~100–120 g DCP/day extra in fine-wool breeds)</td></tr>
+          <tr class="fix-row"><td><b>Wool</b> <span class="badge-fix">✎ FIXED</span></td><td><b>Fleece clipping weight &amp; S-AA/N retention</b>; 1 kg clean wool ≈ 1 kg keratin protein (needs ~<b>20–35 g extra DCP/day</b> for ~10 g/d clean wool; total ~50–75 g DCP/d in 35–40 kg fine-wool sheep) <span class="was">(Earlier error: 100–120 g extra DCP/d)</span></td></tr>
           <tr><td><b>Draft / Work</b></td><td><b>Open-circuit respiration / O₂ consumption + heart-rate calorimetry</b> during ploughing/pulling; +25% / +50% / +75–100% ME/TDN over maintenance</td></tr>
         </tbody>
       </table></div>
@@ -341,8 +351,8 @@ td.fix-cell{background:#fff1f1!important;border-left:2.5px solid #b91c1c;-webkit
       <h3>Buffalo Nuances &amp; Dry / Heifer / Pregnant Rations <span class="badge-new">★ NEWLY ADDED</span></h3>
       <p class="xs"><b>Buffalo vs Cattle:</b> buffaloes digest coarse lignified straws <b>3–5% better</b> (slower rumen passage, higher protozoa &amp; NH₃ recycling), need <b>higher TDN/kg milk</b> (7% fat), and suffer acute <b>summer heat stress</b> ⇒ feed mainly at night/cool hours, sprinkle water, add K/buffers.</p>
       <p class="xs"><b>Worked daily rations (missing phases):</b><br>
-      • <b>Growing heifer (200 kg, 500 g ADG):</b> Green fodder 12 kg + straw 2.5 kg + concentrate (18% CP) <b>2.0 kg</b> + min. mix 30 g + salt 20 g.<br>
-      • <b>Dry / late-pregnant cow (400 kg, last 2 mo):</b> Green fodder 20 kg + straw 4.5 kg + concentrate <b>2.5–3.0 kg</b> (1.5 maint + 1.0–1.5 steaming up) + low-Ca/anionic mineral mix.</p>
+      • <b>Growing heifer (200 kg, 500 g ADG):</b> Green fodder 10 kg + straw 1.5–2.0 kg + concentrate (18% CP) <b>1.5 kg</b> + min. mix 30 g + salt 20 g <i>(DM ~4.8 kg ≈ 2.4% BW)</i>.<br>
+      • <b>Dry / late-pregnant cow (400 kg, last 2 mo):</b> Green fodder 20 kg + straw 4.5 kg + concentrate <b>2.5–3.0 kg</b> (1.5 maint + 1.0–1.5 steaming up) + min. mix <i>(switch to low-Ca / negative-DCAD anionic salts <b>only in final 2–3 wk</b> close-up)</i>.</p>
     </div>
 
   </div>
@@ -372,7 +382,7 @@ td.fix-cell{background:#fff1f1!important;border-left:2.5px solid #b91c1c;-webkit
       • <b>Fattening / finishing</b> — high-energy ration (concentrate 60–70%) for the last 60–90 days before slaughter.</p>
       <div class="clin"><b>Indian field realities:</b> pregnancy toxaemia in twin-bearing <b>Marwari and Muzaffarnagri</b> ewes on poor late-gestation grazing; <b>urolithiasis</b> in male sheep and goats on high-concentrate, high-P, low-water diets — prevent with <b>Ca:P 2:1, 1–2% ammonium chloride, up to 4% salt</b> and abundant water; and <b>copper toxicity</b> when sheep are fed cattle mineral mixture (never interchange them).</div>
       <div class="new-line xs"><span class="badge-new">★ NEWLY ADDED</span> <b>Phase rations (30–40 kg small ruminants):</b><br>
-      • <b>Lactating doe (40 kg, 2 L milk):</b> Green/tree leaves 3–4 kg + legume hay 0.5 kg + concentrate (16% CP) <b>600–700 g/day</b> (300 g maint + 350 g/L milk).<br>
+      • <b>Lactating doe (40 kg, 2 L milk):</b> Green/tree leaves 3–4 kg + legume hay 0.5 kg + concentrate (16% CP) <span class="fix-line"><b>1,000 g (1.0 kg)/day</b> (300 g maint + 2 × 350 g/L milk) <span class="badge-fix">✎ FIXED</span> <span class="was">(Earlier math error: 600–700 g)</span></span>.<br>
       • <b>Finishing lamb/kid (20 kg, meat):</b> Concentrate (14–16% CP, 72% TDN) <b>400–500 g</b> + legume hay 400 g + grazing (roughage:conc 40:60).<br>
       • <b>Wool sheep (35 kg adult):</b> Grazing 8 h + 200–300 g concentrate (S-AA rich oilcake/GNC) + trace mineral/S lick.<br>
       • <b>Orphan lamb/kid:</b> Colostrum 50 mL/kg × 4 feeds day 1 → warm milk/replacer @ 15% BW + creep feed (18–20% CP) from week 2.</div>
@@ -399,7 +409,7 @@ td.fix-cell{background:#fff1f1!important;border-left:2.5px solid #b91c1c;-webkit
           <tr><td><b>Safe limits — memorise</b></td><td>Maximum <b>3% of the concentrate mixture</b>, <b>1% of total DM</b>, and never more than <b>one-third of the total dietary N</b>. Adapt gradually over <b>2–3 weeks</b></td></tr>
           <tr><td><b>Essential co-factors</b></td><td>A readily fermentable energy source (<b>molasses, grain starch</b>) must be present at the same time; <b>N : S ratio 10–14 : 1</b>; adequate Co, P and trace minerals</td></tr>
           <tr><td><b>Absolute prohibitions</b></td><td><b>Never in drinking water</b> (rapid absorption); never to <b>young pre-ruminant calves</b>, non-ruminants, sick or starved animals; never mixed unevenly; never with raw soybean (its urease releases ammonia instantly)</td></tr>
-          <tr><td><b>UMMB — Urea Molasses Mineral Block</b></td><td>Typical composition: molasses <b>40–50%</b>, urea <b>10%</b>, oil cake <b>15–20%</b>, mineral mixture <b>10%</b>, salt <b>5%</b>, binder (cement/bentonite/quicklime) <b>10%</b>. A licking block that delivers N, energy and minerals <b>slowly and safely</b> to grazing animals on dry-season straw — the flagship Indian NPN technology</td></tr>
+          <tr><td><b>UMMB — Urea Molasses Mineral Block</b></td><td>Typical composition: molasses <b>38–45%</b>, urea <b>10%</b>, wheat bran <b>15–20%</b>, oil cake <b>10–15%</b>, mineral mixture <b>5–10%</b>, salt <b>5%</b>, binder (cement/bentonite/quicklime) <b>8–10%</b>. A licking block that delivers N, energy and minerals <b>slowly and safely</b> to grazing animals on dry-season straw — the flagship Indian NPN technology</td></tr>
         </tbody>
       </table></div>
       <div class="alert"><b>UREA (AMMONIA) TOXICITY — the full answer.</b> <b>Cause:</b> overdose, sudden introduction, uneven mixing, or feeding without fermentable energy ⇒ NH₃ released faster than the microbes can use it. <b>Mechanism:</b> rumen pH rises above <b>7.5–8.0</b>; ammonia now exists in the un-ionised (NH₃) form, which is <b>freely absorbed</b> across the rumen wall; blood ammonia exceeds the liver's urea-cycle capacity (&gt; ~1 mg/dL) and is neurotoxic. <b>Signs (onset 20 min – 4 h):</b> uneasiness, muscle tremors, salivation, bloat, grinding of teeth, incoordination, laboured breathing, violent struggling, tetany, and death. <b>Treatment:</b> drench <b>4–5 litres of 5% acetic acid (vinegar)</b> to acidify the rumen and trap ammonia as the non-absorbable NH₄⁺ ion, plus <b>large volumes of cold water</b> to dilute and slow fermentation; repeat as needed; trocarisation for bloat. <b>Lethal dose ≈ 0.3–0.5 g urea per kg body weight.</b></div>
@@ -506,10 +516,10 @@ td.fix-cell{background:#fff1f1!important;border-left:2.5px solid #b91c1c;-webkit
         <thead><tr><th>Animal</th><th>A defensible daily ration</th></tr></thead>
         <tbody>
           <tr class="fix-row"><td><b>400 kg cow, 10 L milk (4% fat)</b> <span class="badge-fix">✎ FIXED</span></td><td>Green fodder <b>25 kg</b> (succulent ~15–18% DM) + wheat straw <b>4 kg</b> (or <b>3 kg</b> if 20%+ DM green maize) + concentrate (CP 18%, TDN 70%) <b>5.5 kg</b> + min. mix <b>50 g</b> + salt <b>30 g</b> <span class="was">(Earlier: 4 kg straw exceeded 3% BW if green ≥20% DM)</span></td></tr>
-          <tr><td><b>500 kg buffalo, 8 L milk (7% fat)</b></td><td>Green fodder <b>25 kg</b> + paddy straw <b>5 kg</b> + concentrate <b>6 kg</b> (2 maintenance + 4 for milk) + bypass fat <b>100 g</b> + mineral mixture <b>60 g</b> + salt <b>35 g</b></td></tr>
+          <tr class="fix-row"><td><b>500 kg buffalo, 8 L milk (7% fat)</b> <span class="badge-fix">✎ FIXED</span></td><td>Green fodder <b>25 kg</b> + paddy straw <b>3.5–4 kg</b> (3 kg if 20%+ DM green maize; keeps DM ~2.5–2.8% BW) + concentrate <b>6 kg</b> (2 maint + 4 milk) + bypass fat <b>100 g</b> + min. mix <b>60 g</b> + salt <b>35 g</b> <span class="was">(Earlier: 5 kg straw exceeded 2.5% BW DM)</span></td></tr>
           <tr><td><b>Growing calf, 100 kg</b></td><td>Green fodder <b>8–10 kg</b> + calf starter/concentrate (CP 20%) <b>1.5 kg</b> + mineral mixture <b>20 g</b> + clean water</td></tr>
           <tr><td><b>Adult ewe / doe, 30 kg</b></td><td>Grazing 6–8 h + green fodder <b>3 kg</b> + concentrate (CP 14–16%) <b>200–300 g</b>; double the concentrate during flushing &amp; late gestation</td></tr>
-          <tr><td><b>Working bullock, 400 kg (medium work)</b></td><td>Maintenance ration + <b>50% extra energy</b>: green fodder 20 kg + straw 5 kg + concentrate <b>2.5–3 kg</b>, fed <b>after</b> the day's work, with ample water and salt</td></tr>
+          <tr class="fix-row"><td><b>Working bullock, 400 kg (medium work)</b> <span class="badge-fix">✎ FIXED</span></td><td>Maintenance ration + <b>50% extra energy</b>: green fodder 20 kg + straw 5 kg + concentrate <b>2.5–3 kg</b> — split light concentrate <b>1–2 h before work</b> and give main bulk/ration <b>after work</b>, with ample water &amp; salt</td></tr>
         </tbody>
       </table></div>
       <div class="clin"><b>Always close a ration answer with the four checks:</b> total DM within 2.5–3% of body weight · nutritive ratio matched to the stage · Ca:P near 2:1 · mineral mixture and salt included.</div>
@@ -522,7 +532,7 @@ td.fix-cell{background:#fff1f1!important;border-left:2.5px solid #b91c1c;-webkit
         <div><span class="q">Fasting heat production</span> — <span class="ans">~70 kcal × W<sup>0.75</sup></span></div>
         <div><span class="q">Maintenance, cattle</span> — <span class="ans">~0.65 g DCP + 7 g TDN per kg BW</span></div>
         <div><span class="q">Per kg cow milk (4% fat)</span> — <span class="ans">45 g DCP + 320 g TDN</span></div>
-        <div><span class="q">Per kg buffalo milk (7% fat)</span> — <span class="ans">60 g DCP + 400–450 g TDN</span></div>
+        <div><span class="q">Per kg buffalo milk (7% fat)</span> — <span class="ans">60–63 g DCP + 450–460 g TDN</span></div>
         <div><span class="q">Foetal growth in last trimester</span> — <span class="ans">60–70%</span></div>
         <div><span class="q">Wool requirement is for</span> — <span class="ans">Sulphur amino acids (cystine)</span></div>
         <div><span class="q">Heavy work energy increase</span> — <span class="ans">+75–100% over maintenance</span></div>
@@ -570,6 +580,7 @@ td.fix-cell{background:#fff1f1!important;border-left:2.5px solid #b91c1c;-webkit
         <div><span class="q">Least-cost formulation method</span> — <span class="ans">Linear programming</span></div>
         <div><span class="q">One-nutrient two-feed method</span> — <span class="ans">Pearson's square</span></div>
         <div><span class="q">Survival ration roughage minimum</span> — <span class="ans">1% of body weight</span></div>
+        <div class="new-line"><span class="q">Maintenance protein factorial formula <span class="badge-new">★ NEWLY ADDED</span></span> — <span class="ans">(EUN [2 mg/kcal BMR] + MFN + scurf N) ÷ BV</span></div>
       </div>
     </div>
 
@@ -578,3 +589,5 @@ td.fix-cell{background:#fff1f1!important;border-left:2.5px solid #b91c1c;-webkit
 </section>
 
 </div>
+</body>
+</html>

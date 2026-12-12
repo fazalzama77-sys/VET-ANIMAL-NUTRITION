@@ -2785,7 +2785,7 @@ var app = (function () {
       pages: 4,
       topics: 9,
       passTime: "20 min pass",
-      sizeLabel: "762 KB",
+      sizeLabel: "757 KB",
       summary: "All 9 syllabus topics on four working sheets — scientific feeding, feeding experiments, digestion & metabolism trials, digestibility calculations, feeding standards (incl. uses, Kellner/Armsby) & balanced rations.",
       sheetList: [
         "01 · Scientific feeding, feeding experiments & comparative slaughter",
@@ -2808,7 +2808,7 @@ var app = (function () {
       pages: 5,
       topics: 17,
       passTime: "25 min pass",
-      sizeLabel: "796 KB",
+      sizeLabel: "847 KB",
       summary: "All 17 syllabus topics on five working sheets — factorial & production requirement methods, cattle/buffalo/sheep/goat ration formulation across phases, bypass nutrients, NPN & metabolic disorders.",
       sheetList: [
         "01 · Nutrient requirements — maintenance, growth, gestation, milk, wool & draft",
@@ -2832,7 +2832,7 @@ var app = (function () {
       pages: 6,
       topics: 17,
       passTime: "30 min pass",
-      sizeLabel: "882 KB",
+      sizeLabel: "927 KB",
       summary: "All 17 syllabus topics across six working sheets — BIS/ICAR standards (incl. swine IS:7472), swine, equine (w/ DE), broilers/layers/breeders, ducks/quails/turkeys, lab animals, rabbits, dogs, cats, zoo wildlife, worked rations & disorders.",
       sheetList: [
         "01 · Non-ruminant principles, requirement methods & BIS/ICAR standards",
@@ -2917,7 +2917,7 @@ var app = (function () {
         '<div class="row row--wrap mt-4">' +
           '<span class="chip chip--accent">' + icon("sparkle") + ' Interactive Cards &amp; Flashcards</span>' +
           '<span class="chip">' + icon("fileText") + ' ' + totalSheets + ' printable sheets · ' + totalPages + ' pages</span>' +
-          '<span class="chip">' + icon("check") + ' ' + totalTopics + ' / ' + totalTopics + ' syllabus topics</span>' +
+          '<span class="chip">' + icon("check") + ' ' + totalTopics + ' / ' + totalTopics + ' theory syllabus topics</span>' +
         '</div>' +
       '</div>' +
       filterHtml +

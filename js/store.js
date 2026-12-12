@@ -39,7 +39,8 @@ var store = (function () {
     eventSeen:  PREFIX + "event-announcements-seen",
     installDismissed: PREFIX + "install-dismissed",
     sidebarCollapsed: PREFIX + "sidebar-collapsed",
-    syncConfig: PREFIX + "sync-config"
+    syncConfig: PREFIX + "sync-config",
+    rapidStudy: "vanut_rev_study_v1"
   };
 
   /* ---------- low level ---------- */

@@ -1,3 +1,8 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Unit 2 Rapid Revision Sheet</title>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap">
@@ -166,7 +171,9 @@ td.fix-cell{background:#fff1f1!important;border-left:2.5px solid #b91c1c;-webkit
   .xs{font-size:5.9pt;line-height:1.22}
   .sm{font-size:6.2pt;line-height:1.22}
   .tag{font-size:5.2pt;padding:1px 3px}
-  .fx{font-size:6pt;padding:1.5px 4px;margin:2px 0;border-left-width:2px}
+  .fx{font-size:6pt;padding:1.5px 4px;margin:2px 0;border-left-width:2px;white-space:normal;overflow-x:visible;overflow-wrap:break-word}
+  .tw{overflow-x:visible}
+  td.mn{white-space:normal}
   .rf{font-size:5.8pt;line-height:1.24;column-gap:10px}
   .rf div{margin-bottom:1px;padding-left:7px;text-indent:-7px}
   .mnem,.alert,.clin{font-size:5.9pt;padding:2px 4px;margin:2px 0;border-left-width:2px}
@@ -182,13 +189,15 @@ td.fix-cell{background:#fff1f1!important;border-left:2.5px solid #b91c1c;-webkit
   .was{font-size:5.1pt}
   .rf .badge-new,.rf .badge-fix{font-size:4.2pt;padding:0.3px 2px;margin-left:2px}
 }
-@media (max-width:760px){
+@media screen and (max-width:760px){
   .g{grid-template-columns:repeat(6,1fr)}
   .c4,.c5,.c6,.c7,.c8,.c9,.c12{grid-column:span 6}
   .c3{grid-column:span 3} .rf,.rf.three{column-count:1}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
+</head>
+<body>
 
 <div class="wrap">
 
@@ -266,7 +275,7 @@ td.fix-cell{background:#fff1f1!important;border-left:2.5px solid #b91c1c;-webkit
           <tr><td>Palatability, frequency of feeding, TMR</td><td>↑ intake</td></tr>
         </tbody>
       </table></div>
-      <p class="xs"><b>DM intake thumb rules (% of body weight):</b> adult cattle <span class="num-hl">2.5–3.0</span> · buffalo <span class="num-hl">2.5</span> · high-yielding crossbred cow <span class="num-hl">3.0–3.5</span> · sheep &amp; goat <span class="num-hl">3–4</span> · growing calf <span class="num-hl">2.5–3.0</span>.</p>
+      <p class="xs"><b>DM intake thumb rules (% of body weight):</b> adult cattle <span class="num-hl">2.5–3.0</span> · buffalo <span class="num-hl">2.5</span> (up to 2.8–3.0 in high lactation) · high-yielding crossbred cow <span class="num-hl">3.0–3.5</span> · sheep &amp; goat <span class="num-hl">3–4</span> · growing calf <span class="num-hl">2.5–3.0</span>.</p>
     </div>
 
   </div>
@@ -422,7 +431,7 @@ td.fix-cell{background:#fff1f1!important;border-left:2.5px solid #b91c1c;-webkit
       <p class="xs"><b>Definition (write exactly):</b> A <b>balanced ration</b> is one which supplies <b>all the essential nutrients — energy, protein, minerals, vitamins and water — in the required amount and correct proportion</b>, in a palatable and digestible form, to a given animal <b>for a period of 24 hours</b>, so as to enable it to perform the desired function of maintenance and production efficiently and economically.</p>
       <p class="xs"><b>Characteristics — the 12-point answer:</b></p>
       <p class="xs">① <b>Palatable</b> and acceptable — otherwise intake fails. ② Adequate <b>bulk</b> to satisfy the animal and keep the rumen functioning (never all-concentrate). ③ Slightly <b>laxative</b>, never constipating (include wheat bran, green fodder, molasses). ④ Made of a <b>variety of ingredients</b> — improves amino-acid balance and palatability. ⑤ <b>Economical</b> and built from <b>locally available</b> feeds. ⑥ <b>Free from moulds, mycotoxins, adulterants and anti-nutritional factors.</b> ⑦ Supplies nutrients in the <b>correct proportion — appropriate nutritive ratio</b> for the animal's stage. ⑧ Suited to the <b>species and physiological state</b> (growth, pregnancy, lactation, work). ⑨ Contains adequate <b>green fodder</b> for carotene and B-complex precursors. ⑩ At least <b>one-third of the protein from a leguminous or animal source</b> in young animals. ⑪ Includes <b>mineral mixture ~2% and common salt ~1%</b> of the concentrate. ⑫ <b>Changed gradually</b> — never abruptly — over 7–14 days, to protect the rumen microflora.</p>
-      <div class="clin fix-line"><span class="badge-fix">✎ FIXED</span> <b>Standard Indian concentrate mixture (write this if asked to formulate):</b> Maize/grain <b>30–35%</b> · Groundnut or mustard cake <b>25–30%</b> · Wheat bran / rice polish <b>25–30%</b> · Deoiled cake or pulse chuni <b>10%</b> · Mineral mixture <b>2%</b> · Common salt <b>1%</b>. Target: <b>CP 22% (BIS Type I) / 20% (BIS Type II)</b>, TDN 70% <span class="was">(Earlier PDF error: "CP 18–20%, BIS Type I")</span>.</div>
+      <div class="clin fix-line"><span class="badge-fix">✎ FIXED</span> <b>Standard Indian concentrate mixture (write this if asked to formulate):</b> Maize/grain <b>30–35%</b> · Groundnut/soybean cake <b>30–35%</b> (or mustard cake + GNC) · Wheat bran / rice polish <b>20–25%</b> · Deoiled cake or pulse chuni <b>10%</b> · Mineral mixture <b>2%</b> · Common salt <b>1%</b>. Target: <b>CP 22% / TDN 70% (BIS Type I)</b> · <b>CP 20% / TDN 65% (BIS Type II)</b> <span class="was">(Earlier: lumped both at TDN 70%)</span>.</div>
     </div>
 
     <div class="b a c6">
@@ -488,7 +497,7 @@ td.fix-cell{background:#fff1f1!important;border-left:2.5px solid #b91c1c;-webkit
         <div><span class="q">N balance at maintenance</span> — <span class="ans">Zero / equilibrium</span></div>
         <div><span class="q">NE method needing no calorimeter</span> — <span class="ans">Comparative slaughter</span></div>
         <div><span class="q">Ideal indicator property</span> — <span class="ans">Indigestible, inert, uniformly mixed, fully recoverable, easily assayed</span></div>
-        <div class="new-line"><span class="q">BIS IS:2052 cattle feed CP <span class="badge-new">★ NEWLY ADDED</span></span> — <span class="ans">Type I 22% · Type II 20%</span></div>
+        <div class="new-line"><span class="q">BIS IS:2052 cattle feed CP &amp; TDN <span class="badge-new">★ NEWLY ADDED</span></span> — <span class="ans">Type I 22% / 70% · Type II 20% / 65%</span></div>
       </div>
     </div>
 
@@ -497,3 +506,5 @@ td.fix-cell{background:#fff1f1!important;border-left:2.5px solid #b91c1c;-webkit
 </section>
 
 </div>
+</body>
+</html>

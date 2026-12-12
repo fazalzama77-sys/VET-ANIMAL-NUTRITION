@@ -1,3 +1,8 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Unit 4 Rapid Revision Sheet</title>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap">
@@ -166,7 +171,9 @@ td.fix-cell{background:#fff1f1!important;border-left:2.5px solid #b91c1c;-webkit
   .xs{font-size:5.9pt;line-height:1.22}
   .sm{font-size:6.2pt;line-height:1.22}
   .tag{font-size:5.2pt;padding:1px 3px}
-  .fx{font-size:6pt;padding:1.5px 4px;margin:2px 0;border-left-width:2px}
+  .fx{font-size:6pt;padding:1.5px 4px;margin:2px 0;border-left-width:2px;white-space:normal;overflow-x:visible;overflow-wrap:break-word}
+  .tw{overflow-x:visible}
+  td.mn{white-space:normal}
   .rf{font-size:5.8pt;line-height:1.24;column-gap:10px}
   .rf div{margin-bottom:1px;padding-left:7px;text-indent:-7px}
   .mnem,.alert,.clin{font-size:5.9pt;padding:2px 4px;margin:2px 0;border-left-width:2px}
@@ -182,13 +189,15 @@ td.fix-cell{background:#fff1f1!important;border-left:2.5px solid #b91c1c;-webkit
   .was{font-size:5.1pt}
   .rf .badge-new,.rf .badge-fix{font-size:4.2pt;padding:0.3px 2px;margin-left:2px}
 }
-@media (max-width:760px){
+@media screen and (max-width:760px){
   .g{grid-template-columns:repeat(6,1fr)}
   .c4,.c5,.c6,.c7,.c8,.c9,.c12{grid-column:span 6}
   .c3{grid-column:span 3} .rf,.rf.three{column-count:1}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
+</head>
+<body>
 
 <div class="wrap">
 
@@ -226,6 +235,7 @@ td.fix-cell{background:#fff1f1!important;border-left:2.5px solid #b91c1c;-webkit
         </tbody>
       </table></div>
       <p class="xs"><b>The ideal protein concept</b> — the modern basis of pig and poultry formulation: express every essential amino acid as a <b>percentage of lysine</b> (lysine = 100), so the diet contains amino acids in exactly the proportion the animal deposits, with no excess to be deaminated. Typical ideal pattern for the pig: <b>Lys 100 : Met+Cys 60 : Thr 65 : Trp 18</b>. Formulate on <b>digestible (ileal) amino acids</b>, not total.</p>
+      <p class="xs new-line"><span class="badge-new">★ NEWLY ADDED</span> <b>Maintenance vs production baselines:</b> <b>Equine</b> DE<sub>m</sub> = <b>1.4 + 0.03 × BW</b> Mcal/d (~33.3 kcal/kg; +25% light, +50% mod, +75–100% intense work); <b>Swine</b> ME<sub>m</sub> ≈ <b>106–110 kcal × W<sup>0.75</sup>/d</b> + lean/fat accretion &amp; milk; <b>Poultry</b> layer ME<sub>m</sub> ≈ <b>115–130 kcal × W<sup>0.75</sup>/d</b> + egg mass (~2 kcal/g egg). Maintenance protein covers endogenous N losses; production protein = tissue/egg AA accretion ÷ efficiency.</p>
     </div>
 
     <div class="b t c6">
@@ -241,6 +251,7 @@ td.fix-cell{background:#fff1f1!important;border-left:2.5px solid #b91c1c;-webkit
           <tr><td><b>Radioisotope dilution</b></td><td>Labelled nutrient traces turnover, pool size and true absorption</td></tr>
         </tbody>
       </table></div>
+      <p class="xs new-line"><span class="badge-new">★ NEWLY ADDED</span> <b>Mapping methods to functions:</b> <b>Growth / Meat</b> → AA dose–response + comparative slaughter; <b>Egg</b> → factorial (ME<sub>m</sub> + egg mass) + graded levels; <b>Reproduction</b> → gravid uterus / litter serial slaughter + N-balance; <b>Equine work</b> → O₂ consumption / heart-rate calorimetry + multiples of DE<sub>m</sub>.</p>
       <div class="alert"><b>The distinction to state clearly:</b> a <b>requirement</b> is the minimum that prevents deficiency and supports the defined performance; a <b>recommended allowance</b> is the requirement <b>plus a margin of safety</b> for stress, variation in feed composition, bioavailability and processing losses. NRC publishes requirements; BIS and commercial standards publish allowances.</div>
     </div>
 
@@ -251,7 +262,7 @@ td.fix-cell{background:#fff1f1!important;border-left:2.5px solid #b91c1c;-webkit
         <tbody>
           <tr class="fix-row"><td rowspan="2"><b>Compounded cattle feed</b> <span class="badge-fix">✎ FIXED</span><br><span class="xs">BIS IS:2052 <i>(Ruminant ref.)</i></span></td><td>Type I</td><td class="mn">22%</td><td class="mn">TDN 70%*</td><td>CF max <b>10%</b> · AIA max <b>2.5–3.0%</b> · Salt max <b>1%</b> · Moist. max 11% <span class="was">(Earlier: lumped CF 12%, AIA 4%, Salt 2%)</span></td></tr>
           <tr class="fix-row"><td>Type II</td><td class="mn">20%</td><td class="mn">TDN 65%*</td><td>CF max <b>12%</b> · AIA max <b>3.0–4.0%</b> · Salt max <b>1%</b> · (*TDN is ICAR benchmark)</td></tr>
-          <tr><td rowspan="3"><b>Broiler feed</b><br><span class="xs">BIS IS:1374-2007</span></td><td>Pre-starter (0–7 d)</td><td class="mn">23%</td><td class="mn">ME 3000 kcal/kg</td><td rowspan="3">Ca <b>1.0%</b> · Available P <b>0.45%</b> · Lysine 1.00–1.30% · Methionine 0.45–0.50%</td></tr>
+          <tr><td rowspan="3"><b>Broiler feed</b><br><span class="xs">BIS IS:1374-2007</span></td><td>Pre-starter (0–7 d)</td><td class="mn">23%</td><td class="mn">ME 3000 kcal/kg</td><td rowspan="3">Ca <b>1.0%</b> (Finisher <b>0.9%</b>) · Avail. P <b>0.45%</b> (Finisher <b>0.40%</b>) · Lysine 1.00–1.30% · Methionine 0.45–0.50%</td></tr>
           <tr><td>Starter (8–21 d)</td><td class="mn">22%</td><td class="mn">ME 3100 kcal/kg</td></tr>
           <tr><td>Finisher (22–42 d)</td><td class="mn">20%</td><td class="mn">ME 3200 kcal/kg</td></tr>
           <tr><td rowspan="3"><b>Layer feed</b> <span class="badge-fix">✎ FIXED</span><br><span class="xs">BIS IS:1374-2007 vs ICAR</span></td><td>Chick mash (0–8 wk)</td><td class="mn">20%</td><td class="mn">ME 2800</td><td>Ca 1.0% · Available P 0.45%</td></tr>
@@ -259,7 +270,7 @@ td.fix-cell{background:#fff1f1!important;border-left:2.5px solid #b91c1c;-webkit
           <tr class="fix-row"><td>Layer (Ph I 21–45 / Ph II 46–72 wk)</td><td class="mn">18% / 16%</td><td class="mn"><b>BIS:</b> 2600 / 2400<br><i>ICAR:</i> 2750 / 2700</td><td><b>BIS Ca: 3.0% / 3.5%</b> (<i>ICAR: 3.5–4.25%</i>) · Avail P 0.35–0.45% <span class="was">(Earlier: ICAR numbers labelled as BIS)</span></td></tr>
           <tr class="new-row"><td rowspan="3"><b>Swine feed</b> <span class="badge-new">★ NEWLY ADDED</span><br><span class="xs">BIS IS:7472</span></td><td>Starter / Creep (≤15 kg)</td><td class="mn">20%</td><td class="mn">ME 3360</td><td>CF max 5% · Ca 0.6% · Avail P 0.6% · Lys ~0.9–1.1%</td></tr>
           <tr class="new-row"><td>Growth meal (wean–35 kg)</td><td class="mn">18%</td><td class="mn">ME 3170</td><td>CF max 6% · Ca 0.6% · Avail P 0.4% · Lys ~0.75%</td></tr>
-          <tr class="new-row"><td>Finisher / Breeding (&gt;35 kg)</td><td class="mn">16%</td><td class="mn">ME 3170</td><td>CF max 8% · Ca 0.6% · Avail P 0.5% · Moisture max 10% · AIA max 4%</td></tr>
+          <tr class="fix-row"><td>Finisher / Breeding (&gt;35 kg) <span class="badge-fix">✎ FIXED</span></td><td class="mn">16%</td><td class="mn">ME 3170</td><td>CF max 8% · Ca 0.6% · Avail P 0.5% <i>(higher for breeding sows)</i> · <b>Moisture max 11%</b> <span class="was">(Earlier: 10%)</span> · AIA max 4%</td></tr>
         </tbody>
       </table></div>
       <p class="xs"><b>Calorie : protein ratio</b> (kcal ME per kg ÷ % CP) — broiler starter ≈ <span class="num-hl">130–140</span>, broiler finisher ≈ <span class="num-hl">150–160</span>, layer ≈ <span class="num-hl">150–170</span>. <b>Birds eat to satisfy their energy requirement</b>: if the ratio widens (energy too high relative to protein) the bird stops eating before it has taken in enough protein and becomes fat with poor growth or small eggs; if it narrows, expensive protein is burnt as energy. <b>Always change protein and energy together.</b></p>
@@ -463,10 +474,10 @@ td.fix-cell{background:#fff1f1!important;border-left:2.5px solid #b91c1c;-webkit
         <tbody>
           <tr><td><b>Pig</b></td><td>Simple monogastric omnivore</td><td class="mn">14–22%</td><td>ME 3000–3300 kcal/kg; FCR 2.5–3.5</td><td><b>Lysine</b> first limiting; iron injection on day 3; parakeratosis from Zn/Ca imbalance</td></tr>
           <tr><td><b>Horse</b></td><td>Hind-gut fermenter (caecum &amp; colon)</td><td class="mn">10–18%</td><td>DM 1.5–3% BW; roughage minimum <b>1% BW</b></td><td>Small stomach, no gall bladder, cannot vomit; <b>monensin is fatal</b></td></tr>
-          <tr><td><b>Broiler</b></td><td>Avian, gizzard, rapid passage</td><td class="mn">20–23%</td><td>ME 2800–3200; FCR 1.5–1.7</td><td><b>Methionine</b> first limiting; needs <b>Vitamin D₃</b>, not D₂</td></tr>
-          <tr><td><b>Layer</b></td><td>Avian</td><td class="mn">18%</td><td>110–120 g feed/day</td><td><b>Ca 3.5–4%</b>, coarse particulate limestone fed in the evening</td></tr>
+          <tr class="fix-row"><td><b>Broiler</b> <span class="badge-fix">✎ FIXED</span></td><td>Avian, gizzard, rapid passage</td><td class="mn">20–23%</td><td><b>ME 3000–3200</b>; FCR 1.5–1.7 <span class="was">(Earlier: 2800–3200)</span></td><td><b>Methionine</b> first limiting; needs <b>Vitamin D₃</b>, not D₂</td></tr>
+          <tr class="fix-row"><td><b>Layer</b></td><td>Avian</td><td class="mn">16–18%</td><td>110–120 g feed/day</td><td><b>Ca 3.0–3.5% (BIS) / 3.5–4.25% (ICAR)</b>, coarse particulate limestone in evening</td></tr>
           <tr><td><b>Duck</b></td><td>Avian, waterfowl</td><td class="mn">20–22%</td><td>Wet mash; good scavenger</td><td><b>High niacin (~55 mg/kg)</b></td></tr>
-          <tr><td><b>Quail</b></td><td>Avian</td><td class="mn">27%</td><td>Tiny particle size</td><td><b>Highest CP requirement</b> of domestic birds</td></tr>
+          <tr class="fix-row"><td><b>Quail</b> <span class="badge-fix">✎ FIXED</span></td><td>Avian</td><td class="mn">24–27%</td><td>Tiny particle size</td><td><b>Highest CP among small egg/meat birds</b> (Turkey is highest overall at 28%) <span class="was">(Earlier: contradicted Turkey 28%)</span></td></tr>
           <tr><td><b>Turkey</b></td><td>Avian</td><td class="mn">28%</td><td>Poults prone to starve-out</td><td>Very high early protein &amp; lysine</td></tr>
           <tr><td><b>Rabbit</b></td><td>Hind-gut fermenter</td><td class="mn">16–18%</td><td>Needs <b>CF 12–16%</b></td><td><b>Caecotrophy</b> — eats its soft night faeces</td></tr>
           <tr><td><b>Guinea pig</b></td><td>Hind-gut fermenter</td><td class="mn">18–20%</td><td>High fibre</td><td><b>Dietary Vitamin C essential</b></td></tr>
@@ -501,7 +512,7 @@ td.fix-cell{background:#fff1f1!important;border-left:2.5px solid #b91c1c;-webkit
         <div><span class="q">Broiler pre-starter / starter CP &amp; ME</span> — <span class="ans">23% (3000) / 22% (3100 kcal/kg)</span></div>
         <div><span class="q">Broiler finisher CP &amp; ME</span> — <span class="ans">20% (3200 kcal/kg)</span></div>
         <div><span class="q">Broiler FCR &amp; market weight</span> — <span class="ans">1.5–1.7; 1.8–2.2 kg at 5–6 wk</span></div>
-        <div><span class="q">Layer mash CP &amp; Ca</span> — <span class="ans">18% CP (Ph I), 3.5–4.25% Ca</span></div>
+        <div><span class="q">Layer mash CP &amp; Ca (ICAR)</span> — <span class="ans">18% CP (Ph I), 3.5–4.25% Ca</span></div>
         <div><span class="q">Layer daily feed intake</span> — <span class="ans">110–120 g</span></div>
         <div><span class="q">Calcium in one egg shell</span> — <span class="ans">~2 g</span></div>
         <div><span class="q">Why coarse limestone</span> — <span class="ans">Slow night release for shell calcification</span></div>
@@ -534,6 +545,8 @@ td.fix-cell{background:#fff1f1!important;border-left:2.5px solid #b91c1c;-webkit
         <div><span class="q">Elephant green fodder/day</span> — <span class="ans">150–200 kg</span></div>
         <div><span class="q">Commonest zoo nutritional disorder</span> — <span class="ans">Obesity</span></div>
         <div><span class="q">Enzyme freeing phytate P</span> — <span class="ans">Phytase</span></div>
+        <div class="new-line"><span class="q">Equine maintenance DE<sub>m</sub> <span class="badge-new">★ NEWLY ADDED</span></span> — <span class="ans">1.4 + 0.03 × BW Mcal/d (~33.3 kcal/kg)</span></div>
+        <div class="new-line"><span class="q">Swine maintenance ME<sub>m</sub> <span class="badge-new">★ NEWLY ADDED</span></span> — <span class="ans">~106–110 kcal × W<sup>0.75</sup>/day</span></div>
       </div>
     </div>
 
@@ -551,11 +564,12 @@ td.fix-cell{background:#fff1f1!important;border-left:2.5px solid #b91c1c;-webkit
       <div class="tw"><table>
         <thead><tr><th>Diet / Species</th><th>Maize / Cereal</th><th>Protein Meals (SBM / GNC / Fish)</th><th>Bran / DORB / Forage</th><th>Minerals, Vitamins &amp; Additives</th></tr></thead>
         <tbody>
-          <tr><td><b>Broiler Starter</b> (22% CP, 3100 ME)</td><td class="mn">Maize 55 kg + Veg oil 3 kg</td><td class="mn">SBM 28 kg + GNC 6 kg + Fish meal 5 kg</td><td class="mn">—</td><td>DCP 1.2 kg + Limestone 1.0 kg + Salt 0.3 kg + Lys/Met + Premix + Coccidiostat</td></tr>
+          <tr><td><b>Broiler Starter</b> (22% CP, 3100 ME)</td><td class="mn">Maize 55 kg + Veg oil 4 kg</td><td class="mn">SBM 28 kg + GNC 5 kg + Fish meal 5 kg</td><td class="mn">—</td><td>DCP 1.2 kg + Limestone 1.0 kg + Salt 0.3 kg + Lys/Met + Premix + Coccidiostat (0.5 kg)</td></tr>
           <tr><td><b>Layer Phase I</b> (18% CP, 2650 ME)</td><td class="mn">Maize 50 kg</td><td class="mn">SBM 18 kg + GNC 6 kg + Fish meal 4 kg</td><td class="mn">DORB / Wheat bran 12 kg</td><td><b>Shell grit / Limestone 7.5–8 kg</b> + DCP 1.2 kg + Salt 0.3 kg + Vit/TM + Phytase</td></tr>
           <tr><td><b>Growing Pig</b> (20–50 kg, 18% CP)</td><td class="mn">Maize 58 kg</td><td class="mn">SBM 16 kg + GNC 6 kg + Fish meal 4 kg</td><td class="mn">Wheat bran / DORB 14 kg</td><td>DCP 1.0 kg + Limestone 0.5 kg + Salt 0.4 kg + Vit/TM premix + Lysine</td></tr>
           <tr><td><b>Working Horse</b> (450 kg, daily)</td><td class="mn">Crushed oats 3 kg + Barley 1 kg</td><td class="mn">Bengal gram / Linseed 0.5 kg</td><td class="mn">Clean grass/lucerne hay <b>6–7 kg</b> + Wheat bran 0.5 kg</td><td>Mineral mix 40 g + Salt block 30 g + Clean water <i>ad lib</i> (before feeding)</td></tr>
-          <tr><td><b>Rabbit / Lab Rat Chow</b> (18–20% CP)</td><td class="mn">Maize / Wheat 35–40 kg</td><td class="mn">SBM 18–20 kg + Skim milk/Fish 4 kg</td><td class="mn">Lucerne meal (rabbit 25 kg) + Wheat bran 15–20 kg</td><td>DCP 1.0 kg + Salt 0.5 kg + Over-fortified Vit/TM premix (if autoclaved); pelleted</td></tr>
+          <tr class="fix-row"><td><b>Rabbit Grower Pellet</b> <span class="badge-fix">✎ FIXED</span><br>(18% CP, ~13% CF, 2500 ME)</td><td class="mn">Maize / Barley 32 kg</td><td class="mn">SBM / GNC 16 kg <i>(plant-only)</i></td><td class="mn"><b>Lucerne meal 30 kg</b> + Wheat bran 20 kg</td><td>DCP 1.0 kg + Limestone 0.5 kg + Salt 0.5 kg + Vit/TM premix; pelleted 3–5 mm <span class="was">(Earlier: merged w/ Rat)</span></td></tr>
+          <tr class="fix-row"><td><b>Lab Rat / Mouse Chow</b> <span class="badge-fix">✎ FIXED</span><br>(20% CP, ~4–5% CF, 3050 ME)</td><td class="mn">Maize / Wheat 54 kg + Veg oil 3.5 kg</td><td class="mn">SBM 22 kg + Skim milk/Fish 6 kg</td><td class="mn">Wheat bran 12 kg</td><td>DCP 1.5 kg + Salt 0.5 kg + Over-fortified Vit/TM 0.5 kg <i>(Guinea pig: 25% lucerne + Vit C 200–400 mg/kg)</i></td></tr>
         </tbody>
       </table></div>
     </div>
@@ -581,3 +595,5 @@ td.fix-cell{background:#fff1f1!important;border-left:2.5px solid #b91c1c;-webkit
 </section>
 
 </div>
+</body>
+</html>

@@ -8080,10 +8080,44 @@
   border-radius: var(--r-sm);
 }
 
+.rs-card__body span.new-line,
+.rs-card__body span.fix-line {
+  padding: 1px 5px;
+  border-left-width: 2px;
+}
+
 .rs-card__body tr.new-row td { background: rgba(11, 110, 79, .08); }
 .rs-card__body tr.fix-row td,
 .rs-card__body td.fix-cell { background: rgba(185, 28, 28, .07); }
-.rs-card__body .was { color: var(--danger); font-size: 0.78rem; font-weight: 600; }
+.rs-card__body .was,
+.rs-flashcard__a .was { color: var(--danger); font-size: 0.78rem; font-weight: 600; }
+
+:root[data-theme="dark"] .rs-card__body .badge-new,
+:root[data-theme="dark"] .rs-card__head .badge-new,
+:root[data-theme="dark"] .rs-flashcard__top .badge-new {
+  background: #0d3327;
+  color: #5fe3b6;
+  border-color: #26a67e;
+}
+
+:root[data-theme="dark"] .rs-card__body .badge-fix,
+:root[data-theme="dark"] .rs-card__head .badge-fix,
+:root[data-theme="dark"] .rs-flashcard__top .badge-fix {
+  background: #3c1618;
+  color: #ff8a80;
+  border-color: #e05252;
+}
+
+:root[data-theme="dark"] .rs-card__body .new-line,
+:root[data-theme="dark"] .rs-card__body tr.new-row td {
+  background: rgba(38, 166, 126, .16);
+}
+
+:root[data-theme="dark"] .rs-card__body .fix-line,
+:root[data-theme="dark"] .rs-card__body tr.fix-row td,
+:root[data-theme="dark"] .rs-card__body td.fix-cell {
+  background: rgba(224, 82, 82, .16);
+}
 
 /* Active Recall Blur */
 .is-recall .rs-card:not(.is-card-peeking) .rs-card__body b:not(.is-peeked),
