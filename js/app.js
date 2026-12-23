@@ -1687,7 +1687,7 @@ var app = (function () {
 
             '<div id="topic-highlights-container">' + renderHighlights(t.id) + '</div>' +
 
-            (t.stream === "theory" ? '<div class="lesson-study-visual" data-topic="' + esc(t.id) + '"></div>' : '') +
+            '<div class="lesson-study-visual" data-topic="' + esc(t.id) + '"></div>' +
 
             body +
 
@@ -1705,7 +1705,7 @@ var app = (function () {
     wireTopicActions(t);
     var visualSlot = el(".lesson-study-visual");
     if (visualSlot && retainedVisual) visualSlot.appendChild(retainedVisual);
-    else if (window.mountStudyVisual) window.mountStudyVisual(visualSlot, t.id);
+    else if (!window.mountNutritionReview?.(visualSlot, t.id) && window.mountStudyVisual) window.mountStudyVisual(visualSlot, t.id);
     var cur = el(".rail__item.is-current");
     if (cur && cur.scrollIntoView) cur.scrollIntoView({ block: "nearest" });
   }
@@ -2756,10 +2756,10 @@ var app = (function () {
       file: "revision-pdf/Animal-Nutrition-Unit-1-Rapid-Revision.pdf",
       filename: "Animal-Nutrition-Unit-1-Rapid-Revision.pdf",
       sheets: 7,
-      pages: 7,
+      pages: 18,
       topics: 25,
       passTime: "35 min pass",
-      sizeLabel: "1.17 MB",
+      sizeLabel: "1.41 MB",
       summary: "All 25 syllabus topics verified across seven working sheets — proximate & Van Soest analysis, nutrients & metabolism, mineral/vitamin requirements, calorimetry, energy/protein systems, feed industry, conservation & additives.",
       sheetList: [
         "01 · Foundations, Indian/global pioneers, body vs plant, terms & proximate/detergent analysis",
@@ -2782,10 +2782,10 @@ var app = (function () {
       file: "revision-pdf/Animal-Nutrition-Unit-2-Rapid-Revision.pdf",
       filename: "Animal-Nutrition-Unit-2-Rapid-Revision.pdf",
       sheets: 4,
-      pages: 4,
+      pages: 9,
       topics: 9,
       passTime: "20 min pass",
-      sizeLabel: "757 KB",
+      sizeLabel: "878 KB",
       summary: "All 9 syllabus topics on four working sheets — scientific feeding, feeding experiments, digestion & metabolism trials, digestibility calculations, feeding standards (incl. uses, Kellner/Armsby) & balanced rations.",
       sheetList: [
         "01 · Scientific feeding, feeding experiments & comparative slaughter",
@@ -2805,10 +2805,10 @@ var app = (function () {
       file: "revision-pdf/Animal-Nutrition-Unit-3-Rapid-Revision.pdf",
       filename: "Animal-Nutrition-Unit-3-Rapid-Revision.pdf",
       sheets: 5,
-      pages: 5,
+      pages: 10,
       topics: 17,
       passTime: "25 min pass",
-      sizeLabel: "847 KB",
+      sizeLabel: "972 KB",
       summary: "All 17 syllabus topics on five working sheets — factorial & production requirement methods, cattle/buffalo/sheep/goat ration formulation across phases, bypass nutrients, NPN & metabolic disorders.",
       sheetList: [
         "01 · Nutrient requirements — maintenance, growth, gestation, milk, wool & draft",
@@ -2829,10 +2829,10 @@ var app = (function () {
       file: "revision-pdf/Animal-Nutrition-Unit-4-Rapid-Revision.pdf",
       filename: "Animal-Nutrition-Unit-4-Rapid-Revision.pdf",
       sheets: 6,
-      pages: 6,
+      pages: 12,
       topics: 17,
       passTime: "30 min pass",
-      sizeLabel: "927 KB",
+      sizeLabel: "1.02 MB",
       summary: "All 17 syllabus topics across six working sheets — BIS/ICAR standards (incl. swine IS:7472), swine, equine (w/ DE), broilers/layers/breeders, ducks/quails/turkeys, lab animals, rabbits, dogs, cats, zoo wildlife, worked rations & disorders.",
       sheetList: [
         "01 · Non-ruminant principles, requirement methods & BIS/ICAR standards",
