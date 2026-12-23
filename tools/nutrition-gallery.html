@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Animal Nutrition • Visual index</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#edf4f6;color:#142f47;font:16px/1.5 system-ui,sans-serif}
+header,main{width:min(1360px,94%);margin:auto}header{padding:2rem 0 1rem}
+h1{margin:0;font-size:clamp(1.6rem,4vw,2.6rem)}p{max-width:70ch;margin:.5rem 0 1rem}
+input,select{padding:.75rem;border:1px solid #8aadb6;border-radius:9px;color:inherit;background:white;font:inherit;max-width:100%;margin:.3rem 0}
+input{width:420px}output{margin-left:10px}
+main{display:grid;gap:22px;grid-template-columns:repeat(auto-fill,minmax(min(308px,100%),1fr));padding-bottom:3rem}
+article{align-self:start;border-radius:16px;background:#fff;overflow:hidden;box-shadow:0 4px 14px #16364c15}
+svg{display:block;width:100%;height:auto}a{color:#095691;font-weight:700}article a{display:block;padding:.9rem 1rem}
+details{padding:0 1rem .9rem}summary{cursor:pointer;font-weight:600;color:#006b60}
+</style></head>
+<body>
+<header><h1>Animal Nutrition · Visual index</h1>
+<p>Draft revision plates for 68 theory topics and 29 practicals. Open a lesson and choose “Start 90-second review” to see the guided version. Use the original notes for full tables and approved laboratory procedures.</p>
+<input type="search" aria-label="Find a lesson" placeholder="Find a lesson, concept or ID"><select aria-label="Stream"><option value="">All lessons</option><option value="u">Theory</option><option value="p">Practical</option></select>
+<output aria-live="polite"></output></header>
+<main></main>
+<script src="../data/data-syllabus.JS"></script><script src="../data/nutrition-stories.js"></script><script src="../js/nutrition-plates.js"></script>
+<script>
+const grid=document.querySelector('main'),search=document.querySelector('input'),select=document.querySelector('select');
+for(const [id,topic] of Object.entries(syllabus.topicById)){
+ const s=nutritionStories[id],card=document.createElement('article');
+ card.dataset.key=[id,topic.title,s.question,s.cases.flat().join(' '),s.apply,s.answer].join(' ').toLowerCase();
+ card.innerHTML=nutritionPlates.portrait(s)+'<a href="../index.html#/topic/'+id+'">Open lesson · '+id+' →</a><details><summary>Try a change</summary><p></p></details>';
+ card.querySelector('svg').setAttribute('aria-label',[topic.title,...s.cases.flat(),s.apply,s.answer].join('. '));
+ card.querySelector('p').textContent=s.change.label+'. '+s.change.result;
+ grid.append(card);
+}
+function filter(){
+ const term=search.value.toLowerCase().trim();let count=0;
+ for(const card of grid.children){
+  card.hidden=!card.dataset.key.startsWith(select.value)||!card.dataset.key.includes(term);
+  if(!card.hidden)count++;
+ }
+ document.querySelector('output').textContent=count+' lessons';
+}
+search.oninput=select.onchange=filter;filter();
+</script></body></html>

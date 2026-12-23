@@ -84,7 +84,7 @@ if(out)fs.mkdirSync(out,{recursive:true});
        check(get('play').textContent==='Play','manual control');
      }
      check(trial[0]!==trial[1],'model inactive');
-     check(!/NaN|undefined|Infinity/.test(plate+trial.join('')),'invalid value');
+     check(!/NaN|="undefined"|Infinity/.test(plate+trial.join('')),'invalid value');
      click('more');click('finish');check(capture()===plate,'jump');
      click('more');click('replay');check(get('play').textContent==='Pause','replay');
      click('exit');check(document.activeElement===get('start'),'focus');

@@ -11,7 +11,7 @@
   const escape=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;');
   const art=window.nutritionPlates;
   const defaults=story=>settings[story.art]||[story.change.label,0,1,0,1];
-  function download(story,value,link) {
+  function download(story,link) {
     const img=new Image();
     img.onload=()=>{
       const canvas=document.createElement('canvas');
@@ -22,7 +22,7 @@
       a.href=canvas.toDataURL();a.click();
     };
     img.onerror=()=>{link.textContent='Could not save. Retry';};
-    img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(art.portrait(story,value));
+    img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(art.portrait(story));
   }
   function mount(slot,id) {
     const story=window.nutritionStories?.[id];
@@ -38,7 +38,7 @@
       <div><small>Visual review · Draft</small><strong>${escape(question)}</strong></div>
       ${button('start','▶ Start 90-second review')}</div>
       <div class="nr-player" hidden>
-        <header><strong></strong><output></output></header><progress max="90" aria-label="Elapsed time"></progress>
+        <header><strong></strong><output></output>${button('expand','Full screen')}</header><progress max="90" aria-label="Elapsed time"></progress>
         <div class="nr-art"></div>
         <div class="nr-copy" aria-live="polite"></div>
         <label class="nr-adjust" hidden><span>${escape(label)} <output></output></span>
@@ -53,7 +53,7 @@
       </div><div class="nr-original"></div>`;
     const $=q=>root.querySelector(q), btn=a=>$('[data-nr="'+a+'"]');
     const player=$('.nr-player'),entry=$('.nr-entry'),panel=$('.nr-more'),input=$('input'),picture=$('.nr-art');
-    let t=0,stage=-1,frame,last,playing=false,value=initial,custom=false,origin,observer,removed;
+    let t=0,stage=-1,second=-1,frame,last,playing=false,value=initial,custom=false,origin,observer,removed;
     function status(){
       btn('play').textContent=playing?'Pause':t>=90?'Replay':'Play';
       btn('back').disabled=stage===0;
@@ -63,6 +63,7 @@
     function run(on){
       cancelAnimationFrame(frame);
       playing=on;
+      player.classList.toggle('nr-running',on);
       if(on){
         last=performance.now();
         frame=requestAnimationFrame(tick);
@@ -86,7 +87,7 @@
         calf:'Starter enters the rumen. Microbes ferment it there, while suckled milk normally takes the bypass route.'
       }[story.art];
       const notes=[question,a[1],b[1],bridge||c[1],benchmark?c[1]:story.change.result,apply,recall,answer];
-      const title=[story.title,a[0],b[0],bridge?story.title:c[0],benchmark?c[0]:'What changes?', 'In practice','Pause to think',story.title][stage];
+      const title=[story.title,a[0],b[0],bridge?story.title:c[0],benchmark?c[0]:'Effect', 'In practice','Pause to think',story.title][stage];
       const message=custom?modelText(story,value):notes[stage];
       $('header strong').textContent=custom?'Explore':stages[stage];
       input.value=value;input.checked=!!value;
@@ -94,7 +95,7 @@
       $('.nr-adjust output').textContent=max===1?'':value;
       const plate=stage===7&&!custom;
       picture.classList.toggle('nr-plate',plate);
-      picture.innerHTML=plate?art.portrait(story,value):art.svg(art.diagram(story,step,value));
+      picture.innerHTML=plate?art.portrait(story):art.svg(art.diagram(story,step,value));
       picture.firstChild.setAttribute('aria-label',plate?[story.title,...cases.flat(),apply,answer].join('. '):story.title+'. '+message);
       $('.nr-copy').hidden=plate;
       $('.nr-copy').innerHTML='<strong>'+escape(title)+'</strong> '+escape(message);
@@ -102,8 +103,11 @@
     }
     function seek(time,force=false){
       t=Math.max(0,Math.min(90,time));
-      $('progress').value=t;
-      $('header output').textContent=Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0')+' / 1:30';
+      if(second!==Math.floor(t)){
+        second=Math.floor(t);
+        $('progress').value=second;
+        $('header output').textContent=Math.floor(second/60)+':'+String(second%60).padStart(2,'0')+' / 1:30';
+      }
       const next=stops.filter(v=>v<=t).length-1;
       if(next!==stage||force){
         stage=next; custom=false;
@@ -113,7 +117,57 @@
       }
       if(t>=90)run(false);
     }
+    // Keep a single player and clock. Browsers without native full screen
+    // use the same layout with a fixed viewport instead.
+    const expand=btn('expand');
+    let expanded=false;
+    function setExpanded(on){
+      expanded=on;
+      player.classList.toggle('nr-expanded',on);
+      expand.setAttribute('aria-pressed',String(on));
+      expand.textContent=on?'Exit full screen':'Full screen';
+      player.scrollTop=0;
+    }
+    function collapse(){
+      if(!expanded)return;
+      setExpanded(false);
+      if(document.fullscreenElement===player)document.exitFullscreen().catch(()=>{});
+    }
+    function toggleSize(){
+      if(expanded){
+        collapse();
+        reveal();
+      }else{
+        setExpanded(true);
+        if(document.fullscreenEnabled&&player.requestFullscreen){
+          // If the browser refuses the request the viewport layout remains usable.
+          player.requestFullscreen().catch(()=>{});
+        }
+      }
+      expand.focus({preventScroll:true});
+    }
+    function sizeChanged(){
+      if(document.fullscreenElement===player){
+        if(!expanded)document.exitFullscreen().catch(()=>{});
+      }else if(expanded){
+        setExpanded(false);
+        if(root.isConnected)reveal();
+      }
+    }
+    function sizeKeys(event){
+      if(!expanded)return;
+      if(event.key==='Escape'){
+        event.preventDefault();
+        toggleSize();
+      }else if(event.key==='Tab'){
+        const controls=[...player.querySelectorAll('button:enabled,input')].filter(el=>el.getClientRects().length);
+        const first=controls[0],end=controls.at(-1);
+        if(event.shiftKey&&document.activeElement===first){event.preventDefault();end.focus();}
+        else if(!event.shiftKey&&document.activeElement===end){event.preventDefault();first.focus();}
+      }
+    }
     function reveal(){
+      if(expanded){player.scrollTop=0;return;}
       const bar=document.querySelector('.topbar');
       const y=player.getBoundingClientRect().top+scrollY-(bar?.offsetHeight||0)-6;
       window.scrollTo({top:y,behavior:'instant'});
@@ -121,6 +175,9 @@
     function hidden(){if(document.hidden)run(false);}
     function dispose(){
       run(false);observer?.disconnect();removed?.disconnect();
+      document.removeEventListener('fullscreenchange',sizeChanged);
+      document.removeEventListener('keydown',sizeKeys);
+      collapse();
       document.removeEventListener('visibilitychange',hidden);
     }
     function open(){
@@ -129,6 +186,8 @@
       seek(0,true);run(!reduced.matches);
       btn('play').focus({preventScroll:true});reveal();
       document.addEventListener('visibilitychange',hidden);
+      document.addEventListener('fullscreenchange',sizeChanged);
+      document.addEventListener('keydown',sizeKeys);
       observer=new IntersectionObserver(([e])=>{if(!e.isIntersecting||e.intersectionRatio<.18)run(false);},{threshold:[0,.18]});
       observer.observe(picture);
       removed=new MutationObserver(()=>{if(!root.isConnected)dispose();});
@@ -138,6 +197,7 @@
       const act=e.target.closest('[data-nr]')?.dataset.nr;
       if(!act)return;
       if(act==='start'){open();return;}
+      if(act==='expand'){toggleSize();return;}
       if(act==='exit'){
         dispose();entry.hidden=false;player.hidden=true;
         btn('start').focus({preventScroll:true});
@@ -148,7 +208,7 @@
         if(!panel.hidden){run(false);panel.scrollIntoView({block:'nearest',behavior:'instant'});}
         status();return;
       }
-      if(act==='save'){run(false);download(story,value,btn('save'));return;}
+      if(act==='save'){run(false);download(story,btn('save'));return;}
       panel.hidden=true;
       if(act==='explore'){run(false);seek(48,true);input.focus({preventScroll:true});}
       else if(act==='play'&&t<90){
@@ -163,7 +223,6 @@
     });
     input.addEventListener('input',()=>{
       run(false);custom=true;value=max===1?Number(input.checked):input.valueAsNumber;
-      stage=4;t=48;$('progress').value=t;$('header output').textContent='0:48 / 1:30';
       paint();
     });
     window.mountStudyVisual?.($('.nr-original'),id);
@@ -174,6 +233,7 @@
     if(story.art==='energy')return '65 − '+v+' = '+(65-v)+' net units. Earlier losses stay fixed.';
     if(story.art==='square')return v<8||v>36?'Choose a target from 8% to 36%.':'Use '+(36-v)+' low and '+(v-8)+' high parts by dry weight. Check the rest of the ration.';
     if(!settings[story.art])return v?story.change.result:story.cases[2][1];
+    if(story.art==='tare'&&!v)return 'With the dish removed from both masses, 15 g of dry residue remains from 50 g of fresh feed.';
     return story.cases[v?2:1][1];
   }
   window.mountNutritionReview=(slot,id)=>{

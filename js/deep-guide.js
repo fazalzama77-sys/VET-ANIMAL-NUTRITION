@@ -62,6 +62,11 @@
         deepGuide.style.left = `${left}px`;
         deepGuide.style.top = `${top}px`;
         deepGuide.dataset.pointer = pointer;
+        // Keep the original tip available without blocking a lesson review.
+        const start = document.querySelector('.nr-entry [data-nr="start"]')?.getBoundingClientRect();
+        const overlap = start && start.bottom > top && start.top < top + expectedHeight &&
+            start.right > left && start.left < left + width;
+        deepGuide.style.visibility = overlap || rect.bottom < 0 ? 'hidden' : '';
     };
 
     const dismissDeepGuide = (remember = true) => {
