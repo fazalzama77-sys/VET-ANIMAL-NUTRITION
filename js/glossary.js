@@ -1076,9 +1076,19 @@ const glossary = {
             el.innerHTML = `
                 <div class="glossary-floating-tooltip__head">
                     <span class="glossary-floating-tooltip__term" id="gtt-term-title"></span>
+                    <button type="button" class="glossary-mark-term" hidden>Highlight</button>
                 </div>
                 <div class="glossary-floating-tooltip__def" id="gtt-term-def"></div>
             `;
+            const markButton = el.querySelector('.glossary-mark-term');
+            markButton.addEventListener('mousedown', e => e.preventDefault());
+            markButton.addEventListener('click', () => {
+                const term = this._activeTermEl;
+                if (!term || !term.isConnected) return;
+                // Use the same selection logic as a drag, including repeated occurrences.
+                window.getSelection().selectAllChildren(term);
+                this.hideTooltip(true);
+            });
             el.addEventListener('mouseenter', () => {
                 if (this._hideTimer) {
                     clearTimeout(this._hideTimer);
@@ -1096,6 +1106,9 @@ const glossary = {
 
     showTooltip(termSpan) {
         if (!termSpan || typeof document === 'undefined') return;
+        // The selection toolbar owns the definition while text is selected.
+        const selection = window.getSelection();
+        if (selection && !selection.isCollapsed) return;
         if (this._hideTimer) {
             clearTimeout(this._hideTimer);
             this._hideTimer = null;
@@ -1107,6 +1120,9 @@ const glossary = {
 
         const termText = termSpan.textContent || '';
         const defText = termSpan.dataset.def || this.define(termText) || '';
+        tip.querySelector('.glossary-mark-term').hidden =
+            !termSpan.closest('.lesson__main') || !!termSpan.closest('.block--hl') ||
+            !document.getElementById('hl-popup');
 
         const termTitleEl = tip.querySelector('#gtt-term-title');
         const defEl = tip.querySelector('#gtt-term-def');
@@ -1234,7 +1250,15 @@ const glossary = {
                 span.addEventListener('mouseleave', () => this.hideTooltip());
                 span.addEventListener('focus', () => this.showTooltip(span));
                 span.addEventListener('blur', () => this.hideTooltip());
-                span.addEventListener('touchstart', () => this.showTooltip(span), { passive: true });
+                // Wait for a tap so a long press can start native text selection.
+                span.addEventListener('click', () => this.showTooltip(span));
+                span.addEventListener('keydown', (e) => {
+                    if (e.key === 'Escape') this.hideTooltip(true);
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        this.showTooltip(span);
+                    }
+                });
 
                 // Double-click to pronounce aloud via SpeechSynthesis
                 span.addEventListener('dblclick', (e) => {
@@ -1274,7 +1298,8 @@ const glossary = {
 
     define(term) {
         if (!this._lookup) this._buildIndex();
-        return this._lookup[term.toLowerCase()] || null;
+        const key = term.toLowerCase();
+        return Object.prototype.hasOwnProperty.call(this._lookup, key) ? this._lookup[key] : null;
     }
 };
 

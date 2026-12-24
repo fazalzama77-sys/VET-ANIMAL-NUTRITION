@@ -1901,7 +1901,9 @@ var app = (function () {
       mark.setAttribute("data-hl-color", color);
       mark.setAttribute("data-hl-text", key);
       mark.setAttribute("data-hl-occ", String(matches[occ] ? occ : 0));
-      mark.title = "Highlighted in " + color + " — click to remove";
+      if (!mid.parentNode.closest(".gloss-term")) {
+        mark.title = "Highlighted in " + color + " — click to remove";
+      }
       mid.parentNode.replaceChild(mark, mid);
       mark.appendChild(mid);
     }
@@ -2027,6 +2029,7 @@ var app = (function () {
      FLOATING HIGHLIGHT SELECTION TOOLBAR
      ============================================================ */
   function teardownHighlightPopup() {
+    if (window.glossary) window.glossary.hideTooltip(true);
     var old = document.getElementById("hl-popup");
     if (old) {
       if (old._selListener) document.removeEventListener("selectionchange", old._selListener);
@@ -2047,6 +2050,7 @@ var app = (function () {
     popup.className = "hl-popup hl-popup-selection";
     popup.style.display = "none";
     popup.innerHTML =
+      '<div class="hl-popup-actions">' +
       '<span class="hl-popup-label">' + icon("pen") + ' Mark:</span>' +
       store.VALID_HL_COLORS.map(function (c) {
         return '<button class="hl-popup-btn hl-' + c + '" data-color="' + c + '" title="Highlight ' + c + '"></button>';
@@ -2055,9 +2059,12 @@ var app = (function () {
       '<button class="hl-popup-action hl-note-action" title="Add note with selected text">' +
         icon("note") + ' Note' +
       '</button>' +
-      '<button class="hl-popup-action hl-close-action" title="Close" aria-label="Close">&times;</button>';
+      '<button class="hl-popup-action hl-close-action" title="Close" aria-label="Close">&times;</button>' +
+      '</div>' +
+      '<div class="hl-popup-definition" hidden><strong></strong><span></span></div>';
 
     document.body.appendChild(popup);
+    var definition = popup.querySelector(".hl-popup-definition");
 
     function hide() {
       popup.style.display = "none";
@@ -2068,6 +2075,7 @@ var app = (function () {
       if (!range || popup.style.display === "none") return;
       var rects = Array.from(range.getClientRects()).filter(function (r) { return r.width || r.height; });
       var anchor = rects[rects.length - 1] || range.getBoundingClientRect();
+      var first = rects[0] || anchor;
       if (!anchor || (!anchor.width && !anchor.height)) return;
 
       popup.style.visibility = "hidden";
@@ -2083,7 +2091,7 @@ var app = (function () {
 
       var top = anchor.bottom + gap;
       if (top + h > window.innerHeight - edge) {
-        top = anchor.top - h - gap;
+        top = first.top - h - gap;
       }
       top = Math.max(edge, Math.min(window.innerHeight - h - edge, top));
 
@@ -2103,6 +2111,24 @@ var app = (function () {
         if (!panel.contains(range.commonAncestorContainer)) { hide(); return; }
         var visual = panel.querySelector(".lesson-study-visual");
         if (visual && range.intersectsNode(visual)) { hide(); return; }
+        // A single selection owns both the definition and the colour controls.
+        var term = text.replace(/\s+/g, " ").replace(/[.,;:!?]+$/, "");
+        var meaning = window.glossary && window.glossary.define(term);
+        // Native word selection can pick only one word of a multi-word entry.
+        if (!meaning && window.glossary) {
+          var node = range.commonAncestorContainer;
+          var parent = node.nodeType === Node.TEXT_NODE ? node.parentElement : node;
+          var entry = parent.closest(".gloss-term");
+          if (entry) {
+            term = entry.textContent;
+            meaning = entry.dataset.def;
+          }
+        }
+        if (window.glossary) window.glossary.hideTooltip(true);
+        definition.hidden = !meaning;
+        popup.classList.toggle("has-definition", !!meaning);
+        definition.querySelector("strong").textContent = meaning ? term : "";
+        definition.querySelector("span").textContent = meaning || "";
         popup.style.display = "flex";
         popup.dataset.text = text;
         popup._range = range.cloneRange();
@@ -2153,6 +2179,7 @@ var app = (function () {
         var hlc = el("#topic-highlights-container");
         if (hlc) {
           hlc.innerHTML = renderHighlights(topicId);
+          if (window.glossary) window.glossary.decorate(hlc);
           wireUnhlButtons(topicId);
         }
 
@@ -2218,6 +2245,9 @@ var app = (function () {
     els(".hl-inline").forEach(function (m) {
       m.onclick = function (e) {
         e.stopPropagation();
+        // Reading a definition or dragging across a saved passage must keep its mark.
+        var selection = window.getSelection();
+        if (e.target.closest(".gloss-term") || (selection && !selection.isCollapsed)) return;
         var txt = m.getAttribute("data-hl-text");
         var col = m.getAttribute("data-hl-color") || "highlight";
         var o = parseInt(m.getAttribute("data-hl-occ"), 10);
@@ -2540,12 +2570,12 @@ var app = (function () {
     wireUnhlButtons(t.id);
 
     var lessonMain = el(".lesson__main");
-    applyDomHighlights(lessonMain, store.getHighlights()[t.id]);
-    wireInlineMarks(t.id);
-
+    // Resolve the complete term before marks split its text into fragments.
     if (window.glossary && typeof window.glossary.decorate === 'function') {
       window.glossary.decorate(lessonMain);
     }
+    applyDomHighlights(lessonMain, store.getHighlights()[t.id]);
+    wireInlineMarks(t.id);
 
     // Attach floating selection toolbar directly to the lesson container
     attachHighlightSelectionUI(lessonMain, t.id);

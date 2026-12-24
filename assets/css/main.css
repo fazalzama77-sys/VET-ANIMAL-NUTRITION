@@ -655,6 +655,16 @@ table.tbl { width: 100%; border-collapse: collapse; font-size: var(--fs-base); }
   gap: 8px;
   margin-bottom: 4px;
 }
+.glossary-mark-term {
+  border: 1px solid var(--accent-line);
+  border-radius: var(--r-full);
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: var(--fs-sm);
+  font-weight: 650;
+  padding: var(--s1) var(--s3);
+  cursor: pointer;
+}
 
 .glossary-floating-tooltip__term {
   font-weight: 650;

@@ -3,7 +3,7 @@
 Read this file before working on the project. It records the current release, the
 codebase layout, the content rules and the website and Android workflows.
 
-**Last updated:** 2026-12-12 (Full VCI MSVE 2016 syllabus completeness audit: filled all 16 Theory/Practical sub-topic gaps, added 120 Practical Quiz + 10 Unit-3 Quiz questions [950 total, 97/97 topics covered], cleaned content-boundary phrasing; previous: 2026-12-02 Android APK v2.6 / versionCode 9)
+**Current release** — Android 2.10 (version code 13), website build 03381a225743. Glossary definitions now work during highlighting.
 
 ---
 
@@ -158,10 +158,16 @@ medical blue on a soft blue-grey ground, typography in Inter + JetBrains Mono).
 - `js/study-scenes.js` draws five richer models. `u1-t14` has an energy waterfall, `u1-t21` a rotatable 3D silage bunker, `u2-t03` a nitrogen flow diagram, `u3-t08` an animated calf digestion route and `u4-t06` an animated equine digestion route.
 - The activity assets are precached by the service worker and included in the Android offline bundle. Browser checks covered all 72 activities, desktop and phone-sized layouts, reduced motion, offline reload, and lesson tools including notes, bookmarks and highlights.
 
+### Glossary and highlighter
+
+- Tap a dotted-underlined term and choose Highlight, or select it directly. Its definition appears below the six colour buttons and Note. A tap on a marked term opens its definition. Use the remove button in My highlights to delete a saved mark.
+- In `js/app.js`, decorate terms before restoring marks so a partial highlight keeps the entire glossary entry available. Use the existing text and occurrence number when saving or restoring highlights. The floating tooltip in `js/glossary.js` yields to the selection toolbar.
+- Browser regression checks covered touch and mouse input, recolouring, repeated terms, overlapping marks, offline reload, notes, Deep view, practical lessons and Library search.
+
 ### Website and Android Release
 
 - Website source is the `VET-ANIMAL-NUTRITION` checkout, with its own Git repository. Its live site uses GitHub Pages at [Animal Nutrition Studio](https://fazalzama77-sys.github.io/VET-ANIMAL-NUTRITION/).
-- The Android project lives separately in `D:/ANIMAL NUTRITION APK/`. Android release 2.9 uses version code 12 and package `com.fazalzama.animalnutrition`. The versioned release artifact is `D:/ANIMAL NUTRITION APK/Animal-Nutrition-v2.9.apk` (also copied to `D:/ANIMAL NUTRITION APK/Animal-Nutrition.apk`).
+- The Android project lives separately in `D:/ANIMAL NUTRITION APK/`. Android release 2.10 uses version code 13 and package `com.fazalzama.animalnutrition`. The versioned release artifact is `D:/ANIMAL NUTRITION APK/Animal-Nutrition-v2.10.apk` (also copied to `D:/ANIMAL NUTRITION APK/Animal-Nutrition.apk`).
 - `gradle.properties` points the Android build at the website checkout. `bundleWebsite` stages the website into `assets/www` for offline use. The existing WebView serves it under the site's original URL to keep the same storage origin. Rebuild the APK whenever shipped website content changes.
 - Build from the Android project with `BUILD-APK.bat` or `gradlew.bat :app:assembleRelease`. Keep the release signing material private. Verify the APK signature, package, version and bundled assets before delivery. Phone testing requires a connected device.
 
